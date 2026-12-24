@@ -1,0 +1,283 @@
+{
+  "id": "unit75",
+  "code": "Unit 75",
+  "range": "涨 ~ 照常",
+  "title": "Unit 75 (涨 ~ 照常)",
+  "summary": "Biến động giá cả, nắm vững kỹ năng, tài khoản, sự cố và sinh hoạt thường nhật",
+  "words": [
+    {
+      "id": "u75_1",
+      "hanzi": "涨",
+      "pinyin": "zhǎng",
+      "pos": "V",
+      "meaning": "tăng lên, dâng lên (giá cả, lương, nước)",
+      "collocations": [
+        "涨价 (tăng giá)",
+        "涨工资 (tăng lương)",
+        "河水上涨 (nước sông dâng cao)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "最近原材料价格一直往上涨，产品成本也跟着提高了。",
+        "py": "Zuìjìn yuáncáiliào jiàgé yìzhí wǎng shàng zhǎng, chǎnpǐn chéngběn yě gēnzhe tígāo le.",
+        "vi": "Gần đây giá nguyên vật liệu cứ tăng lên mãi, chi phí sản phẩm cũng tăng theo."
+      }
+    },
+    {
+      "id": "u75_2",
+      "hanzi": "掌握",
+      "pinyin": "zhǎng wò",
+      "pos": "V",
+      "meaning": "nắm vững, làm chủ (kiến thức, kỹ năng, tình hình)",
+      "collocations": [
+        "掌握技术 (nắm vững kỹ thuật)",
+        "掌握主动权 (nắm thế chủ động)",
+        "熟练掌握 (nắm vững thành thạo)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "只要掌握了正确的记忆规律，背诵词汇就会轻松很多。",
+        "py": "Zhǐyào zhǎngwò le zhèngquè de jìyì guīlǜ, bèisòng cíhuì jiù huì qīngsōng hěn duō.",
+        "vi": "Chỉ cần nắm vững quy luật ghi nhớ đúng đắn thì việc học thuộc từ vựng sẽ nhẹ nhàng hơn nhiều."
+      }
+    },
+    {
+      "id": "u75_3",
+      "hanzi": "账户",
+      "pinyin": "zhàng hù",
+      "pos": "N",
+      "meaning": "tài khoản (ngân hàng, trực tuyến)",
+      "collocations": [
+        "银行账户 (tài khoản ngân hàng)",
+        "开通账户 (mở tài khoản)",
+        "账户余额 (số dư tài khoản)"
+      ],
+      "mw": {
+        "word": "个",
+        "pinyin": "gè",
+        "category": "Tài liệu & Đồ vật",
+        "pattern": "一个账户",
+        "tip": "Tài khoản là một đơn vị đăng ký độc lập, dùng lượng từ 个 (hoặc 笔 cho số tiền trong tài khoản)."
+      },
+      "sentence": {
+        "zh": "为了保障资金安全，请不要向陌生人透露你的银行账户密码。",
+        "py": "Wèile bǎozhàng zījīn ānquán, qǐng bú yào xiàng mòshēngrén tòulù nǐ de yínháng zhànghù mìmǎ.",
+        "vi": "Để bảo đảm an toàn tiền bạc, xin đừng tiết lộ mật khẩu tài khoản ngân hàng cho người lạ."
+      }
+    },
+    {
+      "id": "u75_4",
+      "hanzi": "障碍",
+      "pinyin": "zhàng ài",
+      "pos": "N",
+      "meaning": "chướng ngại, trở ngại, rào cản",
+      "collocations": [
+        "语言障碍 (rào cản ngôn ngữ)",
+        "克服障碍 (vượt qua trở ngại)",
+        "扫除障碍 (dọn sạch chướng ngại)"
+      ],
+      "mw": {
+        "word": "道",
+        "pinyin": "dào",
+        "category": "Khái niệm trừu tượng & Tâm lý",
+        "pattern": "一道障碍",
+        "tip": "Chướng ngại giống như một bức tường hoặc cửa ải chắn ngang phía trước, nên rất hay dùng 道 (hoặc 个)."
+      },
+      "sentence": {
+        "zh": "随着翻译软件的普及，跨国旅行中的语言障碍正在逐步缩小。",
+        "py": "Suízhe fānyì ruǎnjiàn de pǔjí, kuàguó lǚxíng zhōng de yǔyán zhàng’ài zhèngzài zhúbù suōxiǎo.",
+        "vi": "Cùng với sự phổ biến của phần mềm dịch thuật, rào cản ngôn ngữ khi du lịch nước ngoài đang dần thu hẹp."
+      }
+    },
+    {
+      "id": "u75_5",
+      "hanzi": "招待",
+      "pinyin": "zhāo dài",
+      "pos": "V",
+      "meaning": "chiêu đãi, tiếp đãi (khách khứa)",
+      "collocations": [
+        "热情招待 (tiếp đãi nhiệt tình)",
+        "招待客人 (tiếp đãi khách)",
+        "招待会 (tiệc chiêu đãi)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "每次我去阿姨家做客，她总是拿出最拿手的菜来招待我。",
+        "py": "Měi cì wǒ qù āyí jiā zuòkè, tā zǒngshì náchū zuì náshǒu de cài lái zhāodài wǒ.",
+        "vi": "Mỗi lần tôi sang nhà dì chơi, dì luôn trổ tài những món tủ nhất để tiếp đãi tôi."
+      }
+    },
+    {
+      "id": "u75_6",
+      "hanzi": "招手",
+      "pinyin": "zhāo shǒu",
+      "pos": "V",
+      "meaning": "vẫy tay (ra hiệu gọi hoặc chào)",
+      "collocations": [
+        "挥手/招手致意 (vẫy tay chào)",
+        "向他招手 (vẫy tay gọi anh ấy)",
+        "招手拦车 (vẫy tay đón xe)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "我刚走出地铁站，就看见朋友站在路边朝我招手。",
+        "py": "Wǒ gāng zǒuchū dìtiězhàn, jiù kànjiàn péngyou zhàn zài lùbiān cháo wǒ zhāoshǒu.",
+        "vi": "Tôi vừa bước ra khỏi ga tàu điện ngầm đã thấy bạn đứng bên đường vẫy tay gọi mình."
+      }
+    },
+    {
+      "id": "u75_7",
+      "hanzi": "着火",
+      "pinyin": "zháo huǒ",
+      "pos": "V",
+      "meaning": "bốc cháy, phát hỏa",
+      "collocations": [
+        "突然着火 (bỗng nhiên bốc cháy)",
+        "着火点 (điểm cháy)",
+        "厨房着火 (nhà bếp bị cháy)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "发现楼道着火时，千万不要乘坐电梯逃生。",
+        "py": "Fāxiàn lóudào zháo huǒ shí, qiānwàn bú yào chéngzuò diàntī táoshēng.",
+        "vi": "Khi phát hiện hành lang bốc cháy, tuyệt đối không được đi thang máy để thoát nạn."
+      }
+    },
+    {
+      "id": "u75_8",
+      "hanzi": "着凉",
+      "pinyin": "zháo liáng",
+      "pos": "V",
+      "meaning": "nhiễm lạnh, cảm lạnh",
+      "collocations": [
+        "小心着凉 (cẩn thận kẻo nhiễm lạnh)",
+        "半夜着凉 (bị lạnh nửa đêm)",
+        "着凉感冒 (cảm lạnh)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "夜里气温下降很快，睡觉记得盖好被子，别着凉了。",
+        "py": "Yèlǐ qìwēn xiàjiàng hěn kuài, shuìjiào jìde gàihǎo bèizi, bié zháoliáng le.",
+        "vi": "Ban đêm nhiệt độ giảm rất nhanh, đi ngủ nhớ đắp chăn kỹ kẻo bị nhiễm lạnh."
+      }
+    },
+    {
+      "id": "u75_9",
+      "hanzi": "召开",
+      "pinyin": "zhào kāi",
+      "pos": "V",
+      "meaning": "triệu tập, tổ chức (hội nghị, đại hội)",
+      "collocations": [
+        "召开会议 (tổ chức cuộc họp)",
+        "召开新闻发布会 (tổ chức họp báo)",
+        "如期召开 (tổ chức đúng kỳ hạn)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "学术研讨会将于下月十五日在北京正式召开。",
+        "py": "Xuéshù yántǎohuì jiāngyú xià yuè shíwǔ rì zài Běijīng zhèngshì zhàokāi.",
+        "vi": "Hội thảo học thuật sẽ chính thức được tổ chức tại Bắc Kinh vào ngày 15 tháng tới."
+      }
+    },
+    {
+      "id": "u75_10",
+      "hanzi": "照常",
+      "pinyin": "zhào cháng",
+      "pos": "Adv",
+      "meaning": "như thường lệ, vẫn như mọi khi",
+      "collocations": [
+        "照常营业 (mở cửa như thường lệ)",
+        "照常上班 (đi làm như bình thường)",
+        "一切照常 (mọi thứ vẫn như cũ)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "尽管今天下着小雨，早市依然照常营业。",
+        "py": "Jǐnguǎn jīntiān xiàzhe xiǎoyǔ, zǎoshì yīrán zhàocháng yíngyè.",
+        "vi": "Mặc dù hôm nay có mưa nhỏ, chợ sáng vẫn mở cửa buôn bán như thường lệ."
+      }
+    }
+  ],
+  "confusables": [
+    {
+      "pair": "召开 (V) vs 举行 (V)",
+      "posA": "V",
+      "posB": "V",
+      "pinyin": "zhàokāi vs jǔxíng",
+      "coreDiff": "<strong>召开</strong> chuyên dùng cho các cuộc họp, đại hội, hội thảo mang tính hội nghị bàn bạc (召开会议, 召开大会). <strong>举行</strong> phạm vi rộng hơn, dùng cho cả cuộc họp lẫn lễ cưới, thi đấu, triển lãm (举行婚礼, 举行比赛).",
+      "correct": "✓ 学校决定明天下午<strong>召开</strong>全体教师会议。(Tổ chức họp giáo viên)",
+      "wrong": "✗ 他们上个月在海边<strong>召开</strong>了一场浪漫的婚礼。(Lễ cưới phải dùng <strong>举行</strong>)"
+    },
+    {
+      "pair": "掌握 (V) vs 了解 (V)",
+      "posA": "V",
+      "posB": "V",
+      "pinyin": "zhǎngwò vs liǎojiě",
+      "coreDiff": "<strong>了解</strong> là biết rõ, nắm bắt thông tin ở mức độ nhận thức. <strong>掌握</strong> sâu hơn: đã thấu hiểu và sử dụng/kiểm soát thành thạo kỹ năng, quy luật hoặc nắm giữ quyền chủ động.",
+      "correct": "✓ 经过半年练习，她已经<strong>掌握</strong>了这门软件的操作。(Làm chủ thao tác)",
+      "wrong": "✗ 我不太<strong>掌握</strong>他老家的风俗习惯。(Tìm hiểu biết về phong tục dùng <strong>了解</strong>)"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "哪怕遇到再大的语言______，也不能阻挡她出国留学的决心。",
+      "py": "Nǎpà yùdào zài dà de yǔyán ______, yě bù néng zǔdǎng tā chūguó liúxué de juéxīn.",
+      "options": [
+        "账户",
+        "障碍",
+        "招手",
+        "照常"
+      ],
+      "answer": 1,
+      "explain": "Cụm cố định \"语言障碍\" (rào cản ngôn ngữ)."
+    },
+    {
+      "q": "请确认您的个人银行______信息无误后，再点击确认转账。",
+      "py": "Qǐng quèrèn nín de gèrén yínháng ______ xìnxī wúwù hòu, zài diǎnjī quèrèn zhuǎnzhàng.",
+      "options": [
+        "账户",
+        "障碍",
+        "召开",
+        "掌握"
+      ],
+      "answer": 0,
+      "explain": "\"银行账户\" (tài khoản ngân hàng) đi với thao tác chuyển khoản."
+    },
+    {
+      "q": "因为台风已经过去，明天所有的地铁线路都将______运营。",
+      "py": "Yīnwèi táifēng yǐjīng guòqù, míngtiān suǒyǒu de dìtiě xiànlù dōu jiāng ______ yùnyíng.",
+      "options": [
+        "着火",
+        "着凉",
+        "照常",
+        "涨"
+      ],
+      "answer": 2,
+      "explain": "Phó từ \"照常\" đứng trước động từ \"运营\" mang nghĩa vận hành bình thường trở lại."
+    },
+    {
+      "q": "刚进门，热情的主人就端上热茶和点心______我们。",
+      "py": "Gāng jìnmén, rèqíng de zhǔrén jiù duānshàng rèchá hé diǎnxin ______ wǒmen.",
+      "options": [
+        "招手",
+        "招待",
+        "召开",
+        "掌握"
+      ],
+      "answer": 1,
+      "explain": "\"招待\" nghĩa là tiếp đãi, mời mọc khách đến nhà."
+    },
+    {
+      "q": "空调温度调得太低了，老人和孩子待久了很容易______。",
+      "py": "Kōngtiáo wēndù tiáo de tài dī le, lǎorén hé háizi dāi jiǔ le hěn róngyì ______.",
+      "options": [
+        "着火",
+        "涨",
+        "着凉",
+        "招手"
+      ],
+      "answer": 2,
+      "explain": "\"着凉\" là bị nhiễm lạnh khi nhiệt độ thấp."
+    }
+  ]
+}

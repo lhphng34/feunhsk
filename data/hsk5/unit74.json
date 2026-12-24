@@ -1,0 +1,328 @@
+{
+  "id": "unit74",
+  "code": "Unit 74",
+  "range": "再三 ~ 战争",
+  "title": "Unit 74 (再三 ~ 战争)",
+  "summary": "Lặp lại nhấn mạnh, đánh giá khen chê, trách nhiệm và xung đột",
+  "words": [
+    {
+      "id": "u74_1",
+      "hanzi": "再三",
+      "pinyin": "zài sān",
+      "pos": "Adv",
+      "meaning": "năm lần bảy lượt, nhiều lần tha thiết",
+      "collocations": [
+        "再三强调 (nhấn mạnh nhiều lần)",
+        "再三考虑 (cân nhắc kỹ đi kỹ lại)",
+        "再三叮嘱 (dặn đi dặn lại)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "出发前，妈妈再三叮嘱我路上一定要注意安全。",
+        "py": "Chūfā qián, māma zàisān dīngzhǔ wǒ lùshang yídìng yào zhùyì ānquán.",
+        "vi": "Trước khi lên đường, mẹ dặn đi dặn lại tôi trên đường nhất định phải chú ý an toàn."
+      }
+    },
+    {
+      "id": "u74_2",
+      "hanzi": "在于",
+      "pinyin": "zài yú",
+      "pos": "V",
+      "meaning": "nằm ở chỗ, cốt ở, tùy thuộc vào",
+      "collocations": [
+        "关键在于…… (mấu chốt nằm ở...)",
+        "原因在于…… (nguyên nhân là ở...)",
+        "成功在于坚持 (thành công cốt ở sự kiên trì)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "解决这个问题的关键在于加强团队之间的沟通。",
+        "py": "Jiějué zhège wèntí de guānjiàn zàiyú jiāqiáng tuánduì zhījiān de gōutōng.",
+        "vi": "Mấu chốt giải quyết vấn đề này nằm ở việc tăng cường giao tiếp giữa các thành viên."
+      }
+    },
+    {
+      "id": "u74_3",
+      "hanzi": "赞成",
+      "pinyin": "zàn chéng",
+      "pos": "V",
+      "meaning": "tán thành, đồng ý, ủng hộ (ý kiến/đề xuất)",
+      "collocations": [
+        "赞成这个意见 (tán thành ý kiến này)",
+        "表示赞成 (bày tỏ sự tán thành)",
+        "投赞成票 (bỏ phiếu thuận)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "大部分同事都赞成把会议时间改到下周一上午。",
+        "py": "Dàbùfen tóngshì dōu zànchéng bǎ huìyì shíjiān gǎidào xià zhōuyī shàngwǔ.",
+        "vi": "Phần lớn đồng nghiệp đều tán thành đổi thời gian họp sang sáng thứ Hai tuần tới."
+      }
+    },
+    {
+      "id": "u74_4",
+      "hanzi": "赞美",
+      "pinyin": "zàn měi",
+      "pos": "V",
+      "meaning": "ca ngợi, khen ngợi (vẻ đẹp, phẩm chất)",
+      "collocations": [
+        "赞美风景 (ca ngợi phong cảnh)",
+        "赞美诗 (thơ ca ngợi)",
+        "真诚地赞美 (khen ngợi chân thành)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "这首诗歌热情地赞美了劳动人民的勤劳与智慧。",
+        "py": "Zhè shǒu shīgē rèqíng de zànměi le láodòng rénmín de qínláo yǔ zhìhuì.",
+        "vi": "Bài thơ này nhiệt tình ca ngợi sự cần cù và trí tuệ của người lao động."
+      }
+    },
+    {
+      "id": "u74_5",
+      "hanzi": "糟糕",
+      "pinyin": "zāo gāo",
+      "pos": "Adj",
+      "meaning": "tồi tệ, gay go, hỏng bét",
+      "collocations": [
+        "天气太糟糕 (thời tiết quá tệ)",
+        "情况变得糟糕 (tình hình trở nên tồi tệ)",
+        "真糟糕！(Gay go thật!)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "真糟糕，我出门太急，把电脑充电器忘在家里了。",
+        "py": "Zhēn zāogāo, wǒ chūmén tài jí, bǎ diànnǎo chōngdiànqì wàng zài jiālǐ le.",
+        "vi": "Gay go thật, lúc ra khỏi nhà vội quá nên tôi để quên sạc máy tính ở nhà rồi."
+      }
+    },
+    {
+      "id": "u74_6",
+      "hanzi": "造成",
+      "pinyin": "zào chéng",
+      "pos": "V",
+      "meaning": "gây ra, dẫn đến (thường là hậu quả xấu)",
+      "collocations": [
+        "造成损失 (gây ra tổn thất)",
+        "造成影响 (gây ảnh hưởng)",
+        "造成交通堵塞 (gây ùn tắc giao thông)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "大雾天气给高速公路的通行造成了很大困难。",
+        "py": "Dàwù tiānqì gěi gāosù gōnglù de tōngxíng zàochéng le hěn dà kùnnan.",
+        "vi": "Thời tiết sương mù dày đặc đã gây ra nhiều khó khăn cho việc lưu thông trên cao tốc."
+      }
+    },
+    {
+      "id": "u74_7",
+      "hanzi": "则",
+      "pinyin": "zé",
+      "pos": "Conj",
+      "meaning": "thì, còn... thì (liên từ đối chiếu trong văn viết)",
+      "collocations": [
+        "前者……后者则…… (cái trước..., cái sau thì...)",
+        "否则 (nếu không thì)",
+        "有则改之 (có thì sửa)"
+      ],
+      "mw": {
+        "word": "则",
+        "pinyin": "zé",
+        "category": "Tài liệu & Tin tức",
+        "pattern": "一则新闻",
+        "tip": "Ngoài chức năng Liên từ văn viết, 则 còn là lượng từ chuyên dùng cho mẩu tin ngắn, quy tắc (一则通知)."
+      },
+      "sentence": {
+        "zh": "北方冬天寒冷干燥，南方则比较湿润温暖。",
+        "py": "Běifāng dōngtiān hánlěng gānzào, nánfāng zé bǐjiào shīrùn wēnnuǎn.",
+        "vi": "Mùa đông miền Bắc lạnh và khô, còn miền Nam thì khá ẩm ướt và ấm áp."
+      }
+    },
+    {
+      "id": "u74_8",
+      "hanzi": "责备",
+      "pinyin": "zé bèi",
+      "pos": "V",
+      "meaning": "trách móc, khiển trách",
+      "collocations": [
+        "互相责备 (trách móc lẫn nhau)",
+        "严厉责备 (khiển trách nghiêm khắc)",
+        "自我责备 (tự trách mình)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "事情已经发生了，互相责备解决不了任何问题。",
+        "py": "Shìqing yǐjīng fāshēng le, hùxiāng zébèi jiějué bù liǎo rènhé wèntí.",
+        "vi": "Chuyện đã xảy ra rồi, trách móc lẫn nhau cũng không giải quyết được vấn đề gì."
+      }
+    },
+    {
+      "id": "u74_9",
+      "hanzi": "摘",
+      "pinyin": "zhāi",
+      "pos": "V",
+      "meaning": "hái (hoa quả), tháo/bỏ (kính, mũ)",
+      "collocations": [
+        "摘苹果 (hái táo)",
+        "摘下眼镜 (tháo kính xuống)",
+        "摘帽子 (bỏ mũ ra)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "秋天到了，果园里挂满了红彤彤的苹果，等着人们去摘。",
+        "py": "Qiūtiān dào le, guǒyuán lǐ guàmǎn le hóngtōngtōng de píngguǒ, děngzhe rénmen qù zhāi.",
+        "vi": "Mùa thu đến rồi, trong vườn cây trĩu quả táo đỏ rực chờ mọi người đến hái."
+      }
+    },
+    {
+      "id": "u74_10",
+      "hanzi": "展开",
+      "pinyin": "zhǎn kāi",
+      "pos": "V",
+      "meaning": "triển khai, mở ra, tiến hành quy mô",
+      "collocations": [
+        "展开讨论 (triển khai thảo luận)",
+        "展开调查 (tiến hành điều tra)",
+        "展开翅膀 (dang rộng đôi cánh)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "针对这个新方案，参会代表们展开了热烈的讨论。",
+        "py": "Zhēnduì zhège xīn fāng’àn, cānhuì dàibiǎomen zhǎnkāi le rèliè de tǎolùn.",
+        "vi": "Xoay quanh phương án mới này, các đại biểu tham dự đã triển khai cuộc thảo luận sôi nổi."
+      }
+    },
+    {
+      "id": "u74_11",
+      "hanzi": "占",
+      "pinyin": "zhàn",
+      "pos": "V",
+      "meaning": "chiếm (tỉ lệ, diện tích, chỗ ngồi)",
+      "collocations": [
+        "占百分之三十 (chiếm 30%)",
+        "占座位 (chiếm chỗ ngồi)",
+        "占优势 (chiếm ưu thế)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "在这个项目中，研发费用占了总预算的一半以上。",
+        "py": "Zài zhège xiàngmù zhōng, yánfā fèiyòng zhàn le zǒng yùsuàn de yíbàn yǐshàng.",
+        "vi": "Trong dự án này, chi phí nghiên cứu và phát triển chiếm hơn một nửa tổng ngân sách."
+      }
+    },
+    {
+      "id": "u74_12",
+      "hanzi": "战争",
+      "pinyin": "zhàn zhēng",
+      "pos": "N",
+      "meaning": "chiến tranh",
+      "collocations": [
+        "发动战争 (phát động chiến tranh)",
+        "反抗战争 (kháng chiến)",
+        "远离战争 (tránh xa chiến tranh)"
+      ],
+      "mw": {
+        "word": "场",
+        "pinyin": "chǎng",
+        "category": "Sự kiện & Biến cố",
+        "pattern": "一场战争",
+        "tip": "Chiến tranh là một cuộc xung đột quy mô kéo dài qua các giai đoạn, luôn dùng lượng từ 场."
+      },
+      "sentence": {
+        "zh": "无数普通人在这场漫长的战争中失去了家园。",
+        "py": "Wúshù pǔtōngrén zài zhè chǎng màncháng de zhànzhēng zhōng shīqù le jiāyuán.",
+        "vi": "Vô số người dân thường đã mất đi nhà cửa trong cuộc chiến tranh kéo dài này."
+      }
+    }
+  ],
+  "confusables": [
+    {
+      "pair": "赞成 (V) vs 赞美 (V)",
+      "posA": "V",
+      "posB": "V",
+      "pinyin": "zànchéng vs zànměi",
+      "coreDiff": "<strong>赞成</strong> là đồng ý, ủng hộ một quan điểm, kế hoạch hoặc hành động (trái nghĩa với 反对). <strong>赞美</strong> là ca ngợi vẻ đẹp, đức tính cao đẹp bằng lời văn/cảm xúc (khẩu ngữ ít dùng cho việc vặt, trang trọng hơn 夸奖).",
+      "correct": "✓ 我完全<strong>赞成</strong>你提出的节约方案。(Tán thành phương án)",
+      "wrong": "✗ 大家都在<strong>赞成</strong>这座古建筑的精美。(Phải dùng <strong>赞美</strong> vẻ đẹp)"
+    },
+    {
+      "pair": "造成 (V) vs 引起 (V)",
+      "posA": "V",
+      "posB": "V",
+      "pinyin": "zàochéng vs yǐnqǐ",
+      "coreDiff": "<strong>造成</strong> thường dẫn đến hậu quả, kết quả tiêu cực cụ thể (造成损失, 造成伤亡). <strong>引起</strong> mang nghĩa khơi dậy, dẫn tới phản ứng, sự chú ý hoặc tranh luận (có thể tốt hoặc xấu: 引起兴趣, 引起注意).",
+      "correct": "✓ 司机疲劳驾驶<strong>造成</strong>了这起交通事故。(Gây ra hậu quả tai nạn)",
+      "wrong": "✗ 这部纪录片<strong>造成</strong>了观众的强烈共鸣。(Phải dùng <strong>引起</strong> sự đồng cảm)"
+    },
+    {
+      "pair": "再三 (Adv) vs 再次 (Adv)",
+      "posA": "Adv",
+      "posB": "Adv",
+      "pinyin": "zàisān vs zàicì",
+      "coreDiff": "<strong>再三</strong> nhấn mạnh hành động lặp lại NHIỀU LẦN một cách tha thiết, cẩn trọng (再三考虑, 再三挽留). <strong>再次</strong> chỉ việc lặp lại THÊM MỘT LẦN NỮA (lần thứ hai trở lên, trung tính).",
+      "correct": "✓ 经过<strong>再三</strong>权衡，他决定留下来继续读研。(Cân nhắc kỹ nhiều lần)",
+      "wrong": "✗ 非常感谢您<strong>再三</strong>光临本店！(Chào khách quay lại lần nữa dùng <strong>再次</strong>)"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "出发之前，导游______提醒游客不要擅自离开队伍。",
+      "py": "Chūfā zhīqián, dǎoyóu ______ tíxǐng yóukè bú yào shànzì líkāi duìwu.",
+      "options": [
+        "再三",
+        "则",
+        "糟糕",
+        "展开"
+      ],
+      "answer": 0,
+      "explain": "\"再三提醒\" (nhắc nhở năm lần bảy lượt) diễn tả sự cẩn trọng, dặn đi dặn lại."
+    },
+    {
+      "q": "这场突发的大火给工厂______了严重的经济损失。",
+      "py": "Zhè chǎng tūfā de dàhuǒ gěi gōngchǎng ______ le yánzhòng de jīngjì sǔnshī.",
+      "options": [
+        "赞成",
+        "造成",
+        "占",
+        "在于"
+      ],
+      "answer": 1,
+      "explain": "Cụm cố định \"造成损失\" (gây ra tổn thất)."
+    },
+    {
+      "q": "面对复杂的市场变化，公司团队立刻______了深入调研。",
+      "py": "Miànduì fùzá de shìchǎng biànhuà, gōngsī tuánduì lìkè ______ le shēnrù diàoyán.",
+      "options": [
+        "摘",
+        "责备",
+        "展开",
+        "赞美"
+      ],
+      "answer": 2,
+      "explain": "\"展开调研 / 展开讨论\" là cụm động-tân chuẩn mang nghĩa triển khai điều tra/thảo luận."
+    },
+    {
+      "q": "城市里的年轻人在工作上投入精力多，老年人______更注重养生。",
+      "py": "Chéngshì lǐ de niánqīngrén zài gōngzuò shàng tóurù jīnglì duō, lǎoniánrén ______ gèng zhùzhòng yǎngshēng.",
+      "options": [
+        "则",
+        "占",
+        "再三",
+        "在于"
+      ],
+      "answer": 0,
+      "explain": "Liên từ \"则\" đứng đầu vế sau để đối chiếu hai nhóm đối tượng trong văn viết."
+    },
+    {
+      "q": "据统计，目前新能源车在该地区的销量已经______总销量的四成。",
+      "py": "Jù tǒngjì, mùqián xīn néngyuánchē zài gāi dìqū de xiāoliàng yǐjīng ______ zǒng xiāoliàng de sì chéng.",
+      "options": [
+        "摘",
+        "赞成",
+        "占",
+        "造成"
+      ],
+      "answer": 2,
+      "explain": "Động từ \"占\" dùng để biểu thị tỉ trọng, phần trăm chiếm giữ trong tổng thể."
+    }
+  ]
+}

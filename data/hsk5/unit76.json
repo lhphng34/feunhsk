@@ -1,0 +1,325 @@
+{
+  "id": "unit76",
+  "code": "Unit 76",
+  "range": "哲学 ~ 整个",
+  "title": "Unit 76 (哲学 ~ 整个)",
+  "summary": "Tư duy triết học, nhắm mục tiêu, trân trọng, chẩn đoán và nỗ lực",
+  "words": [
+    {
+      "id": "u76_1",
+      "hanzi": "哲学",
+      "pinyin": "zhé xué",
+      "pos": "N",
+      "meaning": "triết học, triết lý",
+      "collocations": [
+        "哲学家 (triết gia)",
+        "人生哲学 (triết lý nhân sinh)",
+        "学习哲学 (học triết học)"
+      ],
+      "mw": {
+        "word": "门",
+        "pinyin": "mén",
+        "category": "Khái niệm trừu tượng & Lĩnh vực",
+        "pattern": "一门哲学",
+        "tip": "Các môn học, ngành khoa học hay học thuật đều dùng lượng từ 门 (cánh cửa tri thức)."
+      },
+      "sentence": {
+        "zh": "哲学教会我们用更客观、冷静的眼光去看待生活。",
+        "py": "Zhéxué jiāohuì wǒmen yòng gèng kèguān, lěngjìng de yǎnguāng qù kàndài shēnghuó.",
+        "vi": "Triết học dạy chúng ta dùng ánh nhìn khách quan và điềm tĩnh hơn để nhìn nhận cuộc sống."
+      }
+    },
+    {
+      "id": "u76_2",
+      "hanzi": "针对",
+      "pinyin": "zhēn duì",
+      "pos": "Prep",
+      "meaning": "nhằm vào, đối với (vấn đề/đối tượng cụ thể)",
+      "collocations": [
+        "针对这个问题 (nhằm vào vấn đề này)",
+        "具有针对性 (có tính trọng tâm)",
+        "针对不同人群 (nhắm tới các nhóm đối tượng khác nhau)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "针对大家反映的噪音问题，物业公司已经制定了整改措施。",
+        "py": "Zhēnduì dàjiā fǎnyìng de zàoyīn wèntí, wùyè gōngsī yǐjīng zhìdìng le zhěnggǎi cuòshī.",
+        "vi": "Nhằm vào vấn đề tiếng ồn mà mọi người phản ánh, ban quản lý đã đưa ra biện pháp khắc phục."
+      }
+    },
+    {
+      "id": "u76_3",
+      "hanzi": "珍惜",
+      "pinyin": "zhēn xī",
+      "pos": "V",
+      "meaning": "trân trọng, giữ gìn quý trọng (thời gian, tình cảm)",
+      "collocations": [
+        "珍惜时间 (trân trọng thời gian)",
+        "珍惜机会 (trân trọng cơ hội)",
+        "珍惜彼此 (trân trọng nhau)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "青春非常短暂，我们应该好好珍惜眼前的每一天。",
+        "py": "Qīngchūn fēicháng duǎnzàn, wǒmen yīnggāi hǎohāo zhēnxī yǎnqián de měi yì tiān.",
+        "vi": "Tuổi trẻ rất ngắn ngủi, chúng ta nên trân trọng thật tốt từng ngày trước mắt."
+      }
+    },
+    {
+      "id": "u76_4",
+      "hanzi": "真实",
+      "pinyin": "zhēn shí",
+      "pos": "Adj",
+      "meaning": "chân thật, xác thực, có thật",
+      "collocations": [
+        "真实情况 (tình hình thực tế)",
+        "真实感受 (cảm nhận thật)",
+        "内容真实 (nội dung chân thực)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "这部纪录片以真实的镜头记录了普通牧民的日常生活。",
+        "py": "Zhè bù jìlùpiàn yǐ zhēnshí de jìngtóu jìlù le pǔtōng mùmín de rìcháng shēnghuó.",
+        "vi": "Bộ phim tài liệu này ghi lại đời sống thường nhật của người dân du mục bằng những thước phim chân thực."
+      }
+    },
+    {
+      "id": "u76_5",
+      "hanzi": "诊断",
+      "pinyin": "zhěn duàn",
+      "pos": "V",
+      "meaning": "chẩn đoán (bệnh tật hoặc sự cố)",
+      "collocations": [
+        "诊断病情 (chẩn đoán bệnh tình)",
+        "医生诊断 (bác sĩ chẩn đoán)",
+        "诊断结果 (kết quả chẩn đoán)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "经过仔细检查，医生初步诊断他只是普通感冒。",
+        "py": "Jīngguò zǐxì jiǎnchá, yīshēng chūbù zhěnduàn tā zhǐshì pǔtōng gǎnmào.",
+        "vi": "Sau khi kiểm tra kỹ lưỡng, bác sĩ chẩn đoán sơ bộ anh ấy chỉ bị cảm lạnh thông thường."
+      }
+    },
+    {
+      "id": "u76_6",
+      "hanzi": "枕头",
+      "pinyin": "zhěn tou",
+      "pos": "N",
+      "meaning": "cái gối",
+      "collocations": [
+        "软枕头 (gối mềm)",
+        "换枕头 (đổi gối)",
+        "枕头套 (vỏ gối)"
+      ],
+      "mw": {
+        "word": "个",
+        "pinyin": "gè",
+        "category": "Tài liệu & Đồ vật",
+        "pattern": "一个枕头",
+        "tip": "Đồ dùng cá nhân hình khối quen thuộc trong gia đình, dùng lượng từ phổ thông 个 (hoặc 只 khi đi theo cặp)."
+      },
+      "sentence": {
+        "zh": "选一个高度合适的枕头，有助于改善睡眠质量。",
+        "py": "Xuǎn yí gè gāodù héshì de zhěntou, yǒuzhùyú gǎishàn shuìmián zhìliàng.",
+        "vi": "Chọn một chiếc gối có độ cao phù hợp sẽ giúp cải thiện chất lượng giấc ngủ."
+      }
+    },
+    {
+      "id": "u76_7",
+      "hanzi": "振奋",
+      "pinyin": "zhèn fèn",
+      "pos": "V",
+      "meaning": "phấn chấn, cổ vũ tinh thần, làm hưng phấn",
+      "collocations": [
+        "振奋人心 (làm nức lòng người)",
+        "振奋精神 (xốc lại tinh thần)",
+        "令人振奋 (khiến người ta phấn chấn)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "听到中国女排夺冠的好消息，全场观众都感到十分振奋。",
+        "py": "Tīngdào Zhōngguó nǚpái duóguàn de hǎo xiāoxi, quánchǎng guānzhòng dōu gǎndào shífēn zhènfèn.",
+        "vi": "Nghe tin vui đội bóng chuyền nữ vô địch, khán giả cả sân đều cảm thấy vô cùng phấn chấn."
+      }
+    },
+    {
+      "id": "u76_8",
+      "hanzi": "睁",
+      "pinyin": "zhēng",
+      "pos": "V",
+      "meaning": "mở (mắt)",
+      "collocations": [
+        "睁开眼睛 (mở mắt ra)",
+        "睁大眼睛 (trợn to mắt)",
+        "睁一只眼闭一只眼 (nhắm mắt làm ngơ)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "清晨的阳光照进房间，他慢慢睁开眼睛，新的一天开始了。",
+        "py": "Qīngchén de yángguāng zhàojìn fángjiān, tā mànmàn zhēngkāi yǎnjing, xīn de yì tiān kāishǐ le.",
+        "vi": "Ánh nắng ban mai chiếu vào phòng, anh ấy từ từ mở mắt, một ngày mới bắt đầu."
+      }
+    },
+    {
+      "id": "u76_9",
+      "hanzi": "争取",
+      "pinyin": "zhēng qǔ",
+      "pos": "V",
+      "meaning": "tranh thủ, phấn đấu giành lấy (thời gian, cơ hội)",
+      "collocations": [
+        "争取时间 (tranh thủ thời gian)",
+        "争取机会 (giành lấy cơ hội)",
+        "争取胜利 (giành thắng lợi)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "我们要加紧准备，争取在下月底前完成全部测试。",
+        "py": "Wǒmen yào jiājǐn zhǔnbèi, zhēngqǔ zài xià yuèdǐ qián wánchéng quánbù cèshì.",
+        "vi": "Chúng ta cần khẩn trương chuẩn bị, phấn đấu hoàn thành toàn bộ bài kiểm tra trước cuối tháng sau."
+      }
+    },
+    {
+      "id": "u76_10",
+      "hanzi": "征求",
+      "pinyin": "zhēng qiú",
+      "pos": "V",
+      "meaning": "trưng cầu, xin (ý kiến, sự đồng ý)",
+      "collocations": [
+        "征求意见 (xin ý kiến)",
+        "征求同意 (xin sự đồng ý)",
+        "广泛征求 (trưng cầu rộng rãi)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "制定这项新制度前，管理层先向员工广泛征求了意见。",
+        "py": "Zhìdìng zhè xiàng xīn zhìdù qián, guǎnlǐcéng xiān xiàng yuángōng guǎngfàn zhēngqiú le yìjian.",
+        "vi": "Trước khi ban hành quy chế mới này, ban quản lý đã lấy ý kiến rộng rãi từ nhân viên."
+      }
+    },
+    {
+      "id": "u76_11",
+      "hanzi": "整个",
+      "pinyin": "zhěng gè",
+      "pos": "Adj",
+      "meaning": "toàn bộ, cả (kết hợp trực tiếp với danh từ)",
+      "collocations": [
+        "整个城市 (cả thành phố)",
+        "整个过程 (toàn bộ quá trình)",
+        "整个下午 (cả buổi chiều)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "整个下午他都在图书馆查资料，连水都顾不上喝。",
+        "py": "Zhěnggè xiàwǔ tā dōu zài túshūguǎn chá zīliào, lián shuǐ dōu gùbushàng hē.",
+        "vi": "Cả buổi chiều anh ấy đều tra tài liệu trong thư viện, đến nước cũng không kịp uống."
+      }
+    },
+    {
+      "id": "u76_12",
+      "hanzi": "证",
+      "pinyin": "zhèng",
+      "pos": "N",
+      "meaning": "chứng nhận, giấy phép, thẻ (thường ghép: 证件, 身份证)",
+      "collocations": [
+        "学生证 (thẻ sinh viên)",
+        "驾驶证 (bằng lái xe)",
+        "工作证 (thẻ nhân viên)"
+      ],
+      "mw": {
+        "word": "张",
+        "pinyin": "zhāng",
+        "category": "Tài liệu & Đồ vật",
+        "pattern": "一张工作证",
+        "tip": "Thẻ và giấy chứng nhận có bề mặt phẳng mỏng, nên đi cùng lượng từ 张 (tờ/tấm/chiếc thẻ)."
+      },
+      "sentence": {
+        "zh": "进入园区办公大楼时，请主动出示您的工作证。",
+        "py": "Jìnrù yuánqū bàngōng dàlóu shí, qǐng zhǔdòng chūshì nín de gōngzuòzhèng.",
+        "vi": "Khi bước vào tòa nhà văn phòng khu công nghệ, vui lòng chủ động xuất trình thẻ nhân viên."
+      }
+    }
+  ],
+  "confusables": [
+    {
+      "pair": "争取 (V) vs 征求 (V)",
+      "posA": "V",
+      "posB": "V",
+      "pinyin": "zhēngqǔ vs zhēngqiú",
+      "coreDiff": "<strong>争取</strong> là nỗ lực hành động để đạt được kết quả mong muốn (tân ngữ: 机会, 时间, 进步, 支持). <strong>征求</strong> là hỏi xin thái độ/đề xuất từ người khác (tân ngữ cố định: 意见, 建议, 同意).",
+      "correct": "✓ 我们想先<strong>征求</strong>一下各位家长的意见。(Xin ý kiến phụ huynh)",
+      "wrong": "✗ 他非常努力，终于<strong>征求</strong>到了出国培训的名额。(Giành lấy suất đào tạo dùng <strong>争取</strong>)"
+    },
+    {
+      "pair": "珍惜 (V) vs 爱惜 (V)",
+      "posA": "V",
+      "posB": "V",
+      "pinyin": "zhēnxī vs àixī",
+      "coreDiff": "<strong>珍惜</strong> thường dùng cho những thứ vô hình, quý giá dễ trôi qua (珍惜时间, 珍惜友谊, 珍惜生命). <strong>爱惜</strong> có thể dùng cho cả đồ vật cụ thể với ý giữ gìn khỏi hư hỏng (爱惜粮食, 爱惜书本).",
+      "correct": "✓ 大家应当<strong>珍惜</strong>来之不易的和平生活。(Trân trọng cuộc sống hòa bình)",
+      "wrong": "✗ 图书馆的公物需要大家共同<strong>珍惜</strong>。(Giữ gìn đồ đạc công cộng dùng <strong>爱惜</strong>)"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "______目前出现的库存积压问题，销售部提出了三项促销建议。",
+      "py": "______ mùqián chūxiàn de kùcún jīyā wèntí, xiāoshòubù tíchū le sān xiàng cùxiāo jiànyì.",
+      "options": [
+        "针对",
+        "珍惜",
+        "征求",
+        "振奋"
+      ],
+      "answer": 0,
+      "explain": "Giới từ \"针对\" mở đầu cụm \"针对……问题\" (nhằm vào vấn đề...)."
+    },
+    {
+      "q": "在正式公布方案前，委员会先向基层代表______了修改意见。",
+      "py": "Zài zhèngshì gōngbù fāng’àn qián, wěiyuánhuì xiān xiàng jīcéng dàibiǎo ______ le xiūgǎi yìjian.",
+      "options": [
+        "争取",
+        "征求",
+        "诊断",
+        "珍惜"
+      ],
+      "answer": 1,
+      "explain": "Cụm cố định \"征求意见\" (lấy/xin ý kiến đóng góp)."
+    },
+    {
+      "q": "只要我们不放弃，就一定能为自己______到宝贵的面试机会。",
+      "py": "Zhǐyào wǒmen bú fàngqì, jiù yídìng néng wéi zìjǐ ______ dào bǎoguì de miànshì jīhuì.",
+      "options": [
+        "征求",
+        "争取",
+        "睁",
+        "诊断"
+      ],
+      "answer": 1,
+      "explain": "\"争取到……机会\" mang nghĩa phấn đấu giành được cơ hội."
+    },
+    {
+      "q": "这个感人的______故事让在场的许多听众都流下了眼泪。",
+      "py": "Zhège gǎnrén de ______ gùshi ràng zàichǎng de xǔduō tīngzhòng dōu liúxià le yǎnlèi.",
+      "options": [
+        "整个",
+        "真实",
+        "哲学",
+        "振奋"
+      ],
+      "answer": 1,
+      "explain": "Tính từ \"真实\" đứng trước danh từ \"故事\" nghĩa là câu chuyện có thật."
+    },
+    {
+      "q": "这个消息太令人______了，大家多年的辛苦付出终于有了回报！",
+      "py": "Zhège xiāoxi tài lìng rén ______ le, dàjiā duōnián de xīnkǔ fùchū zhōngyú yǒu le huíbào!",
+      "options": [
+        "诊断",
+        "睁",
+        "振奋",
+        "针对"
+      ],
+      "answer": 2,
+      "explain": "Cụm \"令人振奋\" (khiến người ta phấn chấn)."
+    }
+  ]
+}

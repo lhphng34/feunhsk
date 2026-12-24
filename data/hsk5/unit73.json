@@ -1,0 +1,336 @@
+{
+  "id": "unit73",
+  "code": "Unit 73",
+  "range": "愿望 ~ 在乎",
+  "title": "Unit 73 (愿望 ~ 在乎)",
+  "summary": "Tâm nguyện, vận chuyển, biến cố thiên tai và thái độ coi trọng",
+  "words": [
+    {
+      "id": "u73_1",
+      "hanzi": "愿望",
+      "pinyin": "yuàn wàng",
+      "pos": "N",
+      "meaning": "nguyện vọng, mong ước",
+      "collocations": [
+        "实现愿望 (thực hiện nguyện vọng)",
+        "美好的愿望 (mong ước tốt đẹp)",
+        "共同的愿望 (nguyện vọng chung)"
+      ],
+      "mw": {
+        "word": "个",
+        "pinyin": "gè",
+        "category": "Khái niệm trừu tượng & Tâm lý",
+        "pattern": "一个愿望",
+        "tip": "Mỗi điều ước là một ý niệm độc lập trong tâm trí, dùng lượng từ phổ thông 个."
+      },
+      "sentence": {
+        "zh": "他从小就有一个愿望，希望能环游世界。",
+        "py": "Tā cóngxiǎo jiù yǒu yí gè yuànwàng, xīwàng néng huányóu shìjiè.",
+        "vi": "Từ nhỏ anh ấy đã có một nguyện vọng là được đi du lịch vòng quanh thế giới."
+      }
+    },
+    {
+      "id": "u73_2",
+      "hanzi": "晕",
+      "pinyin": "yūn",
+      "pos": "V",
+      "meaning": "chóng mặt, ngất xỉu, say (xe/tàu)",
+      "collocations": [
+        "头晕 (chóng mặt)",
+        "晕车 (say xe)",
+        "晕倒 (ngất xỉu)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "因为空气不流通，我刚上车没多久就有点儿晕。",
+        "py": "Yīnwèi kōngqì bù liútōng, wǒ gāng shàngchē méi duōjiǔ jiù yǒudiǎnr yūn.",
+        "vi": "Vì không khí không lưu thông, tôi vừa lên xe chưa bao lâu đã hơi chóng mặt."
+      }
+    },
+    {
+      "id": "u73_3",
+      "hanzi": "越",
+      "pinyin": "yuè",
+      "pos": "Adv",
+      "meaning": "càng (dùng trong cấu trúc tăng tiến)",
+      "collocations": [
+        "越来越…… (càng ngày càng...)",
+        "越……越…… (càng... càng...)",
+        "越快越好 (càng nhanh càng tốt)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "汉语学习越深入，你就会觉得它越有意思。",
+        "py": "Hànyǔ xuéxí yuè shēnrù, nǐ jiù huì juéde tā yuè yǒuyìsi.",
+        "vi": "Việc học tiếng Hán càng đi sâu, bạn sẽ càng cảm thấy nó thú vị."
+      }
+    },
+    {
+      "id": "u73_4",
+      "hanzi": "阅读",
+      "pinyin": "yuè dú",
+      "pos": "V",
+      "meaning": "đọc, đọc hiểu (sách báo, tài liệu)",
+      "collocations": [
+        "大量阅读 (đọc nhiều)",
+        "阅读理解 (đọc hiểu)",
+        "阅读习惯 (thói quen đọc)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "每天坚持阅读半小时，能有效提高写作水平。",
+        "py": "Měitiān jiānchí yuèdú bàn xiǎoshí, néng yǒuxiào tígāo xiězuò shuǐpíng.",
+        "vi": "Kiên trì đọc sách nửa tiếng mỗi ngày giúp nâng cao trình độ viết hiệu quả."
+      }
+    },
+    {
+      "id": "u73_5",
+      "hanzi": "云彩",
+      "pinyin": "yún cai",
+      "pos": "N",
+      "meaning": "đám mây, mây",
+      "collocations": [
+        "白色的云彩 (đám mây trắng)",
+        "飘动的云彩 (áng mây trôi)",
+        "天上的云彩 (mây trên trời)"
+      ],
+      "mw": {
+        "word": "朵",
+        "pinyin": "duǒ",
+        "category": "Hình dáng & Tự nhiên",
+        "pattern": "一朵云彩",
+        "tip": "Mây bồng bềnh tụ lại thành khối mềm giống bông hoa, nên dùng 朵 (hoặc 片 cho mảng mây rộng)."
+      },
+      "sentence": {
+        "zh": "傍晚时分，天边飘来几朵彩色的云彩，非常好看。",
+        "py": "Bàngwǎn shífēn, tiānbiān piāolái jǐ duǒ cǎisè de yúncai, fēicháng hǎokàn.",
+        "vi": "Lúc hoàng hôn, chân trời trôi tới vài đám mây ngũ sắc, trông vô cùng đẹp."
+      }
+    },
+    {
+      "id": "u73_6",
+      "hanzi": "允许",
+      "pinyin": "yǔn xǔ",
+      "pos": "V",
+      "meaning": "cho phép, đồng ý",
+      "collocations": [
+        "允许进入 (cho phép vào)",
+        "不允许吸烟 (không cho phép hút thuốc)",
+        "条件允许 (điều kiện cho phép)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "博物馆内不允许拍照，请大家配合遵守规定。",
+        "py": "Bówùguǎn nèi bù yǔnxǔ pāizhào, qǐng dàjiā pèihé zūnshǒu guīdìng.",
+        "vi": "Trong bảo tàng không cho phép chụp ảnh, xin mọi người phối hợp tuân thủ quy định."
+      }
+    },
+    {
+      "id": "u73_7",
+      "hanzi": "运气",
+      "pinyin": "yùn qi",
+      "pos": "N",
+      "meaning": "vận may, may mắn",
+      "collocations": [
+        "运气很好 (vận may rất tốt)",
+        "碰运气 (thử vận may)",
+        "坏运气 (vận xui)"
+      ],
+      "mw": {
+        "word": "种",
+        "pinyin": "zhǒng",
+        "category": "Khái niệm trừu tượng & Tâm lý",
+        "pattern": "一种运气",
+        "tip": "Vận may không đếm rời được; khi nhấn mạnh dạng hay kiểu may mắn, dùng 种 (loại)."
+      },
+      "sentence": {
+        "zh": "这次能顺利买到最后一张票，真是运气太好了。",
+        "py": "Zhè cì néng shùnlì mǎidào zuìhòu yì zhāng piào, zhēn shì yùnqi tài hǎo le.",
+        "vi": "Lần này mua được chiếc vé cuối cùng suôn sẻ như vậy, đúng là vận may quá tốt."
+      }
+    },
+    {
+      "id": "u73_8",
+      "hanzi": "运输",
+      "pinyin": "yùn shū",
+      "pos": "V",
+      "meaning": "vận chuyển, chuyên chở",
+      "collocations": [
+        "交通运输 (giao thông vận tải)",
+        "货物运输 (vận chuyển hàng hóa)",
+        "铁路运输 (vận tải đường sắt)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "冷链技术的发展让生鲜食品的远程运输变得更安全。",
+        "py": "Lěngliàn jìshù de fāzhǎn ràng shēngxiān shípǐn de yuǎnchéng yùnshū biànde gèng ānquán.",
+        "vi": "Sự phát triển của công nghệ chuỗi lạnh giúp việc vận chuyển thực phẩm tươi sống đường dài an toàn hơn."
+      }
+    },
+    {
+      "id": "u73_9",
+      "hanzi": "运用",
+      "pinyin": "yùn yòng",
+      "pos": "V",
+      "meaning": "vận dụng, áp dụng linh hoạt",
+      "collocations": [
+        "灵活运用 (vận dụng linh hoạt)",
+        "运用知识 (vận dụng kiến thức)",
+        "综合运用 (vận dụng tổng hợp)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "学语言最重要的是把生词运用到日常对话中。",
+        "py": "Xué yǔyán zuì zhòngyào de shì bǎ shēngcí yùnyòng dào rìcháng duìhuà zhōng.",
+        "vi": "Học ngôn ngữ quan trọng nhất là vận dụng từ mới vào hội thoại hằng ngày."
+      }
+    },
+    {
+      "id": "u73_10",
+      "hanzi": "灾害",
+      "pinyin": "zāi hài",
+      "pos": "N",
+      "meaning": "thiên tai, tai họa (thiên nhiên/dịch bệnh)",
+      "collocations": [
+        "自然灾害 (thiên tai tự nhiên)",
+        "减少灾害 (giảm nhẹ thiên tai)",
+        "气象灾害 (thiên tai khí tượng)"
+      ],
+      "mw": {
+        "word": "场",
+        "pinyin": "chǎng",
+        "category": "Sự kiện & Biến cố",
+        "pattern": "一场灾害",
+        "tip": "Thiên tai diễn ra theo một đợt/trận có mở đầu và kết thúc, nên dùng 场 (hoặc 次)."
+      },
+      "sentence": {
+        "zh": "植树造林能够有效减少水土流失等自然灾害。",
+        "py": "Zhíshù zàolín nénggòu yǒuxiào jiǎnshǎo shuǐtǔ liúshī děng zìrán zāihài.",
+        "vi": "Trồng cây gây rừng có thể giảm thiểu hiệu quả các thiên tai tự nhiên như xói mòn đất."
+      }
+    },
+    {
+      "id": "u73_11",
+      "hanzi": "灾难",
+      "pinyin": "zāi nàn",
+      "pos": "N",
+      "meaning": "tai nạn lớn, thảm họa",
+      "collocations": [
+        "巨大的灾难 (thảm họa to lớn)",
+        "灾难电影 (phim thảm họa)",
+        "遭遇灾难 (gặp phải tai họa)"
+      ],
+      "mw": {
+        "word": "场",
+        "pinyin": "chǎng",
+        "category": "Sự kiện & Biến cố",
+        "pattern": "一场灾难",
+        "tip": "Thảm họa là một biến cố lớn giáng xuống, thường đi cùng lượng từ 场 (trận/cơn)."
+      },
+      "sentence": {
+        "zh": "面对突如其来的灾难，全国人民团结一致渡过难关。",
+        "py": "Miànduì tūrúqílái de zāinàn, quánguó rénmín tuánjié yízhì dùguò nánguān.",
+        "vi": "Đối mặt với thảm họa bất ngờ ập đến, nhân dân cả nước đoàn kết vượt qua khó khăn."
+      }
+    },
+    {
+      "id": "u73_12",
+      "hanzi": "在乎",
+      "pinyin": "zài hu",
+      "pos": "V",
+      "meaning": "để tâm, coi trọng, bận lòng",
+      "collocations": [
+        "不在乎 (không bận tâm)",
+        "很在乎别人的看法 (rất để ý cách nhìn của người khác)"
+      ],
+      "mw": null,
+      "sentence": {
+        "zh": "真正的朋友不会在乎你现在是否富有。",
+        "py": "Zhēnzhèng de péngyou bú huì zàihu nǐ xiànzài shìfǒu fùyǒu.",
+        "vi": "Người bạn thật sự sẽ không bận tâm hiện tại bạn có giàu có hay không."
+      }
+    }
+  ],
+  "confusables": [
+    {
+      "pair": "灾害 (N) vs 灾难 (N)",
+      "posA": "N",
+      "posB": "N",
+      "pinyin": "zāihài vs zāinàn",
+      "coreDiff": "<strong>灾害</strong> thiên về sự tàn phá mang tính khách quan của tự nhiên, thời tiết hoặc sâu bệnh (自然灾害). <strong>灾难</strong> nhấn mạnh hậu quả đau thương, tai họa nặng nề đối với con người (có thể do thiên nhiên hoặc chiến tranh/nhân tạo).",
+      "correct": "✓ 气象部门提前发布了<strong>自然灾害</strong>预警。(Cơ quan khí tượng cảnh báo thiên tai)",
+      "wrong": "✗ 这场战争给当地百姓带来了严重的<strong>灾害</strong>。(Phải dùng <strong>灾难</strong> vì do con người gây ra)"
+    },
+    {
+      "pair": "运用 (V) vs 使用 (V)",
+      "posA": "V",
+      "posB": "V",
+      "pinyin": "yùnyòng vs shǐyòng",
+      "coreDiff": "<strong>使用</strong> dùng cho đồ vật, công cụ cụ thể (使用手机, 使用工具). <strong>运用</strong> dùng cho phương pháp, kiến thức, kỹ năng, lý luận trừu tượng đòi hỏi sự linh hoạt.",
+      "correct": "✓ 他能熟练地<strong>运用</strong>多种写作技巧。(Vận dụng kỹ năng viết)",
+      "wrong": "✗ 请大家不要在教室里<strong>运用</strong>手机。(Đồ vật cụ thể phải dùng <strong>使用</strong>)"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "学习外语不能只背单词，更重要的是学会在实际交流中灵活______。",
+      "py": "Xuéxí wàiyǔ bù néng zhǐ bèi dāncí, gèng zhòngyào de shì xuéhuì zài shíjì jiāoliú zhōng línghuó ______.",
+      "options": [
+        "运用",
+        "运输",
+        "允许",
+        "在乎"
+      ],
+      "answer": 0,
+      "explain": "Cụm cố định \"灵活运用\" (vận dụng linh hoạt) đi với phương pháp, kiến thức hoặc từ vựng."
+    },
+    {
+      "q": "暴雨引发了严重的泥石流，给当地造成了巨大的自然______。",
+      "py": "Bàoyǔ yǐnfā le yánzhòng de níshíliú, gěi dāngdì zàochéng le jùdà de zìrán ______.",
+      "options": [
+        "云彩",
+        "灾害",
+        "愿望",
+        "运气"
+      ],
+      "answer": 1,
+      "explain": "Cụm \"自然灾害\" (thiên tai tự nhiên) kết hợp chuẩn với mưa bão, lũ quét, sạt lở."
+    },
+    {
+      "q": "他平时非常______别人的评价，因此做决定时总是犹豫不决。",
+      "py": "Tā píngshí fēicháng ______ biérén de píngjià, yīncǐ zuò juédìng shí zǒngshì yóuyù bù jué.",
+      "options": [
+        "晕",
+        "阅读",
+        "在乎",
+        "允许"
+      ],
+      "answer": 2,
+      "explain": "\"在乎\" mang nghĩa để tâm, coi trọng đánh giá/thái độ của người khác."
+    },
+    {
+      "q": "图书馆规定，未经______，读者不能把参考书带出阅览室。",
+      "py": "Túshūguǎn guīdìng, wèijīng ______, dúzhě bù néng bǎ cānkǎoshū dài chū yuèlǎnshì.",
+      "options": [
+        "运输",
+        "允许",
+        "阅读",
+        "运用"
+      ],
+      "answer": 1,
+      "explain": "\"未经允许\" (chưa được cho phép) là cụm trang trọng rất hay gặp trong đề thi HSK 5."
+    },
+    {
+      "q": "孩子们的想法______丰富，老师就______鼓励他们大胆表达。",
+      "py": "Háizimen de xiǎngfǎ ______ fēngfù, lǎoshī jiù ______ gǔlì tāmen dàdǎn biǎodá.",
+      "options": [
+        "越……越……",
+        "再……再……",
+        "更……更……",
+        "也……也……"
+      ],
+      "answer": 0,
+      "explain": "Cặp phó từ tăng tiến \"越……越……\" (càng... càng...) diễn tả hai vế biến đổi tỉ lệ thuận."
+    }
+  ]
+}

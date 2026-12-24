@@ -1,0 +1,16 @@
+{
+  "books": [
+    {
+      "id": "hsk5",
+      "name": "HSK 5 (Mới)",
+      "units": [
+        "data/hsk5/unit1.json",
+        "data/hsk5/unit2.json",
+        "data/hsk5/unit73.json",
+        "data/hsk5/unit74.json",
+        "data/hsk5/unit75.json",
+        "data/hsk5/unit76.json"
+      ]
+    }
+  ]
+}
