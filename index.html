@@ -1,0 +1,2899 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chinese Master — Học Từ Vựng Đa Sách &amp; Luyện Viết Chữ Hán A4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @font-face{font-family:"FontDuanNing";src:local("DuanNingYingBiKaiShuCuTi-2"),url("DuanNingYingBiKaiShuCuTi-2.ttf") format("truetype");font-display:swap}
+    @font-face{font-family:"FontHanhKhai";src:local("CN_HANHKHAI"),url("CN_HANHKHAI.ttf") format("truetype");font-display:swap}
+    @font-face{font-family:"FontAaZhenJi";src:local("Aa你的眼眸亦是真迹"),url("AaNiDeYanYiShiZhenJi-2.ttf") format("truetype");font-display:swap}
+
+    :root {
+      color-scheme: light;
+      /* Kiln unbleached linen & washi stone */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+      --surface-card: #f8f5ef;
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --positive: #365e40;
+      --positive-bg: #e4efe6;
+      --error-bg: #f8e4e2;
+      --focus: #9e3b2b;
+      --modal-backdrop: rgba(28, 27, 24, 0.56);
+
+      /* 6 Core POS colors */
+      --pos-noun: #1d4e89; --pos-noun-bg: #e3ecf7;
+      --pos-verb: #9e3b2b; --pos-verb-bg: #f7e6e3;
+      --pos-adj: #356643;  --pos-adj-bg: #e4f0e7;
+      --pos-adv: #855615;  --pos-adv-bg: #f6eddb;
+      --pos-prep: #633b75; --pos-prep-bg: #efe6f3;
+      --pos-conj: #1f6668; --pos-conj-bg: #e1efef;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', 'Noto Serif SC', serif;
+      --font-body: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+      --font-hanzi: 'KaiTi', 'STKaiti', 'BiauKai', 'Noto Serif SC', serif;
+
+      /* Practice Sheet vars */
+      --pf: "FontDuanNing", "KaiTi", "STKaiti", serif;
+      --op: .34;
+      --navy: #1e3a5f;
+      --muted: #475569;
+
+      /* Spacing & Shape */
+      --display-size: clamp(1.65rem, 1.35rem + 1vw, 2.2rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.45vw, 1.45rem);
+      --subhead-size: clamp(1.02rem, 0.96rem + 0.2vw, 1.15rem);
+      --body-size: 0.95rem;
+      --label-size: 0.75rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --rounded: 0.125rem;
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.09em;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0; padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+    /* Global Sticky Topbar */
+    .sticky-topbar {
+      position: sticky; top: 0; z-index: 50;
+      background-color: var(--background);
+      border-bottom: var(--rule-sumi);
+      padding: 0.55rem 1.25rem;
+    }
+    .topbar-inner {
+      max-width: 1240px; margin: 0 auto;
+      display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .topbar-brand {
+      display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .topbar-title {
+      font-family: var(--font-headline); font-weight: 700; font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+    .mode-switch {
+      display: inline-flex; border: var(--rule-sumi); border-radius: var(--rounded); overflow: hidden;
+    }
+    .mode-btn {
+      border: 0; background: var(--surface-container-low); color: var(--on-surface);
+      padding: 0.42rem 0.9rem; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+      min-height: 38px;
+    }
+    .mode-btn + .mode-btn { border-left: var(--rule-sumi); }
+    .mode-btn.active { background: var(--primary); color: var(--on-primary); }
+
+    .topbar-actions {
+      display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+    }
+    .progress-chip {
+      font-family: var(--font-label); font-size: var(--label-size);
+      color: var(--on-surface-variant); background: var(--surface-container-low);
+      border: var(--rule-linen); padding: 0.35rem 0.6rem; border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+    .progress-chip strong { color: var(--on-surface); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      min-height: 38px; padding: 0.4rem 0.8rem; border-radius: var(--rounded);
+      border: var(--rule-sumi); font-size: 0.84rem; font-weight: 600; cursor: pointer;
+      transition: background-color 120ms, color 120ms;
+    }
+    .btn-primary { background: var(--primary); color: var(--on-primary); }
+    .btn-primary:hover { background: var(--tertiary); border-color: var(--tertiary); }
+    .btn-secondary { background: var(--surface-container-low); color: var(--on-surface); }
+    .btn-secondary:hover { background: var(--surface-container-high); }
+    .btn-accent { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+    .btn-accent:hover { opacity: 0.92; }
+    .btn-sm { min-height: 32px; padding: 0.25rem 0.6rem; font-size: 0.76rem; }
+
+    /* Views */
+    .app-view { display: none; }
+    .app-view.active { display: block; }
+
+    /* Vocab Learning Layout */
+    .page-grid {
+      display: grid; gap: var(--space-lg);
+      padding: var(--space-lg) 1.25rem 3rem;
+      max-width: 1240px; margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    .hero-masthead {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+      padding-bottom: 1rem; border-bottom: var(--rule-linen);
+    }
+    .kicker {
+      font-family: var(--font-label); font-size: var(--label-size);
+      text-transform: uppercase; letter-spacing: var(--label-tracking); color: var(--secondary);
+    }
+    .display-title {
+      font-family: var(--font-headline); font-weight: 600; font-size: var(--display-size);
+      line-height: 1.15; margin: 0.2rem 0; color: var(--on-surface);
+    }
+    .subhead-moss {
+      font-family: var(--font-headline); font-size: var(--subhead-size);
+      color: var(--secondary); margin: 0.25rem 0 0;
+    }
+    .seal-stamp {
+      border: 1px solid var(--tertiary); color: var(--tertiary);
+      font-family: var(--font-label); font-size: 0.72rem; letter-spacing: 0.14em;
+      padding: 0.45rem 0.35rem; writing-mode: vertical-rl; text-transform: uppercase;
+      flex-shrink: 0; user-select: none;
+    }
+
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 0.85rem;
+    }
+    .washi-card {
+      background: var(--surface-container-low); border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded); padding: 0.85rem 1rem;
+    }
+    .washi-card .label {
+      font-family: var(--font-label); font-size: 0.7rem; text-transform: uppercase;
+      letter-spacing: var(--label-tracking); color: var(--on-surface-variant); display: block;
+    }
+    .washi-card .value {
+      font-family: var(--font-headline); font-weight: 600; font-size: var(--headline-size);
+      color: var(--on-surface); line-height: 1.25; margin-top: 0.15rem;
+    }
+    .washi-card .note { color: var(--secondary); font-size: 0.78rem; margin-top: 0.15rem; }
+
+    /* Unit Selector */
+    .unit-nav-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .unit-select-wrap {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;
+    }
+    .unit-select {
+      min-height: 40px; padding: 0.4rem 0.75rem; border: var(--rule-sumi);
+      border-radius: var(--rounded); background: var(--surface-card);
+      color: var(--on-surface); font-size: 0.9rem; font-weight: 600; min-width: 240px;
+    }
+    .unit-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .unit-tab {
+      min-height: 36px; padding: 0.35rem 0.7rem; border-radius: var(--rounded);
+      border: var(--rule-linen); background: var(--surface-container-low);
+      color: var(--on-surface); cursor: pointer; font-size: 0.82rem; font-weight: 600;
+    }
+    .unit-tab.active { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+
+    /* Toolbar */
+    .toolbar-panel {
+      background: var(--surface-container-low); border: var(--rule-linen);
+      border-left: var(--rule-sumi-left); border-radius: var(--rounded);
+      padding: 0.95rem 1rem; display: flex; flex-direction: column; gap: 0.85rem;
+    }
+    .toolbar-top-row {
+      display: grid; grid-template-columns: minmax(220px, 1.3fr) auto; gap: 0.85rem; align-items: end;
+    }
+    .field-group { display: flex; flex-direction: column; gap: 0.3rem; }
+    .field-label {
+      font-family: var(--font-label); font-size: 0.72rem; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.08em; color: var(--on-surface);
+    }
+    .search-wrap { display: flex; gap: 0.5rem; align-items: center; }
+    .search-input {
+      width: 100%; min-height: 40px; padding: 0.4rem 0.75rem;
+      border: var(--rule-sumi); border-radius: var(--rounded);
+      background: var(--surface-card); color: var(--on-surface); font-size: 0.9rem;
+    }
+    .toggles-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .toggle-btn {
+      min-height: 40px; padding: 0.35rem 0.75rem; border: var(--rule-linen);
+      border-radius: var(--rounded); background: var(--surface-card);
+      color: var(--on-surface); font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .toggle-btn[aria-pressed="true"] { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+    .toggle-btn.cloze-active[aria-pressed="true"] { background: var(--tertiary); color: #fff; border-color: var(--tertiary); }
+
+    .pos-filter-row {
+      display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;
+      padding-top: 0.5rem; border-top: var(--rule-linen);
+    }
+    .pos-pill {
+      min-height: 34px; padding: 0.25rem 0.65rem; border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant); background: var(--surface-card);
+      color: var(--on-surface); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 0.35rem;
+    }
+    .pos-pill[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--on-surface); }
+    .pos-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .dot-N{background:var(--pos-noun)} .dot-V{background:var(--pos-verb)} .dot-Adj{background:var(--pos-adj)}
+    .dot-Adv{background:var(--pos-adv)} .dot-Prep{background:var(--pos-prep)} .dot-Conj{background:var(--pos-conj)}
+
+    .pos-badge {
+      display: inline-flex; align-items: center; padding: 0.16rem 0.5rem;
+      border-radius: var(--rounded); font-family: var(--font-label); font-size: 0.72rem;
+      font-weight: 500; white-space: nowrap;
+    }
+    .pos-N{background:var(--pos-noun-bg);color:var(--pos-noun);border:1px solid var(--pos-noun)}
+    .pos-V{background:var(--pos-verb-bg);color:var(--pos-verb);border:1px solid var(--pos-verb)}
+    .pos-Adj{background:var(--pos-adj-bg);color:var(--pos-adj);border:1px solid var(--pos-adj)}
+    .pos-Adv{background:var(--pos-adv-bg);color:var(--pos-adv);border:1px solid var(--pos-adv)}
+    .pos-Prep{background:var(--pos-prep-bg);color:var(--pos-prep);border:1px solid var(--pos-prep)}
+    .pos-Conj{background:var(--pos-conj-bg);color:var(--pos-conj);border:1px solid var(--pos-conj)}
+
+    .section-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 0.75rem; border-bottom: var(--rule-sumi); padding-bottom: 0.45rem;
+    }
+    .section-title { font-family: var(--font-headline); font-weight: 600; font-size: var(--headline-size); margin: 0; }
+    .section-meta { font-family: var(--font-label); font-size: 0.76rem; color: var(--secondary); }
+
+    /* Vocab Cards */
+    .vocab-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 1.1rem;
+      margin-top: 0.9rem;
+    }
+    .vocab-card {
+      background: var(--surface-card); border: var(--rule-linen);
+      border-left: 3px solid var(--outline); border-radius: var(--rounded);
+      padding: 1.1rem; display: flex; flex-direction: column; gap: 0.75rem;
+    }
+    .vocab-card.is-mastered { background: var(--surface-container-low); border-left-color: var(--secondary); }
+    .vocab-card-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem;
+      padding-bottom: 0.6rem; border-bottom: var(--rule-linen);
+    }
+    .hanzi-row { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+    .hanzi-char { font-family: var(--font-hanzi); font-size: 34px; line-height: 1.18; font-weight: 600; }
+    .pinyin-text { font-family: var(--font-label); font-size: 0.9rem; color: var(--tertiary); font-weight: 500; }
+    .meaning-text { font-weight: 600; font-size: 0.95rem; margin-top: 0.15rem; }
+    .is-hidden-field { filter: blur(5px); user-select: none; opacity: 0.35; }
+    .card-right-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; flex-shrink: 0; }
+    .master-btn {
+      min-height: 28px; padding: 0.15rem 0.5rem; border: var(--rule-linen); border-radius: var(--rounded);
+      background: var(--surface-container-low); color: var(--on-surface-variant);
+      font-family: var(--font-label); font-size: 0.7rem; cursor: pointer;
+    }
+    .master-btn[aria-pressed="true"] { background: var(--positive-bg); color: var(--positive); border-color: var(--positive); font-weight: 600; }
+    .write-one-btn {
+      min-height: 28px; padding: 0.15rem 0.5rem; border: 1px solid var(--navy); border-radius: var(--rounded);
+      background: #eff6ff; color: var(--navy); font-size: 0.72rem; font-weight: 600; cursor: pointer;
+    }
+    .write-one-btn:hover { background: var(--navy); color: #fff; }
+
+    .chunk-box { background: var(--surface-container-low); border-radius: var(--rounded); padding: 0.65rem 0.8rem; display: flex; flex-direction: column; gap: 0.35rem; }
+    .chunk-label { font-family: var(--font-label); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--secondary); }
+    .collocation-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .colloc-tag { background: var(--surface-card); border: var(--rule-linen); padding: 0.18rem 0.45rem; border-radius: var(--rounded); font-size: 0.83rem; }
+    .colloc-tag span { color: var(--on-surface-variant); font-size: 0.78rem; }
+    .mw-tip { font-size: 0.8rem; color: var(--on-surface-variant); border-top: var(--rule-linen); padding-top: 0.35rem; }
+    .mw-pattern { font-weight: 700; color: var(--pos-noun); margin-right: 0.3rem; }
+
+    .sentence-box { display: flex; flex-direction: column; gap: 0.25rem; }
+    .sentence-zh { font-size: 1rem; line-height: 1.6; }
+    .sentence-zh strong.kw-highlight { color: var(--tertiary); text-decoration: underline; text-underline-offset: 3px; }
+    .cloze-blank {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 3.2rem;
+      padding: 0.05rem 0.4rem; margin: 0 0.15rem; border: 1px dashed var(--tertiary);
+      border-radius: var(--rounded); background: var(--pos-verb-bg); color: var(--tertiary);
+      font-family: var(--font-label); font-size: 0.88rem; font-weight: 600; cursor: pointer;
+    }
+    .cloze-blank.revealed { border-style: solid; background: var(--positive-bg); border-color: var(--positive); color: var(--positive); font-family: var(--font-body); }
+    .sentence-py { font-family: var(--font-label); font-size: 0.78rem; color: var(--on-surface-variant); }
+    .sentence-vi { font-size: 0.86rem; }
+
+    /* Confusable Table */
+    .table-wrap { overflow-x: auto; background: var(--surface-card); border: var(--rule-linen); border-radius: var(--rounded); margin-top: 0.8rem; }
+    .diff-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem; }
+    .diff-table thead th {
+      font-family: var(--font-label); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em;
+      padding: 0.75rem 0.9rem; border-bottom: var(--rule-sumi); background: var(--surface-container-low);
+    }
+    .diff-table tbody td { padding: 0.8rem 0.9rem; border-bottom: var(--rule-linen); vertical-align: top; }
+    .pair-word { font-family: var(--font-hanzi); font-size: 1.25rem; font-weight: 600; display: block; }
+    .pair-pinyin { font-family: var(--font-label); font-size: 0.76rem; color: var(--on-surface-variant); display: block; margin-bottom: 0.3rem; }
+    .example-ok { color: var(--positive); margin-bottom: 0.3rem; }
+    .example-bad { color: var(--error); }
+
+    /* Mini Quiz */
+    .quiz-panel {
+      background: var(--surface-container-low); border: var(--rule-linen); border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded); padding: 1.1rem; margin-top: 0.8rem; display: flex; flex-direction: column; gap: 0.9rem;
+    }
+    .quiz-item { background: var(--surface-card); border: var(--rule-linen); border-radius: var(--rounded); padding: 0.85rem; display: flex; flex-direction: column; gap: 0.45rem; }
+    .quiz-q-title { font-weight: 600; font-size: 0.96rem; }
+    .quiz-q-py { font-family: var(--font-label); font-size: 0.78rem; color: var(--on-surface-variant); }
+    .quiz-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 0.45rem; }
+    .quiz-opt-btn {
+      min-height: 40px; padding: 0.4rem 0.7rem; border: var(--rule-linen); border-radius: var(--rounded);
+      background: var(--surface-container-low); color: var(--on-surface); font-size: 0.88rem; text-align: left; cursor: pointer;
+    }
+    .quiz-opt-btn.selected { border: 2px solid var(--primary); font-weight: 700; }
+    .quiz-opt-btn.correct { background: var(--positive-bg); border: 2px solid var(--positive); color: var(--positive); }
+    .quiz-opt-btn.wrong { background: var(--error-bg); border: 2px solid var(--error); color: var(--error); }
+    .quiz-feedback { font-size: 0.84rem; padding: 0.5rem 0.7rem; border-radius: var(--rounded); display: none; }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.is-ok { background: var(--positive-bg); color: var(--positive); border-left: 3px solid var(--positive); }
+    .quiz-feedback.is-err { background: var(--error-bg); color: var(--error); border-left: 3px solid var(--error); }
+    .quiz-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 0.5rem; border-top: var(--rule-linen); }
+
+    /* ===== WRITING PRACTICE VIEW (from luyen_viet_han_tu.html) ===== */
+    #practice-view { background: #e2e8f0; min-height: calc(100vh - 54px); padding-bottom: 36px; }
+    .p-bar {
+      position: sticky; top: 53px; z-index: 30;
+      background: #0f172a; color: #f8fafc; padding: 8px 14px;
+      display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 12px;
+    }
+    .p-bar .g { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .p-btn, .p-bar select, .p-bar input[type=number] {
+      background: #1e293b; color: #f8fafc; border: 1px solid #475569;
+      padding: 4px 8px; border-radius: 6px; font: 600 12px "Segoe UI", Arial, sans-serif; cursor: pointer;
+    }
+    .p-bar select { max-width: 220px; }
+    .p-bar option { background: #0f172a; }
+    .p-bar input[type=number] { width: 46px; text-align: center; cursor: text; }
+    .p-btn:hover { background: #334155; }
+    .p-btn.pv { background: #6d28d9; border-color: #6d28d9; }
+    .p-btn.pf { background: #0f766e; border-color: #0f766e; }
+    .p-btn.dl { background: #7f1d1d; border-color: #991b1b; display: none; }
+    .p-btn.go { background: #0284c7; border-color: #0284c7; margin-left: auto; }
+    .sheet {
+      width: 210mm; min-height: 297mm; margin: 14px auto 0; background: #fff;
+      padding: 10mm; box-shadow: 0 4px 18px rgba(15,23,42,.14); color: #0f172a;
+      font: 13px/1.4 "Segoe UI", Arial, sans-serif;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .sheet header {
+      border-bottom: 2px solid var(--navy); padding-bottom: 5px; margin-bottom: 9px;
+      display: flex; justify-content: space-between; align-items: flex-end;
+    }
+    .sheet h1 { font-size: 17px; color: var(--navy); margin: 0; }
+    #sub, .dt { font-size: 11px; color: var(--muted); }
+    .grp { margin-bottom: 10px; }
+    .gt { background: #f1f5f9; border-left: 4px solid var(--navy); padding: 3px 9px; font-weight: 700; font-size: 12.5px; color: var(--navy); margin-bottom: 4px; break-after: avoid; }
+    .nu { border: 1px solid #cbd5e1; border-radius: 4px; padding: 3px 8px; font-size: 10.5px; background: #f8fafc; margin-bottom: 5px; break-after: avoid; }
+    .wr { margin-bottom: 7px; break-inside: avoid; }
+    .wm { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 11px; margin-bottom: 2px; }
+    .hz { font: 700 15px "KaiTi", "STKaiti", "Noto Serif CJK SC", serif; margin-right: 4px; }
+    .wm i { color: var(--muted); margin: 0 3px; }
+    .co { color: var(--navy); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 48%; }
+    .sw { background: #fafafa; border: 1px solid #e2e8f0; border-bottom: 0; padding: 3px 6px; }
+    .sr { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .sb { font-size: 10.5px; font-weight: 700; color: var(--navy); min-width: 52px; }
+    .sb span { font: 12px "KaiTi", serif; margin-right: 2px; }
+    .ss { display: flex; flex-wrap: wrap; gap: 3px; }
+    .sx { width: 22px; height: 22px; border: 1px solid #e2e8f0; border-radius: 2px; background: #fff; display: flex; align-items: center; justify-content: center; }
+    .ld, .warn { font-size: 10px; color: #94a3b8; font-style: italic; }
+    .warn { color: #b45309; }
+    .p-grid {
+      display: grid; grid-template-columns: repeat(var(--cols), 1fr);
+      border-top: 1px solid #c27858; border-left: 1px solid #c27858; container-type: inline-size;
+    }
+    .cell {
+      position: relative; aspect-ratio: 1; border-right: 1px solid #c27858; border-bottom: 1px solid #c27858;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--pf); font-size: calc(100cqw / var(--cols) * .6); line-height: 1; overflow: hidden; user-select: none;
+    }
+    .cell::before, .cell::after { content: ""; position: absolute; pointer-events: none; }
+    .cell::before { left: 0; right: 0; top: 50%; border-top: 1px dashed #e5c6b8; }
+    .cell::after { top: 0; bottom: 0; left: 50%; border-left: 1px dashed #e5c6b8; }
+    .mi .cell {
+      background-image: linear-gradient(to top right, transparent calc(50% - .5px), #e5c6b8 50%, transparent calc(50% + .5px)),
+                        linear-gradient(to bottom right, transparent calc(50% - .5px), #e5c6b8 50%, transparent calc(50% + .5px));
+    }
+    .cell span { position: relative; z-index: 1; color: #0f172a; }
+    .cell.trace span { opacity: var(--op); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100; background: var(--modal-backdrop);
+      display: none; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog {
+      width: 100%; max-width: 880px; max-height: 88vh; background: var(--background);
+      border: var(--rule-sumi); border-radius: var(--rounded); display: flex; flex-direction: column; overflow: hidden;
+    }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      padding: 0.85rem 1.25rem; background: var(--surface-container-low); border-bottom: var(--rule-sumi);
+    }
+    .modal-title { font-family: var(--font-headline); font-size: 1.2rem; font-weight: 600; margin: 0; }
+    .modal-tabs { display: flex; gap: 0.45rem; padding: 0.6rem 1.25rem; background: var(--surface-container-low); border-bottom: var(--rule-linen); flex-wrap: wrap; }
+    .modal-tab-btn {
+      min-height: 36px; padding: 0.35rem 0.8rem; border-radius: var(--rounded);
+      border: var(--rule-linen); background: var(--surface-card); font-weight: 600; font-size: 0.82rem; cursor: pointer;
+    }
+    .modal-tab-btn[aria-selected="true"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+    .modal-body { padding: 1.15rem 1.25rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; }
+    .pos-guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 0.8rem; }
+    .pos-guide-card { background: var(--surface-card); border: var(--rule-linen); border-radius: var(--rounded); padding: 0.85rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .mw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 0.65rem; }
+    .mw-card { background: var(--surface-card); border: var(--rule-linen); border-left: 3px solid var(--pos-noun); border-radius: var(--rounded); padding: 0.7rem 0.85rem; }
+    .mw-char { font-family: var(--font-hanzi); font-size: 1.4rem; font-weight: 600; color: var(--pos-noun); }
+
+    dialog { margin: auto; padding: 16px; border: 1px solid #475569; border-radius: 8px; width: min(600px, 92vw); }
+    dialog::backdrop { background: rgba(0,0,0,.45); }
+    dialog input, dialog textarea { width: 100%; margin: 4px 0 8px; padding: 7px; font: 12.5px monospace; border: 1px solid #94a3b8; border-radius: 4px; }
+    dialog textarea { height: 220px; }
+
+    @media (max-width: 700px) {
+      .toolbar-top-row { grid-template-columns: 1fr; }
+      .hero-masthead { flex-direction: column; }
+      .seal-stamp { writing-mode: horizontal-tb; }
+    }
+    @media print {
+      @page { size: A4; margin: 7mm; }
+      body { background: #fff !important; }
+      .sticky-topbar, .p-bar, .warn, #study-view { display: none !important; }
+      #practice-view { display: block !important; background: #fff; padding: 0; }
+      .sheet { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- GLOBAL STICKY HEADER -->
+  <nav class="sticky-topbar" aria-label="Thanh điều hướng chính">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <span class="topbar-title">Chinese Master</span>
+        <div class="mode-switch" role="tablist">
+          <button type="button" class="mode-btn active" id="nav-study-btn" onclick="switchView('study')">Học từ vựng</button>
+          <button type="button" class="mode-btn" id="nav-practice-btn" onclick="switchView('practice')">Luyện viết A4</button>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="progress-chip" id="global-progress-chip">Đã thuộc: <strong>0</strong>/0</span>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="openJsonModal()">+ Quản lý Sách / JSON</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="openHandbookModal('pos')">Cẩm nang Từ loại &amp; Lượng từ</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- VIEW 1: HSK 5 CONTEXT & COLLOCATION STUDY -->
+  <div id="study-view" class="app-view active">
+    <main class="page-grid">
+      <header class="hero-masthead">
+        <div>
+          <div class="kicker">Sentence Mining · Chunking · Active Recall</div>
+          <h1 class="display-title">Học Từ Vựng Đa Giáo Trình &amp; Luyện Viết A4</h1>
+          <p class="subhead-moss">Quản lý nhiều bộ sách (HSK 5, HSK 6, sách khác...), sẵn sàng đưa lên GitHub Pages dùng trên mọi thiết bị.</p>
+        </div>
+        <div class="seal-stamp" aria-hidden="true">HSK5 · 精讲</div>
+      </header>
+
+      <section class="kpi-strip">
+        <div class="washi-card">
+          <span class="label">Số Unit đã nạp</span>
+          <div class="value" id="kpi-unit-count">0 Unit</div>
+          <div class="note">Hỗ trợ nạp thêm qua nút + Nạp JSON</div>
+        </div>
+        <div class="washi-card">
+          <span class="label">Lượng từ được quét</span>
+          <div class="value" id="kpi-mw-count">0 lượng từ</div>
+          <div class="note">Tự động gom nhóm trong Cẩm nang</div>
+        </div>
+        <div class="washi-card">
+          <span class="label">Từ đã đánh dấu thuộc</span>
+          <div class="value" id="kpi-mastered-count">0 / 0</div>
+          <div class="note">Tự động lưu trên trình duyệt</div>
+        </div>
+        <div class="washi-card">
+          <span class="label">Điểm Quiz Unit hiện tại</span>
+          <div class="value" id="kpi-quiz-score">— / 0</div>
+          <div class="note" id="kpi-quiz-note">Làm bài chốt cuối mỗi Unit</div>
+        </div>
+      </section>
+
+      <!-- Unit Navigation -->
+      <section class="unit-nav-row">
+        <div class="unit-select-wrap">
+          <label for="book-dropdown" class="field-label">Sách:</label>
+          <select id="book-dropdown" class="unit-select" style="min-width:190px;" onchange="selectBook(this.value)"></select>
+          <label for="unit-dropdown" class="field-label">Unit:</label>
+          <select id="unit-dropdown" class="unit-select" onchange="selectUnit(this.value)"></select>
+          <button type="button" class="btn btn-accent btn-sm" onclick="pushCurrentUnitToPractice()">Luyện viết cả Unit này</button>
+        </div>
+        <div class="unit-tabs" id="unit-tabs-container"></div>
+      </section>
+
+      <!-- Filter & Active Recall Toolbar -->
+      <section class="toolbar-panel">
+        <div class="toolbar-top-row">
+          <div class="field-group">
+            <label for="search-input" class="field-label">Tìm Chữ Hán, Pinyin hoặc Nghĩa</label>
+            <div class="search-wrap">
+              <input type="search" id="search-input" class="search-input" oninput="handleSearchInput(this.value)" placeholder="Ví dụ: 战争, zaisan, chiến tranh...">
+              <button type="button" class="btn btn-secondary" id="scope-toggle-btn" onclick="toggleSearchScope()">Phạm vi: Unit đang chọn</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">Học chủ động (Active Recall)</span>
+            <div class="toggles-row">
+              <button type="button" class="toggle-btn" id="toggle-pinyin-btn" aria-pressed="false" onclick="toggleActiveMode('hidePinyin')">Ẩn Pinyin</button>
+              <button type="button" class="toggle-btn" id="toggle-meaning-btn" aria-pressed="false" onclick="toggleActiveMode('hideMeaning')">Ẩn Nghĩa Việt</button>
+              <button type="button" class="toggle-btn cloze-active" id="toggle-cloze-btn" aria-pressed="false" onclick="toggleActiveMode('clozeMode')">Đục lỗ câu ví dụ</button>
+            </div>
+          </div>
+        </div>
+        <div class="pos-filter-row" role="group" aria-label="Lọc từ loại">
+          <span class="field-label" style="margin-right:0.25rem;">Từ loại:</span>
+          <button type="button" class="pos-pill" id="pos-btn-ALL" aria-pressed="true" onclick="setPosFilter('ALL')">Tất cả</button>
+          <button type="button" class="pos-pill" id="pos-btn-N" aria-pressed="false" onclick="setPosFilter('N')"><span class="pos-dot dot-N"></span>Danh từ</button>
+          <button type="button" class="pos-pill" id="pos-btn-V" aria-pressed="false" onclick="setPosFilter('V')"><span class="pos-dot dot-V"></span>Động từ</button>
+          <button type="button" class="pos-pill" id="pos-btn-Adj" aria-pressed="false" onclick="setPosFilter('Adj')"><span class="pos-dot dot-Adj"></span>Tính từ</button>
+          <button type="button" class="pos-pill" id="pos-btn-Adv" aria-pressed="false" onclick="setPosFilter('Adv')"><span class="pos-dot dot-Adv"></span>Phó từ</button>
+          <button type="button" class="pos-pill" id="pos-btn-Prep" aria-pressed="false" onclick="setPosFilter('Prep')"><span class="pos-dot dot-Prep"></span>Giới từ</button>
+          <button type="button" class="pos-pill" id="pos-btn-Conj" aria-pressed="false" onclick="setPosFilter('Conj')"><span class="pos-dot dot-Conj"></span>Liên từ</button>
+        </div>
+      </section>
+
+      <!-- Vocab Grid -->
+      <section>
+        <div class="section-header">
+          <h2 class="section-title" id="vocab-section-heading">Thẻ từ vựng ngữ cảnh</h2>
+          <span class="section-meta" id="vocab-count-meta">Hiển thị 0 / 0 từ</span>
+        </div>
+        <div id="vocab-grid" class="vocab-grid"></div>
+      </section>
+
+      <!-- Confusable Pairs -->
+      <section>
+        <div class="section-header">
+          <h2 class="section-title" id="diff-section-heading">Gỡ rối Từ cận nghĩa &amp; Dễ nhầm lẫn</h2>
+          <span class="section-meta">Đối chiếu theo ngữ cảnh &amp; kết hợp từ</span>
+        </div>
+        <div class="table-wrap">
+          <table class="diff-table">
+            <thead>
+              <tr>
+                <th style="width:22%;">Từ vựng &amp; Loại từ</th>
+                <th style="width:34%;">Khác biệt cốt lõi</th>
+                <th style="width:44%;">Câu đối chiếu Đúng vs Sai</th>
+              </tr>
+            </thead>
+            <tbody id="diff-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Mini Quiz -->
+      <section>
+        <div class="section-header">
+          <h2 class="section-title" id="quiz-section-heading">Mini Quiz Chốt Unit</h2>
+          <span class="section-meta">Điền từ theo ngữ cảnh (Cloze Test)</span>
+        </div>
+        <div class="quiz-panel">
+          <div id="quiz-questions-container" style="display:flex;flex-direction:column;gap:0.75rem;"></div>
+          <div class="quiz-actions">
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" onclick="checkUnitQuiz()">Kiểm tra đáp án</button>
+              <button type="button" class="btn btn-secondary" onclick="resetUnitQuiz()">Làm lại Unit này</button>
+            </div>
+            <div id="quiz-result-banner" style="font-family:var(--font-label);font-size:0.84rem;font-weight:600;"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- VIEW 2: HANZI WRITING PRACTICE SHEET -->
+  <div id="practice-view" class="app-view">
+    <div class="p-bar">
+      <div class="g">Bộ từ:
+        <select id="vs"></select>
+        <button class="p-btn dl" id="vdel" type="button">Xóa</button>
+        <label class="p-btn pv">+ Nạp file (.txt/.csv)<input id="vfile" type="file" accept=".txt,.csv" multiple hidden></label>
+        <button class="p-btn pv" id="vpaste" type="button">Dán từ</button>
+        <button class="p-btn pv" id="vtpl" type="button">Tải file mẫu</button>
+      </div>
+      <div class="g">Font:
+        <select id="fs">
+          <option value='"FontDuanNing","KaiTi",serif'>Đoàn Ninh (DuanNing)</option>
+          <option value='"FontHanhKhai","KaiTi",serif'>Hành Khải (CN_HANHKHAI)</option>
+          <option value='"FontAaZhenJi","KaiTi",serif'>Aa 你的眼眸亦是真迹</option>
+          <option value='"KaiTi","STKaiti",serif'>Khải thể hệ thống (KaiTi)</option>
+        </select>
+        <button class="p-btn dl" id="fdel" type="button">Xóa</button>
+        <label class="p-btn pf">+ Thêm font<input id="ffile" type="file" accept=".ttf,.otf,.woff,.woff2" multiple hidden></label>
+      </div>
+      <div class="g">
+        Ô/dòng <input type="number" data-s="cols" min="4" max="20">
+        Dòng <input type="number" data-s="rows" min="1" max="6">
+        Đè nét <input type="number" data-s="rep" min="0" max="15">
+        <select data-s="mode"><option value="alternate">Xen kẽ (tô – trống)</option><option value="fill">Tô liền nhau</option></select>
+        <select data-s="grid"><option value="tian">田字格</option><option value="mi">米字格</option></select>
+        Mờ <input type="range" data-s="opa" min=".1" max=".6" step=".02" style="width:60px"><span id="ov"></span>
+        <label><input type="checkbox" data-s="strokes"> Bút thuận</label>
+      </div>
+      <button class="p-btn go" type="button" id="print">In / Xuất PDF</button>
+    </div>
+
+    <main class="sheet">
+      <header>
+        <div><h1>Bảng luyện viết chữ Hán &amp; ôn từ vựng</h1><div id="sub"></div></div>
+        <div class="dt">Ngày luyện: ....................</div>
+      </header>
+      <div id="vocab"></div>
+    </main>
+  </div>
+
+  <!-- MODAL: HANDBOOK (6 POS + Measure Words) -->
+  <div class="modal-backdrop" id="handbook-modal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title">Cẩm nang Từ loại &amp; Lượng từ HSK 5</h2>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeHandbookModal()">Đóng</button>
+      </div>
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab-btn" id="modal-tab-pos" aria-selected="true" onclick="switchHandbookTab('pos')">Tab 1 — 6 Loại từ cốt lõi</button>
+        <button type="button" class="modal-tab-btn" id="modal-tab-mw" aria-selected="false" onclick="switchHandbookTab('mw')">Tab 2 — Tổng hợp Lượng từ (tự động quét)</button>
+      </div>
+      <div class="modal-body" id="handbook-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: BOOK / JSON / PROGRESS MANAGER -->
+  <div class="modal-backdrop" id="json-modal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title">Quản lý Sách, Nạp JSON &amp; Đồng bộ Tiến độ</h2>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeJsonModal()">Đóng</button>
+      </div>
+      <div class="modal-body">
+        <div style="background:var(--surface-container-low);padding:0.75rem 0.9rem;border-left:var(--rule-sumi-left);display:grid;gap:0.5rem;">
+          <div class="field-label">1. Tạo hoặc chọn bộ sách để nạp Unit</div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+            <input type="text" id="new-book-name" class="search-input" style="max-width:260px;min-height:34px;padding:0.25rem 0.6rem;" placeholder="Tên sách mới (vd: HSK 6, Giao tiếp...)">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="createNewBook()">+ Tạo sách mới</button>
+            <button type="button" class="btn btn-secondary btn-sm" style="color:var(--error);border-color:var(--error);" onclick="deleteCurrentBook()">Xóa sách đang chọn</button>
+          </div>
+        </div>
+
+        <div style="display:grid;gap:0.45rem;">
+          <div class="field-label">2. Nạp / Gộp dữ liệu Unit (JSON từ NotebookLM) vào sách đang chọn</div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <label class="btn btn-secondary btn-sm">Chọn file .json<input type="file" id="json-file-input" accept=".json,application/json" hidden onchange="handleJsonFile(this)"></label>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="exportCurrentBookJson()">Xuất JSON sách đang chọn</button>
+            <button type="button" class="btn btn-secondary btn-sm" style="color:var(--error);border-color:var(--error);" onclick="resetToDefaultUnits()">Khôi phục dữ liệu mặc định</button>
+          </div>
+          <textarea id="json-paste-area" style="width:100%;height:160px;padding:0.65rem;font:12px var(--font-label);border:var(--rule-sumi);border-radius:var(--rounded);background:var(--surface-card);" placeholder='Dán mảng JSON từ NotebookLM vào đây [ { "id": "unit1", ... } ]'></textarea>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+            <span id="json-status-msg" style="font-size:0.84rem;color:var(--secondary);font-weight:600;"></span>
+            <button type="button" class="btn btn-primary btn-sm" onclick="importJsonFromTextarea()">Gộp &amp; Lưu vào sách đang chọn</button>
+          </div>
+        </div>
+
+        <div style="background:var(--surface-container-low);padding:0.75rem 0.9rem;border-left:2px solid var(--secondary);display:grid;gap:0.5rem;">
+          <div class="field-label">3. Đồng bộ tiến độ (Đã thuộc &amp; Điểm Quiz) giữa các thiết bị</div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button type="button" class="btn btn-accent btn-sm" onclick="exportFullBackup()">Xuất Backup toàn bộ (Sách + Tiến độ)</button>
+            <label class="btn btn-secondary btn-sm">Khôi phục từ file Backup<input type="file" accept=".json,application/json" hidden onchange="importFullBackup(this)"></label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIALOG: PASTE VOCAB FOR WRITING PRACTICE -->
+  <dialog id="pd">
+    <b>Dán bộ từ vựng luyện viết</b>
+    <input id="pname" placeholder="Tên bộ từ (ví dụ: HSK5 - Unit 1)">
+    <textarea id="ptext" placeholder="# Tên nhóm&#10;> Ghi chú phân biệt nghĩa&#10;稳固|wěngù|động/tính|vững chắc|基础稳固 · 稳固地位"></textarea>
+    <button class="p-btn pv" id="psave" type="button">Lưu</button>
+    <button class="p-btn" style="background:#64748b" id="pcancel" type="button">Hủy</button>
+  </dialog>
+
+<script>
+const POS_META = {
+  N:    { code:'N',    name:'Danh từ',  zh:'名词', cls:'pos-N',    position:'Làm Chủ ngữ hoặc Tân ngữ; thường đi sau [Số từ + Lượng từ] hoặc định ngữ + 的.', pattern:'[Số từ + Lượng từ] + Danh từ' },
+  V:    { code:'V',    name:'Động từ',  zh:'动词', cls:'pos-V',    position:'Làm Vị ngữ trung tâm; đi sau Chủ ngữ/Phó từ, có thể mang Tân ngữ hoặc bổ ngữ.', pattern:'Chủ ngữ + (Phó từ) + Động từ + (Tân ngữ)' },
+  Adj:  { code:'Adj',  name:'Tính từ',  zh:'形容词', cls:'pos-Adj', position:'Làm Vị ngữ mô tả tính chất (sau 很, 真, 太) hoặc Định ngữ trước Danh từ.', pattern:'很/非常 + Tính từ · Tính từ + 的 + Danh từ' },
+  Adv:  { code:'Adv',  name:'Phó từ',   zh:'副词', cls:'pos-Adv',  position:'Luôn đứng TRƯỚC Động từ hoặc Tính từ để bổ sung mức độ, tần suất, thời gian, thái độ.', pattern:'Chủ ngữ + Phó từ + Động từ / Tính từ' },
+  Prep: { code:'Prep', name:'Giới từ',  zh:'介词', cls:'pos-Prep', position:'Đi kèm Danh từ/Đại từ tạo cụm Giới-Tân đứng TRƯỚC Động từ chỉ đối tượng, căn cứ.', pattern:'Giới từ + [Đối tượng] + Động từ chính' },
+  Conj: { code:'Conj', name:'Liên từ',  zh:'连词', cls:'pos-Conj', position:'Nối hai vế câu/cụm từ thể hiện quan hệ nhân quả, chuyển ngoặt, điều kiện, đối chiếu.', pattern:'Vế 1 + Liên từ + Vế 2' }
+};
+
+/* Dữ liệu mặc định ban đầu: HSK 5 (Unit 1–2 & Unit 73–76) */
+const DEFAULT_UNITS = [...([
+      {
+        id: `unit1`,
+        code: `Unit 1`,
+        range: `爱护 ~ 抱怨`,
+        title: `Unit 1 (爱护 ~ 抱怨)`,
+        summary: `Nhóm từ vựng mở đầu HSK 5 (vần A–B) tập trung vào tình cảm, hành động bảo quản, thủ tục hành chính và giao tiếp hằng ngày.`,
+        words: [
+          {
+            id: `u1_1`,
+            hanzi: `爱护`,
+            pinyin: `àihù`,
+            pos: `V`,
+            meaning: `yêu thương, bảo vệ, giữ gìn`,
+            collocations: [`爱护公物 (giữ gìn tài sản công)`, `爱护环境 (bảo vệ môi trường)`, `爱护眼睛 (bảo vệ đôi mắt)`],
+            mw: null,
+            sentence: {
+              zh: `每个人都应该爱护公共环境，不要随便乱扔垃圾。`,
+              py: `Měi gè rén dōu yīnggāi àihù gōnggòng huánjìng, bú yào suíbiàn luàn rēng lājī.`,
+              vi: `Mỗi người đều nên bảo vệ môi trường công cộng, đừng vứt rác bừa bãi.`
+            }
+          },
+          {
+            id: `u1_2`,
+            hanzi: `爱惜`,
+            pinyin: `àixī`,
+            pos: `V`,
+            meaning: `quý trọng, tiết kiệm, nâng niu`,
+            collocations: [`爱惜时间 (quý trọng thời gian)`, `爱惜粮食 (tiết kiệm lương thực)`, `爱惜身体 (giữ gìn sức khỏe)`],
+            mw: null,
+            sentence: {
+              zh: `我们应该爱惜时间，把精力用在最有意义的事情上。`,
+              py: `Wǒmen yīnggāi àixī shíjiān, bǎ jīnglì yòng zài zuì yǒu yìyì de shìqing shàng.`,
+              vi: `Chúng ta nên quý trọng thời gian, dồn sức lực vào những việc có ý nghĩa nhất.`
+            }
+          },
+          {
+            id: `u1_3`,
+            hanzi: `爱心`,
+            pinyin: `àixīn`,
+            pos: `N`,
+            meaning: `tấm lòng nhân ái, tình thương`,
+            collocations: [`献出爱心 (hiến tặng tấm lòng nhân ái)`, `充满爱心 (tràn đầy tình thương)`],
+            mw: {
+              word: `颗`,
+              pinyin: `kē`,
+              category: `Khái niệm trừu tượng & Tâm lý`,
+              pattern: `一颗爱心`,
+              tip: `Dùng 颗 (hạt, viên) cho những danh từ chỉ tấm lòng, trái tim hoặc phẩm chất tinh thần quý giá.`
+            },
+            sentence: {
+              zh: `她有一颗善良的爱心，经常去社区帮助孤寡老人。`,
+              py: `Tā yǒu yì kē shànliáng de àixīn, jīngcháng qù shèqū bāngzhù gūguǎ lǎorén.`,
+              vi: `Cô ấy có một tấm lòng nhân ái lương thiện, thường xuyên đến khu dân cư giúp đỡ người già neo đơn.`
+            }
+          },
+          {
+            id: `u1_4`,
+            hanzi: `安慰`,
+            pinyin: `ānwèi`,
+            pos: `V`,
+            meaning: `an ủi, động viên`,
+            collocations: [`安慰朋友 (an ủi bạn bè)`, `互相安慰 (an ủi lẫn nhau)`],
+            mw: null,
+            sentence: {
+              zh: `考试没考好时，妈妈总是温柔地安慰我，让我别灰心。`,
+              py: `Kǎoshì méi kǎohǎo shí, māma zǒngshì wēnróu de ānwèi wǒ, ràng wǒ bié huīxīn.`,
+              vi: `Mỗi khi thi không tốt, mẹ luôn dịu dàng an ủi tôi, bảo tôi đừng nản lòng.`
+            }
+          },
+          {
+            id: `u1_5`,
+            hanzi: `安装`,
+            pinyin: `ānzhuāng`,
+            pos: `V`,
+            meaning: `lắp đặt, cài đặt`,
+            collocations: [`安装软件 (cài đặt phần mềm)`, `安装空调 (lắp đặt điều hòa)`],
+            mw: null,
+            sentence: {
+              zh: `师傅今天上午过来帮我们安装新买的热水器。`,
+              py: `Shīfu jīntiān shàngwǔ guòlái bāng wǒmen ānzhuāng xīn mǎi de rèshuǐqì.`,
+              vi: `Thợ kỹ thuật sáng nay sẽ sang giúp chúng tôi lắp đặt bình nóng lạnh mới mua.`
+            }
+          },
+          {
+            id: `u1_6`,
+            hanzi: `岸`,
+            pinyin: `àn`,
+            pos: `N`,
+            meaning: `bờ (sông, hồ, biển)`,
+            collocations: [`河岸 (bờ sông)`, `上岸 (lên bờ)`, `海峡两岸 (hai bờ eo biển)`],
+            mw: null,
+            sentence: {
+              zh: `傍晚时分，许多人在江岸边散步，欣赏日落的美景。`,
+              py: `Bàngwǎn shífēn, xǔduō rén zài jiāng àn biān sànbù, xīnshǎng rìluò de měijǐng.`,
+              vi: `Vào lúc chập tối, rất nhiều người đi dạo bên bờ sông, ngắm cảnh hoàng hôn tuyệt đẹp.`
+            }
+          },
+          {
+            id: `u1_7`,
+            hanzi: `暗`,
+            pinyin: `àn`,
+            pos: `Adj`,
+            meaning: `tối, u ám; ngấm ngầm`,
+            collocations: [`光线太暗 (ánh sáng quá tối)`, `天色已暗 (trời đã tối)`, `暗暗决定 (âm thầm quyết định)`],
+            mw: null,
+            sentence: {
+              zh: `屋里的灯光太暗了，这样看书对眼睛很不好。`,
+              py: `Wū lǐ de dēngguāng tài àn le, zhèyàng kànshū duì yǎnjing hěn bù hǎo.`,
+              vi: `Ánh đèn trong phòng tối quá, đọc sách như vậy rất hại mắt.`
+            }
+          },
+          {
+            id: `u1_8`,
+            hanzi: `熬夜`,
+            pinyin: `áoyè`,
+            pos: `V`,
+            meaning: `thức khuya, thức đêm`,
+            collocations: [`经常熬夜 (thường xuyên thức khuya)`, `熬夜加班 (thức đêm tăng ca)`],
+            mw: null,
+            sentence: {
+              zh: `为了赶完这个项目报告，他已经连续熬夜三天了。`,
+              py: `Wèile gǎnwán zhège xiàngmù bàogào, tā yǐjīng liánxù áoyè sān tiān le.`,
+              vi: `Để làm kịp bản báo cáo dự án này, anh ấy đã thức đêm liên tục ba ngày rồi.`
+            }
+          },
+          {
+            id: `u1_9`,
+            hanzi: `把握`,
+            pinyin: `bǎwò`,
+            pos: `V`,
+            meaning: `nắm chắc, nắm bắt`,
+            collocations: [`把握机会 (nắm bắt cơ hội)`, `有把握 (có phần chắc)`, `把握方向 (nắm vững phương hướng)`],
+            mw: null,
+            sentence: {
+              zh: `机会总是留给有准备的人，你一定要好好把握。`,
+              py: `Jīhuì zǒngshì liúgěi yǒu zhǔnbèi de rén, nǐ yídìng yào hǎohǎo bǎwò.`,
+              vi: `Cơ hội luôn dành cho người có sự chuẩn bị, bạn nhất định phải nắm bắt thật tốt.`
+            }
+          },
+          {
+            id: `u1_10`,
+            hanzi: `摆`,
+            pinyin: `bǎi`,
+            pos: `V`,
+            meaning: `bày, đặt, sắp xếp; đung đưa`,
+            collocations: [`摆在桌上 (đặt trên bàn)`, `摆放整齐 (sắp xếp ngay ngắn)`, `摆手 (vẫy tay)`],
+            mw: null,
+            sentence: {
+              zh: `客人们快到了，请把水果和茶水摆在客厅的茶几上。`,
+              py: `Kèrénmen kuài dào le, qǐng bǎ shuǐguǒ hé cháshuǐ bǎi zài kètīng de chájī shàng.`,
+              vi: `Khách sắp đến rồi, hãy bày hoa quả và nước trà lên bàn trà phòng khách.`
+            }
+          },
+          {
+            id: `u1_11`,
+            hanzi: `办理`,
+            pinyin: `bànlǐ`,
+            pos: `V`,
+            meaning: `làm (thủ tục), giải quyết`,
+            collocations: [`办理手续 (làm thủ tục)`, `办理签证 (làm thị thực)`, `办理登记 (làm đăng ký)`],
+            mw: null,
+            sentence: {
+              zh: `新生入学后，需要在一周内办理好校园卡和住宿手续。`,
+              py: `Xīnshēng rùxué hòu, xūyào zài yì zhōu nèi bànlǐ hǎo xiàoyuánkǎ hé zhùsù shǒuxù.`,
+              vi: `Tân sinh viên sau khi nhập học cần hoàn tất thủ tục thẻ trường và ký túc xá trong vòng một tuần.`
+            }
+          },
+          {
+            id: `u1_12`,
+            hanzi: `傍晚`,
+            pinyin: `bàngwǎn`,
+            pos: `N`,
+            meaning: `chập tối, lúc hoàng hôn`,
+            collocations: [`昨天傍晚 (chập tối hôm qua)`, `傍晚时分 (lúc xế chiều tối)`],
+            mw: null,
+            sentence: {
+              zh: `夏天傍晚的风特别凉爽，最适合去公园里跑步。`,
+              py: `Xiàtiān bàngwǎn de fēng tèbié liángshuǎng, zuì shìhé qù gōngyuán lǐ pǎobù.`,
+              vi: `Gió chiều tối mùa hè vô cùng mát mẻ, thích hợp nhất để ra công viên chạy bộ.`
+            }
+          },
+          {
+            id: `u1_13`,
+            hanzi: `包裹`,
+            pinyin: `bāoguǒ`,
+            pos: `N`,
+            meaning: `bưu kiện, gói hàng`,
+            collocations: [`寄包裹 (gửi bưu kiện)`, `取包裹 (nhận gói hàng)`, `拆包裹 (bóc gói hàng)`],
+            mw: {
+              word: `个`,
+              pinyin: `gè`,
+              category: `Tài liệu & Đồ vật`,
+              pattern: `一个包裹`,
+              tip: `Bưu kiện có hình khối đóng gói hoàn chỉnh nên dùng lượng từ phổ thông 个 (hoặc 件 khi tính theo đơn hàng).`
+            },
+            sentence: {
+              zh: `楼下快递柜里有一个你的包裹，下班记得顺便取一下。`,
+              py: `Lóuxià kuàidìguì lǐ yǒu yí gè nǐ de bāoguǒ, xiàbān jìde shùnbiàn qǔ yíxià.`,
+              vi: `Trong tủ giao hàng dưới lầu có một gói hàng của bạn, tan làm nhớ tiện thể lấy nhé.`
+            }
+          },
+          {
+            id: `u1_14`,
+            hanzi: `包含`,
+            pinyin: `bāohán`,
+            pos: `V`,
+            meaning: `bao hàm, chứa đựng (ý nghĩa, nội dung)`,
+            collocations: [`包含深意 (chứa đựng ý nghĩa sâu xa)`, `包含着希望 (chứa đựng hy vọng)`],
+            mw: null,
+            sentence: {
+              zh: `这句话虽然很短，却包含着老师对我们的深切期待。`,
+              py: `Zhè jù huà suīrán hěn duǎn, què bāohán zhe lǎoshī duì wǒmen de shēnqiè qīdài.`,
+              vi: `Câu nói này tuy rất ngắn nhưng lại chứa đựng sự kỳ vọng sâu sắc của thầy cô dành cho chúng ta.`
+            }
+          },
+          {
+            id: `u1_15`,
+            hanzi: `包括`,
+            pinyin: `bāokuò`,
+            pos: `V`,
+            meaning: `bao gồm (liệt kê thành phần)`,
+            collocations: [`包括在内 (bao gồm bên trong)`, `包括……和…… (bao gồm… và…)`],
+            mw: null,
+            sentence: {
+              zh: `这次比赛的参赛者包括大学生、教师和企业员工。`,
+              py: `Zhè cì bǐsài de cānsàizhě bāokuò dàxuéshēng, jiàoshī hé qǐyè yuángōng.`,
+              vi: `Thí sinh của cuộc thi lần này bao gồm sinh viên đại học, giáo viên và nhân viên doanh nghiệp.`
+            }
+          },
+          {
+            id: `u1_16`,
+            hanzi: `薄`,
+            pinyin: `báo`,
+            pos: `Adj`,
+            meaning: `mỏng; nhạt (tình cảm, vị)`,
+            collocations: [`薄薄的一层 (một lớp mỏng)`, `穿得太薄 (mặc quá mỏng)`],
+            mw: null,
+            sentence: {
+              zh: `今天降温了，你只穿这么薄的外套肯定会觉得冷。`,
+              py: `Jīntiān jiàngwēn le, nǐ zhǐ chuān zhème báo de wàitào kěndìng huì juéde lěng.`,
+              vi: `Hôm nay trời giảm nhiệt rồi, bạn chỉ mặc áo khoác mỏng thế này chắc chắn sẽ thấy lạnh.`
+            }
+          },
+          {
+            id: `u1_17`,
+            hanzi: `宝贝`,
+            pinyin: `bǎobèi`,
+            pos: `N`,
+            meaning: `bảo bối, báu vật; con cưng`,
+            collocations: [`稀世宝贝 (báu vật hiếm có)`, `心肝宝贝 (cục cưng)`],
+            mw: {
+              word: `件`,
+              pinyin: `jiàn`,
+              category: `Tài liệu & Đồ vật`,
+              pattern: `一件宝贝`,
+              tip: `Khi chỉ đồ vật quý giá, dùng 件 (chiếc, món); khi gọi thân mật trẻ nhỏ có thể dùng 个.`
+            },
+            sentence: {
+              zh: `爷爷把那枚老怀表当成传家宝贝一样细心珍藏着。`,
+              py: `Yéye bǎ nà méi lǎo huáibiǎo dàngchéng chuánjiā bǎobèi yíyàng xìxīn zhēncáng zhe.`,
+              vi: `Ông nội nâng niu cất giữ chiếc đồng hồ quả quýt cũ ấy như một món báu vật gia truyền.`
+            }
+          },
+          {
+            id: `u1_18`,
+            hanzi: `宝贵`,
+            pinyin: `bǎoguì`,
+            pos: `Adj`,
+            meaning: `quý báu, quý giá`,
+            collocations: [`宝贵意见 (ý kiến quý báu)`, `宝贵经验 (kinh nghiệm quý báu)`, `宝贵时间 (thời gian quý giá)`],
+            mw: null,
+            sentence: {
+              zh: `非常感谢您在百忙之中提出这么多宝贵的建议。`,
+              py: `Fēicháng gǎnxiè nín zài bǎimáng zhī zhōng tíchū zhème duō bǎoguì de jiànyì.`,
+              vi: `Vô cùng cảm ơn ngài dù bận rộn vẫn đưa ra nhiều góp ý quý báu như vậy.`
+            }
+          },
+          {
+            id: `u1_19`,
+            hanzi: `保持`,
+            pinyin: `bǎochí`,
+            pos: `V`,
+            meaning: `duy trì, giữ vững (trạng thái, liên lạc)`,
+            collocations: [`保持联系 (giữ liên lạc)`, `保持安静 (giữ yên lặng)`, `保持健康 (duy trì sức khỏe)`],
+            mw: null,
+            sentence: {
+              zh: `毕业以后，大家也要经常打电话保持联系啊。`,
+              py: `Bìyè yǐhòu, dàjiā yě yào jīngcháng dǎ diànhuà bǎochí liánxì a.`,
+              vi: `Sau khi tốt nghiệp, mọi người cũng phải thường xuyên gọi điện giữ liên lạc nhé.`
+            }
+          },
+          {
+            id: `u1_20`,
+            hanzi: `保存`,
+            pinyin: `bǎocún`,
+            pos: `V`,
+            meaning: `bảo quản, lưu giữ (hiện vật, tập tin)`,
+            collocations: [`保存文件 (lưu tệp tin)`, `妥善保存 (bảo quản cẩn thận)`, `保存完好 (được giữ gìn nguyên vẹn)`],
+            mw: null,
+            sentence: {
+              zh: `写完文档后一定要记得随时保存，以免电脑突然关机。`,
+              py: `Xiěwán wéndàng hòu yídìng yào jìde suíshí bǎocún, yǐmiǎn diànnǎo tūrán guānjī.`,
+              vi: `Sau khi viết xong tài liệu nhất định phải nhớ lưu kịp thời, kẻo máy tính đột ngột tắt nguồn.`
+            }
+          },
+          {
+            id: `u1_21`,
+            hanzi: `保留`,
+            pinyin: `bǎoliú`,
+            pos: `V`,
+            meaning: `giữ lại, bảo lưu`,
+            collocations: [`保留意见 (bảo lưu ý kiến)`, `保留传统 (giữ gìn truyền thống)`, `毫无保留 (không giữ lại chút nào)`],
+            mw: null,
+            sentence: {
+              zh: `这座古镇至今仍然保留着几百年前的建筑风格。`,
+              py: `Zhè zuò gǔzhèn zhìjīn réngrán bǎoliú zhe jǐbǎi nián qián de jiànzhù fēnggé.`,
+              vi: `Cổ trấn này đến nay vẫn giữ lại được phong cách kiến trúc từ vài trăm năm trước.`
+            }
+          },
+          {
+            id: `u1_22`,
+            hanzi: `保险`,
+            pinyin: `bǎoxiǎn`,
+            pos: `N`,
+            meaning: `bảo hiểm`,
+            collocations: [`买保险 (mua bảo hiểm)`, `医疗保险 (bảo hiểm y tế)`, `社会保险 (bảo hiểm xã hội)`],
+            mw: {
+              word: `份`,
+              pinyin: `fèn`,
+              category: `Tài liệu & Đồ vật`,
+              pattern: `一份保险`,
+              tip: `Hợp đồng bảo hiểm đi theo bản, phần hồ sơ nên dùng lượng từ 份 (phần, bản).`
+            },
+            sentence: {
+              zh: `出国旅游之前，最好先为自己买一份意外伤害保险。`,
+              py: `Chūguó lǚyóu zhīqián, zuìhǎo xiān wèi zìjǐ mǎi yí fèn yìwài shānghài bǎoxiǎn.`,
+              vi: `Trước khi đi du lịch nước ngoài, tốt nhất nên mua cho mình một gói bảo hiểm tai nạn.`
+            }
+          },
+          {
+            id: `u1_23`,
+            hanzi: `报到`,
+            pinyin: `bàodào`,
+            pos: `V`,
+            meaning: `báo danh, trình diện`,
+            collocations: [`新生报到 (tân sinh viên nhập học trình diện)`, `按时报到 (trình diện đúng hạn)`],
+            mw: null,
+            sentence: {
+              zh: `新入职的员工下周一早上九点需要去人事部报到。`,
+              py: `Xīn rùzhí de yuángōng xià zhōuyī zǎoshang jiǔ diǎn xūyào qù rénshìbù bàodào.`,
+              vi: `Nhân viên mới nhận việc cần đến phòng nhân sự trình diện vào chín giờ sáng thứ Hai tuần sau.`
+            }
+          },
+          {
+            id: `u1_24`,
+            hanzi: `报道`,
+            pinyin: `bàodào`,
+            pos: `V`,
+            meaning: `đưa tin, tường thuật (báo chí)`,
+            collocations: [`新闻报道 (đưa tin thời sự)`, `现场报道 (tường thuật trực tiếp)`],
+            mw: null,
+            sentence: {
+              zh: `多家媒体对这次科学家的最新发现进行了详细报道。`,
+              py: `Duō jiā méitǐ duì zhè cì kēxuéjiā de zuìxīn fāxiàn jìnxíng le xiángxì bàodào.`,
+              vi: `Nhiều cơ quan truyền thông đã đưa tin chi tiết về phát hiện mới nhất lần này của các nhà khoa học.`
+            }
+          },
+          {
+            id: `u1_25`,
+            hanzi: `报告`,
+            pinyin: `bàogào`,
+            pos: `N`,
+            meaning: `bản báo cáo; bài diễn thuyết`,
+            collocations: [`写报告 (viết báo cáo)`, `研究报告 (báo cáo nghiên cứu)`, `作报告 (trình bày báo cáo)`],
+            mw: {
+              word: `份`,
+              pinyin: `fèn`,
+              category: `Tài liệu & Đồ vật`,
+              pattern: `一份报告`,
+              tip: `Tài liệu thành văn bản hoàn chỉnh như báo cáo, hợp đồng dùng 份 (hoặc 篇 nếu nhấn mạnh độ dài bài viết).`
+            },
+            sentence: {
+              zh: `经过两个月的调研，我们终于完成了一份详细的市场报告。`,
+              py: `Jīngguò liǎng gè yuè de diàoyán, wǒmen zhōngyú wánchéng le yí fèn xiángxì de shìchǎng bàogào.`,
+              vi: `Trải qua hai tháng khảo sát, chúng tôi cuối cùng đã hoàn thành một bản báo cáo thị trường chi tiết.`
+            }
+          },
+          {
+            id: `u1_26`,
+            hanzi: `报社`,
+            pinyin: `bàoshè`,
+            pos: `N`,
+            meaning: `tòa soạn báo`,
+            collocations: [`在报社工作 (làm việc ở tòa soạn)`, `联系报社 (liên hệ tòa soạn)`],
+            mw: {
+              word: `家`,
+              pinyin: `jiā`,
+              category: `Tổ chức & Địa điểm`,
+              pattern: `一家报社`,
+              tip: `Cơ quan, doanh nghiệp, tòa soạn, cửa hàng đều dùng lượng từ 家 (nhà, đơn vị).`
+            },
+            sentence: {
+              zh: `大学毕业后，哥哥进入一家著名的报社当了记者。`,
+              py: `Dàxué bìyè hòu, gēge jìnrù yì jiā zhùmíng de bàoshè dāng le jìzhě.`,
+              vi: `Sau khi tốt nghiệp đại học, anh trai tôi vào làm phóng viên cho một tòa soạn báo nổi tiếng.`
+            }
+          },
+          {
+            id: `u1_27`,
+            hanzi: `抱怨`,
+            pinyin: `bàoyuàn`,
+            pos: `V`,
+            meaning: `oán trách, phàn nàn`,
+            collocations: [`抱怨工作累 (than vãn công việc mệt)`, `不要抱怨 (đừng phàn nàn)`],
+            mw: null,
+            sentence: {
+              zh: `遇到困难时与其一味抱怨，不如冷静下来想办法解决。`,
+              py: `Yùdào kùnnan shí yǔqí yíwèi bàoyuàn, bùrú lěngjìng xiàlái xiǎng bànfǎ jiějué.`,
+              vi: `Khi gặp khó khăn thay vì chỉ biết phàn nàn, chi bằng bình tĩnh lại tìm cách giải quyết.`
+            }
+          }
+        ],
+        confusables: [
+          {
+            pair: `爱护 (V) vs 爱惜 (V)`,
+            posA: `V`,
+            posB: `V`,
+            pinyin: `àihù vs àixī`,
+            coreDiff: `<strong>爱护</strong> thiên về che chở, bảo vệ để không bị tổn hại (dùng cho người nhỏ hơn, động thực vật, tài sản công). <strong>爱惜</strong> thiên về trân trọng, không lãng phí những thứ quý giá như thời gian, lương thực, sức khỏe.`,
+            correct: `✓ 我们要<strong>爱护</strong>公共设施，也要<strong>爱惜</strong>每一粒粮食。 (Chúng ta cần bảo vệ công trình công cộng và trân trọng từng hạt gạo.)`,
+            wrong: `✗ 他从不<strong>爱护</strong>时间，总是拖延。 (Thời gian là thứ trừu tượng không thể "bảo vệ" tránh hư hỏng; phải dùng <strong>爱惜</strong>时间.)`
+          },
+          {
+            pair: `包含 (V) vs 包括 (V)`,
+            posA: `V`,
+            posB: `V`,
+            pinyin: `bāohán vs bāokuò`,
+            coreDiff: `<strong>包含</strong> nhấn mạnh bên trong ẩn chứa nội dung, ý nghĩa trừu tượng. <strong>包括</strong> dùng để liệt kê cụ thể các thành phần, bộ phận tạo nên tổng thể.`,
+            correct: `✓ 这张门票<strong>包括</strong>了博物馆的参观和讲解服务。 (Vé này bao gồm tham quan bảo tàng và dịch vụ thuyết minh.)`,
+            wrong: `✗ 考试范围<strong>包含</strong>第一课到第五课。 (Liệt kê phạm vi cụ thể các bài học nên dùng <strong>包括</strong> thay vì <strong>包含</strong>.)`
+          },
+          {
+            pair: `保持 (V) vs 保存 (V)`,
+            posA: `V`,
+            posB: `V`,
+            pinyin: `bǎochí vs bǎocún`,
+            coreDiff: `<strong>保持</strong> dùng cho trạng thái, khoảng cách, liên lạc, thái độ tiếp diễn lâu dài. <strong>保存</strong> dùng cho vật thể cụ thể, dữ liệu, tài liệu để không bị mất hoặc hư hỏng.`,
+            correct: `✓ 医院里请大家<strong>保持</strong>安静。 (Trong bệnh viện xin mọi người giữ yên lặng.)`,
+            wrong: `✗ 请把这份重要合同<strong>保持</strong>在保险柜里。 (Hợp đồng là vật cụ thể cần cất giữ; phải dùng <strong>保存</strong>.)`
+          },
+          {
+            pair: `报到 (V) vs 报道 (V)`,
+            posA: `V`,
+            posB: `V`,
+            pinyin: `bàodào vs bàodào`,
+            coreDiff: `Đồng âm khác nghĩa: <strong>报到</strong> (báo danh) là đến trình diện tại trường học, cơ quan, hội nghị. <strong>报道</strong> (đưa tin) là hoạt động truyền tải tin tức của báo chí, truyền thông.`,
+            correct: `✓ 明天上午八点，所有参会代表都要去大厅<strong>报到</strong>。 (8 giờ sáng mai, toàn bộ đại biểu cần tới sảnh lớn báo danh.)`,
+            wrong: `✗ 记者正在现场<strong>报到</strong>这场足球比赛。 (Tường thuật tin tức phải viết <strong>报道</strong>, không phải <strong>报到</strong>.)`
+          }
+        ],
+        quiz: [
+          {
+            q: `我们要养成勤俭节约的好习惯，______每一滴水、每一度电。`,
+            py: `Wǒmen yào yǎngchéng qínjiǎn jiéyuē de hǎo xíguàn, ______ měi yì dī shuǐ, měi yí dù diàn.`,
+            options: [`爱惜`, `安慰`, `安装`, `抱怨`],
+            answer: 0,
+            explain: `Chọn 爱惜 (trân trọng, tiết kiệm) đi với tài nguyên nước và điện; 爱护 thường đi với tài sản công hoặc sinh vật.`
+          },
+          {
+            q: `这趟旅游的费用已经______了来回机票和四晚酒店住宿。`,
+            py: `Zhè tàng lǚyóu de fèiyòng yǐjīng ______ le láihuí jīpiào hé sì wǎn jiǔdiàn zhùsù.`,
+            options: [`保留`, `包含`, `包括`, `保持`],
+            answer: 2,
+            explain: `包括 dùng để liệt kê cụ thể các hạng mục nằm trong chi phí (vé máy bay khứ hồi và khách sạn).`
+          },
+          {
+            q: `为了______身体健康，医生建议他不要经常熬夜，每天坚持运动。`,
+            py: `Wèile ______ shēntǐ jiànkāng, yīshēng jiànyì tā bú yào jīngcháng áoyè, měitiān jiānchí yùndòng.`,
+            options: [`保存`, `保持`, `办理`, `把握`],
+            answer: 1,
+            explain: `保持 + 健康 (duy trì trạng thái sức khỏe tốt). 保存 chỉ dùng để lưu giữ đồ vật hay dữ liệu.`
+          },
+          {
+            q: `下个月我们要去学校______，正式开始大学一年级的生活。`,
+            py: `Xià gè yuè wǒmen yào qù xuéxiào ______, zhèngshì kāishǐ dàxué yì niánjí de shēnghuó.`,
+            options: [`报道`, `报告`, `抱怨`, `报到`],
+            answer: 3,
+            explain: `报到 là đến trình diện, làm thủ tục nhập học hoặc nhận việc; phân biệt với 报道 (đưa tin).`
+          },
+          {
+            q: `这份市场调研______内容非常详尽，对公司制定明年计划很有帮助。`,
+            py: `Zhè fèn shìchǎng diàoyán ______ nèiróng fēicháng xiángjìn, duì gōngsī zhìdìng míngnián jìhuà hěn yǒu bāngzhù.`,
+            options: [`报社`, `包裹`, `报告`, `保险`],
+            answer: 2,
+            explain: `量词 份 + 调研报告 (bản báo cáo khảo sát thị trường) phù hợp hoàn toàn với ngữ cảnh.`
+          }
+        ]
+      },
+      {
+        id: `unit2`,
+        code: `Unit 2`,
+        range: `悲观 ~ 博物馆`,
+        title: `Unit 2 (悲观 ~ 博物馆)`,
+        summary: `Mở rộng vốn từ vần B về tâm lý, tư duy logic, lập luận, truyền thông và đời sống văn hóa.`,
+        words: [
+          {
+            id: `u2_1`,
+            hanzi: `悲观`,
+            pinyin: `bēiguān`,
+            pos: `Adj`,
+            meaning: `bi quan`,
+            collocations: [`态度悲观 (thái độ bi quan)`, `悲观情绪 (tâm lý bi quan)`],
+            mw: null,
+            sentence: {
+              zh: `面对暂时的挫折，我们不能太过悲观，而应该积极寻找出路。`,
+              py: `Miànduì zànshí de cuòzhé, wǒmen bù néng tàiguò bēiguān, ér yīnggāi jījí xúnzhǎo chūlù.`,
+              vi: `Đối mặt với trắc trở tạm thời, chúng ta không thể quá bi quan mà nên tích cực tìm lối thoát.`
+            }
+          },
+          {
+            id: `u2_2`,
+            hanzi: `背景`,
+            pinyin: `bèijǐng`,
+            pos: `N`,
+            meaning: `bối cảnh, nền tảng, phông nền`,
+            collocations: [`历史背景 (bối cảnh lịch sử)`, `教育背景 (nền tảng học vấn)`, `背景音乐 (nhạc nền)`],
+            mw: {
+              word: `个`,
+              pinyin: `gè`,
+              category: `Khái niệm trừu tượng & Tâm lý`,
+              pattern: `一个背景`,
+              tip: `Dùng 个 (hoặc 种) khi chỉ một bối cảnh lịch sử, văn hóa hay xuất thân cụ thể.`
+            },
+            sentence: {
+              zh: `读懂这部小说，必须先了解它所处的那个时代背景。`,
+              py: `Dúdǒng zhè bù xiǎoshuō, bìxū xiān liǎojiě tā suǒchǔ de nàge shídài bèijǐng.`,
+              vi: `Muốn hiểu thấu cuốn tiểu thuyết này, trước tiên phải nắm được bối cảnh thời đại của nó.`
+            }
+          },
+          {
+            id: `u2_3`,
+            hanzi: `被子`,
+            pinyin: `bèizi`,
+            pos: `N`,
+            meaning: `cái chăn, mền`,
+            collocations: [`盖被子 (đắp chăn)`, `叠被子 (gấp chăn)`, `晒被子 (phơi chăn)`],
+            mw: {
+              word: `床`,
+              pinyin: `chuáng`,
+              category: `Tài liệu & Đồ vật`,
+              pattern: `一床被子`,
+              tip: `Đồ trải giường, chăn màn dùng lượng từ đặc trưng 床 (vốn là chiếc giường, mở rộng sang vật phủ trên giường).`
+            },
+            sentence: {
+              zh: `今天阳光真好，我把衣柜里的那床厚被子拿出去晒一晒。`,
+              py: `Jīntiān yángguāng zhēn hǎo, wǒ bǎ yīguì lǐ de nà chuáng hòu bèizi ná chūqù shài yí shài.`,
+              vi: `Hôm nay nắng đẹp quá, tôi mang chiếc chăn dày trong tủ ra phơi một chút.`
+            }
+          },
+          {
+            id: `u2_4`,
+            hanzi: `本科`,
+            pinyin: `běnkē`,
+            pos: `N`,
+            meaning: `hệ đại học chính quy, bậc cử nhân`,
+            collocations: [`本科学历 (bằng cử nhân)`, `本科毕业 (tốt nghiệp đại học)`, `本科生 (sinh viên đại học)`],
+            mw: null,
+            sentence: {
+              zh: `这家研究所的招聘要求是至少具备本科以上学历。`,
+              py: `Zhè jiā yánjiūsuǒ de zhāopìn yāoqiú shì zhìshǎo jùbèi běnkē yǐshàng xuélì.`,
+              vi: `Yêu cầu tuyển dụng của viện nghiên cứu này là tối thiểu phải có trình độ đại học trở lên.`
+            }
+          },
+          {
+            id: `u2_5`,
+            hanzi: `本领`,
+            pinyin: `běnlǐng`,
+            pos: `N`,
+            meaning: `bản lĩnh, tài năng, kỹ năng`,
+            collocations: [`真本领 (tài năng thực thụ)`, `练就本领 (rèn luyện bản lĩnh)`],
+            mw: {
+              word: `项`,
+              pinyin: `xiàng`,
+              category: `Khái niệm trừu tượng & Tâm lý`,
+              pattern: `一项本领`,
+              tip: `Kỹ năng, năng lực từng hạng mục dùng lượng từ 项 (mục, hạng).`
+            },
+            sentence: {
+              zh: `年轻人只有踏踏实实学好一项本领，才能在社会上立足。`,
+              py: `Niánqīngrén zhǐyǒu tātāshíshí xuéhǎo yí xiàng běnlǐng, cáinéng zài shèhuì shàng lìzú.`,
+              vi: `Người trẻ chỉ khi học hành chắc chắn một kỹ năng thực thụ mới có thể đứng vững ngoài xã hội.`
+            }
+          },
+          {
+            id: `u2_6`,
+            hanzi: `本质`,
+            pinyin: `běnzhì`,
+            pos: `N`,
+            meaning: `bản chất`,
+            collocations: [`事物的本质 (bản chất sự vật)`, `本质区别 (khác biệt về bản chất)`],
+            mw: null,
+            sentence: {
+              zh: `看问题不能只停留在表面，而要学会抓住事情的本质。`,
+              py: `Kàn wèntí bù néng zhǐ tíngliú zài biǎomiàn, ér yào xuéhuì zhuāzhù shìqing de běnzhì.`,
+              vi: `Nhìn nhận vấn đề không thể chỉ dừng ở bề ngoài, mà phải học cách nắm bắt bản chất sự việc.`
+            }
+          },
+          {
+            id: `u2_7`,
+            hanzi: `比例`,
+            pinyin: `bǐlì`,
+            pos: `N`,
+            meaning: `tỉ lệ`,
+            collocations: [`男女比例 (tỉ lệ nam nữ)`, `按比例分配 (chia theo tỉ lệ)`],
+            mw: {
+              word: `个`,
+              pinyin: `gè`,
+              category: `Khái niệm trừu tượng & Tâm lý`,
+              pattern: `一个比例`,
+              tip: `Khi nhắc đến một con số tỉ lệ cụ thể hoặc một mức cân đối, dùng 个.`
+            },
+            sentence: {
+              zh: `调配这种咖啡时，水和咖啡粉必须保持一个合适的比例。`,
+              py: `Tiáopèi zhè zhǒng kāfēi shí, shuǐ hé kāfēifěn bìxū bǎochí yí gè héshì de bǐlì.`,
+              vi: `Khi pha loại cà phê này, nước và bột cà phê phải giữ một tỉ lệ thích hợp.`
+            }
+          },
+          {
+            id: `u2_8`,
+            hanzi: `必然`,
+            pinyin: `bìrán`,
+            pos: `Adj`,
+            meaning: `tất yếu, chắc chắn xảy ra`,
+            collocations: [`必然结果 (kết quả tất yếu)`, `必然联系 (mối liên hệ tất yếu)`],
+            mw: null,
+            sentence: {
+              zh: `长期不懈的努力，是通向成功的必然条件。`,
+              py: `Chángqī búxiè de nǔlì, shì tōngxiàng chénggōng de bìrán tiáojiàn.`,
+              vi: `Sự nỗ lực không ngừng nghỉ trong thời gian dài là điều kiện tất yếu dẫn tới thành công.`
+            }
+          },
+          {
+            id: `u2_9`,
+            hanzi: `必要`,
+            pinyin: `bìyào`,
+            pos: `Adj`,
+            meaning: `cần thiết`,
+            collocations: [`非常有必要 (rất cần thiết)`, `必要措施 (biện pháp cần thiết)`],
+            mw: null,
+            sentence: {
+              zh: `出发前再检查一遍行李和证件，这是完全必要的。`,
+              py: `Chūfā qián zài jiǎnchá yíbiàn xíngli hé zhèngjiàn, zhè shì wánquán bìyào de.`,
+              vi: `Trước khi xuất phát kiểm tra lại hành lý và giấy tờ một lượt, điều này hoàn toàn cần thiết.`
+            }
+          },
+          {
+            id: `u2_10`,
+            hanzi: `毕竟`,
+            pinyin: `bìjìng`,
+            pos: `Adv`,
+            meaning: `rốt cuộc, xét cho cùng`,
+            collocations: [`毕竟还年轻 (xét cho cùng vẫn còn trẻ)`, `毕竟是第一次 (dù sao cũng là lần đầu)`],
+            mw: null,
+            sentence: {
+              zh: `别对他要求太严了，他毕竟才刚来公司不到一个月。`,
+              py: `Bié duì tā yāoqiú tài yán le, tā bìjìng cái gāng lái gōngsī bú dào yí gè yuè.`,
+              vi: `Đừng yêu cầu anh ấy quá khắt khe, xét cho cùng anh ấy mới vào công ty chưa đầy một tháng.`
+            }
+          },
+          {
+            id: `u2_11`,
+            hanzi: `避免`,
+            pinyin: `bìmiǎn`,
+            pos: `V`,
+            meaning: `tránh khỏi, phòng tránh`,
+            collocations: [`避免误会 (tránh hiểu lầm)`, `避免发生意外 (tránh xảy ra sự cố)`],
+            mw: null,
+            sentence: {
+              zh: `为了避免上班高峰期堵车，我每天早上七点就出门了。`,
+              py: `Wèile bìmiǎn shàngbān gāofēngqī dǔchē, wǒ měitiān zǎoshang qī diǎn jiù chūmén le.`,
+              vi: `Để tránh tắc đường vào giờ cao điểm đi làm, mỗi sáng bảy giờ tôi đã ra khỏi nhà.`
+            }
+          },
+          {
+            id: `u2_12`,
+            hanzi: `编辑`,
+            pinyin: `biānjí`,
+            pos: `V`,
+            meaning: `biên tập, chỉnh sửa nội dung`,
+            collocations: [`编辑文章 (biên tập bài viết)`, `编辑视频 (chỉnh sửa video)`],
+            mw: null,
+            sentence: {
+              zh: `他花了一整晚来编辑这段记录校园生活的短片。`,
+              py: `Tā huā le yì zhěng wǎn lái biānjí zhè duàn jìlù xiàoyuán shēnghuó de duǎnpiàn.`,
+              vi: `Anh ấy đã dành cả một buổi tối để biên tập đoạn phim ngắn ghi lại đời sống học đường này.`
+            }
+          },
+          {
+            id: `u2_13`,
+            hanzi: `鞭炮`,
+            pinyin: `biānpào`,
+            pos: `N`,
+            meaning: `pháo nổ, tràng pháo`,
+            collocations: [`放鞭炮 (đốt pháo)`, `鞭炮声 (tiếng pháo)`],
+            mw: {
+              word: `挂`,
+              pinyin: `guà`,
+              category: `Tài liệu & Đồ vật`,
+              pattern: `一挂鞭炮`,
+              tip: `Pháo Tết thường kết thành dây dài treo lên nên dùng lượng từ 挂 (dây, tràng).`
+            },
+            sentence: {
+              zh: `除夕夜零点一到，村子里就响起了一挂挂喜庆的鞭炮。`,
+              py: `Chúxīyè língdiǎn yí dào, cūnzi lǐ jiù xiǎngqǐ le yí guàguà xǐqìng de biānpào.`,
+              vi: `Đêm giao thừa vừa điểm 0 giờ, trong làng liền vang lên từng tràng pháo rộn ràng đón Tết.`
+            }
+          },
+          {
+            id: `u2_14`,
+            hanzi: `便`,
+            pinyin: `biàn`,
+            pos: `Adv`,
+            meaning: `liền, bèn, thế là (văn viết)`,
+            collocations: [`不久便…… (chẳng bao lâu liền…)`, `于是便…… (thế là liền…)`],
+            mw: null,
+            sentence: {
+              zh: `太阳刚一落山，山谷里的气温便迅速降了下来。`,
+              py: `Tàiyáng gāng yí luòshān, shāngǔ lǐ de qìwēn biàn xùnsù jiàng le xiàlái.`,
+              vi: `Mặt trời vừa khuất núi, nhiệt độ trong thung lũng liền giảm xuống nhanh chóng.`
+            }
+          },
+          {
+            id: `u2_15`,
+            hanzi: `辩论`,
+            pinyin: `biànlùn`,
+            pos: `V`,
+            meaning: `tranh luận, biện luận`,
+            collocations: [`激烈辩论 (tranh luận gay gắt)`, `辩论比赛 (cuộc thi tranh biện)`],
+            mw: null,
+            sentence: {
+              zh: `正反两方围绕“人工智能是否会取代教师”展开了激烈辩论。`,
+              py: `Zhèngfǎn liǎng fāng wéirào "réngōng zhìnéng shìfǒu huì qǔdài jiàoshī" zhǎnkāi le jīliè biànlùn.`,
+              vi: `Hai đội ủng hộ và phản đối đã triển khai màn tranh luận sôi nổi xoay quanh chủ đề trí tuệ nhân tạo có thay thế giáo viên hay không.`
+            }
+          },
+          {
+            id: `u2_16`,
+            hanzi: `标点`,
+            pinyin: `biāodiǎn`,
+            pos: `N`,
+            meaning: `dấu câu`,
+            collocations: [`标点符号 (dấu câu)`, `加标点 (thêm dấu câu)`],
+            mw: {
+              word: `个`,
+              pinyin: `gè`,
+              category: `Ký hiệu & Ngôn ngữ`,
+              pattern: `一个标点`,
+              tip: `Mỗi ký hiệu dấu chấm, dấu phẩy tính riêng lẻ dùng lượng từ 个.`
+            },
+            sentence: {
+              zh: `写作文时千万不要忽视标点的使用，一个小逗号也能改变句意。`,
+              py: `Xiě zuòwén shí qiānwàn bú yào hūshì biāodiǎn de shǐyòng, yí gè xiǎo dòuhào yě néng gǎibiàn jùyì.`,
+              vi: `Khi viết văn tuyệt đối đừng xem nhẹ việc dùng dấu câu, một dấu phẩy nhỏ cũng có thể làm thay đổi nghĩa cả câu.`
+            }
+          },
+          {
+            id: `u2_17`,
+            hanzi: `标志`,
+            pinyin: `biāozhì`,
+            pos: `N`,
+            meaning: `biểu tượng, dấu hiệu, ký hiệu`,
+            collocations: [`交通标志 (biển báo giao thông)`, `重要标志 (dấu mốc quan trọng)`],
+            mw: {
+              word: `个`,
+              pinyin: `gè`,
+              category: `Ký hiệu & Ngôn ngữ`,
+              pattern: `一个标志`,
+              tip: `Dùng 个 cho từng biểu trưng, logo hoặc biển báo cụ thể.`
+            },
+            sentence: {
+              zh: `这座古老的钟楼已经成为我们城市最著名的标志之一。`,
+              py: `Zhè zuò gǔlǎo de zhōnglóu yǐjīng chéngwéi wǒmen chéngshì zuì zhùmíng de biāozhì zhī yī.`,
+              vi: `Tháp chuông cổ kính này đã trở thành một trong những biểu tượng nổi tiếng nhất của thành phố chúng tôi.`
+            }
+          },
+          {
+            id: `u2_18`,
+            hanzi: `表达`,
+            pinyin: `biǎodá`,
+            pos: `V`,
+            meaning: `diễn đạt, bày tỏ`,
+            collocations: [`表达感谢 (bày tỏ lòng biết ơn)`, `语言表达 (diễn đạt ngôn ngữ)`],
+            mw: null,
+            sentence: {
+              zh: `他用流利的中文向所有帮助过他的朋友表达了真诚的谢意。`,
+              py: `Tā yòng liúlì de Zhōngwén xiàng suǒyǒu bāngzhù guò tā de péngyou biǎodá le zhēnchéng de xièyì.`,
+              vi: `Anh ấy đã dùng tiếng Trung lưu loát để bày tỏ lòng cảm ơn chân thành tới tất cả bạn bè đã giúp đỡ mình.`
+            }
+          },
+          {
+            id: `u2_19`,
+            hanzi: `表面`,
+            pinyin: `biǎomiàn`,
+            pos: `N`,
+            meaning: `bề mặt, vẻ bề ngoài`,
+            collocations: [`地球表面 (bề mặt Trái Đất)`, `表面现象 (hiện tượng bề ngoài)`],
+            mw: null,
+            sentence: {
+              zh: `水面的冰层表面看起来很厚，其实下面依然非常危险。`,
+              py: `Shuǐmiàn de bīngcéng biǎomiàn kàn qǐlái hěn hòu, qíshí xiàmiàn yīrán fēicháng wēixiǎn.`,
+              vi: `Bề mặt lớp băng trên mặt nước trông có vẻ dày, thực ra bên dưới vẫn rất nguy hiểm.`
+            }
+          },
+          {
+            id: `u2_20`,
+            hanzi: `表明`,
+            pinyin: `biǎomíng`,
+            pos: `V`,
+            meaning: `biểu thị rõ, chứng tỏ`,
+            collocations: [`表明态度 (nêu rõ thái độ)`, `研究表明 (nghiên cứu chỉ ra rằng)`],
+            mw: null,
+            sentence: {
+              zh: `最新的调查数据表明，越来越多年轻人喜欢线上阅读。`,
+              py: `Zuìxīn de diàochá shùjù biǎomíng, yuèláiyuè duō niánqīngrén xǐhuan xiànshàng yuèdú.`,
+              vi: `Số liệu khảo sát mới nhất cho thấy ngày càng có nhiều người trẻ thích đọc sách trực tuyến.`
+            }
+          },
+          {
+            id: `u2_21`,
+            hanzi: `表情`,
+            pinyin: `biǎoqíng`,
+            pos: `N`,
+            meaning: `nét mặt, biểu cảm`,
+            collocations: [`面部表情 (biểu cảm khuôn mặt)`, `表情包 (bộ nhãn dán biểu cảm)`],
+            mw: {
+              word: `种`,
+              pinyin: `zhǒng`,
+              category: `Khái niệm trừu tượng & Tâm lý`,
+              pattern: `一种表情`,
+              tip: `Dùng 种 (loại, kiểu) hoặc 个 khi mô tả một sắc thái biểu cảm trên gương mặt.`
+            },
+            sentence: {
+              zh: `从他脸上严肃的表情可以看出，今天会议的内容非常重要。`,
+              py: `Cóng tā liǎn shàng yánsù de biǎoqíng kěyǐ kànchū, jīntiān huìyì de nèiróng fēicháng zhòngyào.`,
+              vi: `Từ nét mặt nghiêm túc của anh ấy có thể thấy nội dung cuộc họp hôm nay vô cùng quan trọng.`
+            }
+          },
+          {
+            id: `u2_22`,
+            hanzi: `表现`,
+            pinyin: `biǎoxiàn`,
+            pos: `V`,
+            meaning: `thể hiện, biểu hiện`,
+            collocations: [`表现出色 (thể hiện xuất sắc)`, `表现出兴趣 (tỏ ra hứng thú)`],
+            mw: null,
+            sentence: {
+              zh: `他在这次实习期间表现得非常积极，得到了主管的表扬。`,
+              py: `Tā zài zhè cì shíxí qījiān biǎoxiàn de fēicháng jījí, dédào le zhǔguǎn de biǎoyáng.`,
+              vi: `Trong đợt thực tập này anh ấy thể hiện rất tích cực và nhận được lời khen của quản lý.`
+            }
+          },
+          {
+            id: `u2_23`,
+            hanzi: `冰激凌`,
+            pinyin: `bīngjīlíng`,
+            pos: `N`,
+            meaning: `kem`,
+            collocations: [`吃冰激凌 (ăn kem)`, `巧克力冰激凌 (kem sô-cô-la)`],
+            mw: {
+              word: `个`,
+              pinyin: `gè`,
+              category: `Ẩm thực & Đồ uống`,
+              pattern: `一个冰激凌`,
+              tip: `Kem ốc quế hoặc kem que dùng lượng từ phổ thông 个 (hoặc 根 cho kem que, 盒 cho kem hộp).`
+            },
+            sentence: {
+              zh: `炎热的下午，来一个香草味的冰激凌真是太惬意了。`,
+              py: `Yánrè de xiàwǔ, lái yí gè xiāngcǎowèi de bīngjīlíng zhēnshì tài qièyì le.`,
+              vi: `Buổi chiều oi bức mà thưởng thức một cây kem vị vani thì thật sảng khoái.`
+            }
+          },
+          {
+            id: `u2_24`,
+            hanzi: `病毒`,
+            pinyin: `bìngdú`,
+            pos: `N`,
+            meaning: `vi-rút`,
+            collocations: [`流感病毒 (vi-rút cúm)`, `电脑病毒 (vi-rút máy tính)`],
+            mw: {
+              word: `种`,
+              pinyin: `zhǒng`,
+              category: `Khoa học & Y tế`,
+              pattern: `一种病毒`,
+              tip: `Phân loại chủng loại sinh học hoặc mã độc dùng lượng từ 种 (chủng, loại).`
+            },
+            sentence: {
+              zh: `勤洗手和开窗通风能够有效减少这种呼吸道病毒的传播。`,
+              py: `Qín xǐshǒu hé kāichuāng tōngfēng nénggòu yǒuxiào jiǎnshǎo zhè zhǒng hūxīdào bìngdú de chuánbō.`,
+              vi: `Thường xuyên rửa tay và mở cửa thông gió giúp giảm hiệu quả sự lây lan của loại vi-rút đường hô hấp này.`
+            }
+          },
+          {
+            id: `u2_25`,
+            hanzi: `玻璃`,
+            pinyin: `bōli`,
+            pos: `N`,
+            meaning: `thủy tinh, kính`,
+            collocations: [`窗户玻璃 (kính cửa sổ)`, `玻璃杯 (cốc thủy tinh)`, `擦玻璃 (lau kính)`],
+            mw: {
+              word: `块`,
+              pinyin: `kuài`,
+              category: `Tài liệu & Đồ vật`,
+              pattern: `一块玻璃`,
+              tip: `Vật liệu phẳng, dạng tấm hoặc mảnh như kính, đá, gỗ dùng lượng từ 块 (tấm, mảnh).`
+            },
+            sentence: {
+              zh: `大风吹开了窗户，不小心把阳台上的那块玻璃震碎了。`,
+              py: `Dàfēng chuīkāi le chuānghu, bù xiǎoxīn bǎ yángtái shàng de nà kuài bōli zhènsuì le.`,
+              vi: `Gió lớn thổi tung cửa sổ, vô tình làm rung vỡ tấm kính ngoài ban công.`
+            }
+          },
+          {
+            id: `u2_26`,
+            hanzi: `播放`,
+            pinyin: `bōfàng`,
+            pos: `V`,
+            meaning: `phát sóng, phát (nhạc, video)`,
+            collocations: [`播放音乐 (phát nhạc)`, `循环播放 (phát lặp lại)`, `播放记录 (lịch sử phát)`],
+            mw: null,
+            sentence: {
+              zh: `会议开始前，礼堂里一直循环播放着轻松的古典音乐。`,
+              py: `Huìyì kāishǐ qián, lǐtáng lǐ yìzhí xúnhuán bōfàng zhe qīngsōng de gǔdiǎn yīnyuè.`,
+              vi: `Trước khi hội nghị bắt đầu, hội trường liên tục phát những bản nhạc cổ điển nhẹ nhàng.`
+            }
+          },
+          {
+            id: `u2_27`,
+            hanzi: `脖子`,
+            pinyin: `bózi`,
+            pos: `N`,
+            meaning: `cái cổ`,
+            collocations: [`脖子疼 (đau cổ)`, `围在脖子上 (quàng lên cổ)`],
+            mw: null,
+            sentence: {
+              zh: `长时间低头看手机，很容易让脖子和肩膀感到酸痛。`,
+              py: `Cháng shíjiān dītóu kàn shǒujī, hěn róngyì ràng bózi hé jiānbǎng gǎndào suāntòng.`,
+              vi: `Cúi đầu nhìn điện thoại trong thời gian dài rất dễ khiến cổ và vai bị nhức mỏi.`
+            }
+          },
+          {
+            id: `u2_28`,
+            hanzi: `博物馆`,
+            pinyin: `bówùguǎn`,
+            pos: `N`,
+            meaning: `viện bảo tàng`,
+            collocations: [`历史博物馆 (bảo tàng lịch sử)`, `参观博物馆 (tham quan bảo tàng)`],
+            mw: {
+              word: `座`,
+              pinyin: `zuò`,
+              category: `Tổ chức & Địa điểm`,
+              pattern: `一座博物馆`,
+              tip: `Công trình kiến trúc quy mô lớn, trang trọng (núi, cầu, bảo tàng) ưu tiên dùng 座 (ngôi, tòa).`
+            },
+            sentence: {
+              zh: `周末我打算去市中心那座新开放的艺术博物馆看看。`,
+              py: `Zhōumò wǒ dǎsuàn qù shìzhōngxīn nà zuò xīn kāifàng de yìshù bówùguǎn kànkan.`,
+              vi: `Cuối tuần tôi dự định đi tham quan bảo tàng nghệ thuật mới mở ở trung tâm thành phố.`
+            }
+          }
+        ],
+        confusables: [
+          {
+            pair: `必然 (Adj) vs 必要 (Adj)`,
+            posA: `Adj`,
+            posB: `Adj`,
+            pinyin: `bìrán vs bìyào`,
+            coreDiff: `<strong>必然</strong> chỉ quy luật tất yếu, chắc chắn sẽ xảy ra (khách quan). <strong>必要</strong> chỉ mức độ cần thiết phải làm hoặc phải có (chủ quan hoặc yêu cầu thực tế).`,
+            correct: `✓ 熬夜工作<strong>必然</strong>会影响第二天的精神状态。 (Thức đêm làm việc tất yếu sẽ ảnh hưởng tinh thần ngày hôm sau.)`,
+            wrong: `✗ 我们有<strong>必然</strong>提前准备好所有材料。 (Diễn đạt sự cần thiết phải làm phải dùng <strong>必要</strong>: 有必要提前准备.)`
+          },
+          {
+            pair: `表达 (V) vs 表明 (V)`,
+            posA: `V`,
+            posB: `V`,
+            pinyin: `biǎodá vs biǎomíng`,
+            coreDiff: `<strong>表达</strong> là diễn đạt suy nghĩ, tình cảm, ý kiến bằng ngôn ngữ hoặc hành động (tân ngữ là 感情, 谢意, 想法). <strong>表明</strong> là chỉ rõ, chứng tỏ một sự thật khách quan hoặc lập trường rõ ràng.`,
+            correct: `✓ 实验结果<strong>表明</strong>这种新材料非常耐用。 (Kết quả thí nghiệm chứng tỏ loại vật liệu mới này rất bền.)`,
+            wrong: `✗ 他在信中<strong>表明</strong>了对家乡的思念。 (Bày tỏ tình cảm, nỗi nhớ phải dùng <strong>表达</strong>.)`
+          },
+          {
+            pair: `本质 (N) vs 表面 (N)`,
+            posA: `N`,
+            posB: `N`,
+            pinyin: `běnzhì vs biǎomiàn`,
+            coreDiff: `Cặp từ phản nghĩa cốt lõi: <strong>本质</strong> là thuộc tính sâu xa bên trong quyết định sự vật; <strong>表面</strong> là lớp ngoài cùng hoặc biểu hiện hời hợt bên ngoài.`,
+            correct: `✓ <strong>表面</strong>上他很平静，其实心里非常着急。 (Bề ngoài anh ấy rất bình tĩnh, thực ra trong lòng đang rất sốt ruột.)`,
+            wrong: `✗ 从<strong>本质</strong>上看，这件衣服只是颜色有点旧。 (Nhận xét lớp ngoài của đồ vật phải dùng <strong>表面</strong>.)`
+          }
+        ],
+        quiz: [
+          {
+            q: `遇到困难时不要轻易______，只要调整方法，事情还有转机。`,
+            py: `Yùdào kùnnan shí bú yào qīngyì ______, zhǐyào tiáozhěng fāngfǎ, shìqing hái yǒu zhuǎnjī.`,
+            options: [`悲观`, `必然`, `必要`, `本科`],
+            answer: 0,
+            explain: `Ngữ cảnh khuyên không nên nản lòng khi gặp khó khăn, chọn tính từ 悲观 (bi quan).`
+          },
+          {
+            q: `请大家按规定佩戴安全帽，以______施工现场发生意外事故。`,
+            py: `Qǐng dàjiā àn guīdìng pèidài ānquánmào, yǐ ______ shīgōng xiànchǎng fāshēng yìwài shìgù.`,
+            options: [`辩论`, `避免`, `播放`, `表达`],
+            answer: 1,
+            explain: `避免 + sự cố ngoài ý muốn (phòng tránh xảy ra tai nạn), hợp nghĩa an toàn lao động.`
+          },
+          {
+            q: `他______还是个孩子，说话难免有些不够周到，请你多包涵。`,
+            py: `Tā ______ hái shì gè háizi, shuōhuà nánmiǎn yǒuxiē bú gòu zhōudào, qǐng nǐ duō bāohán.`,
+            options: [`便`, `表面`, `毕竟`, `本质`],
+            answer: 2,
+            explain: `毕竟 (xét cho cùng, dù sao cũng) dùng để nhấn mạnh nguyên nhân khách quan nhằm thông cảm.`
+          },
+          {
+            q: `多项研究数据______，每天保持充足睡眠有助于提高记忆力。`,
+            py: `Duō xiàng yánjiū shùjù ______, měitiān bǎochí chōngzú shuìmián yǒuzhùyú tígāo jìyìlì.`,
+            options: [`表现`, `编辑`, `表明`, `表达`],
+            answer: 2,
+            explain: `研究数据表明 (số liệu nghiên cứu cho thấy / chứng tỏ rằng) là kết hợp cố định chuẩn HSK 5.`
+          },
+          {
+            q: `这座城市新建了一______现代科技______，周末吸引了很多学生前去参观。`,
+            py: `Zhè zuò chéngshì xīnjiàn le yí ______ xiàndài kējì ______, zhōumò xīyǐn le hěn duō xuésheng qiánqù cānguān.`,
+            options: [`床……被子`, `座……博物馆`, `块……玻璃`, `挂……鞭炮`],
+            answer: 1,
+            explain: `Lượng từ 座 đi với danh từ công trình lớn 博物馆 (一座现代科技博物馆).`
+          }
+        ]
+      }
+    ]), ...([
+      {
+        id: 'unit73',
+        code: 'Unit 73',
+        range: '愿望 ~ 在乎',
+        title: 'Unit 73 (愿望 ~ 在乎)',
+        summary: 'Tâm nguyện, vận chuyển, biến cố thiên tai và thái độ coi trọng',
+        words: [
+          {
+            id: 'u73_1', hanzi: '愿望', pinyin: 'yuàn wàng', pos: 'N',
+            meaning: 'nguyện vọng, mong ước',
+            collocations: ['实现愿望 (thực hiện nguyện vọng)', '美好的愿望 (mong ước tốt đẹp)', '共同的愿望 (nguyện vọng chung)'],
+            mw: { word: '个', pinyin: 'gè', category: 'Khái niệm trừu tượng & Tâm lý', pattern: '一个愿望', tip: 'Mỗi điều ước là một ý niệm độc lập trong tâm trí, dùng lượng từ phổ thông 个.' },
+            sentence: { zh: '他从小就有一个愿望，希望能环游世界。', py: 'Tā cóngxiǎo jiù yǒu yí gè yuànwàng, xīwàng néng huányóu shìjiè.', vi: 'Từ nhỏ anh ấy đã có một nguyện vọng là được đi du lịch vòng quanh thế giới.' }
+          },
+          {
+            id: 'u73_2', hanzi: '晕', pinyin: 'yūn', pos: 'V',
+            meaning: 'chóng mặt, ngất xỉu, say (xe/tàu)',
+            collocations: ['头晕 (chóng mặt)', '晕车 (say xe)', '晕倒 (ngất xỉu)'],
+            mw: null,
+            sentence: { zh: '因为空气不流通，我刚上车没多久就有点儿晕。', py: 'Yīnwèi kōngqì bù liútōng, wǒ gāng shàngchē méi duōjiǔ jiù yǒudiǎnr yūn.', vi: 'Vì không khí không lưu thông, tôi vừa lên xe chưa bao lâu đã hơi chóng mặt.' }
+          },
+          {
+            id: 'u73_3', hanzi: '越', pinyin: 'yuè', pos: 'Adv',
+            meaning: 'càng (dùng trong cấu trúc tăng tiến)',
+            collocations: ['越来越…… (càng ngày càng...)', '越……越…… (càng... càng...)', '越快越好 (càng nhanh càng tốt)'],
+            mw: null,
+            sentence: { zh: '汉语学习越深入，你就会觉得它越有意思。', py: 'Hànyǔ xuéxí yuè shēnrù, nǐ jiù huì juéde tā yuè yǒuyìsi.', vi: 'Việc học tiếng Hán càng đi sâu, bạn sẽ càng cảm thấy nó thú vị.' }
+          },
+          {
+            id: 'u73_4', hanzi: '阅读', pinyin: 'yuè dú', pos: 'V',
+            meaning: 'đọc, đọc hiểu (sách báo, tài liệu)',
+            collocations: ['大量阅读 (đọc nhiều)', '阅读理解 (đọc hiểu)', '阅读习惯 (thói quen đọc)'],
+            mw: null,
+            sentence: { zh: '每天坚持阅读半小时，能有效提高写作水平。', py: 'Měitiān jiānchí yuèdú bàn xiǎoshí, néng yǒuxiào tígāo xiězuò shuǐpíng.', vi: 'Kiên trì đọc sách nửa tiếng mỗi ngày giúp nâng cao trình độ viết hiệu quả.' }
+          },
+          {
+            id: 'u73_5', hanzi: '云彩', pinyin: 'yún cai', pos: 'N',
+            meaning: 'đám mây, mây',
+            collocations: ['白色的云彩 (đám mây trắng)', '飘动的云彩 (áng mây trôi)', '天上的云彩 (mây trên trời)'],
+            mw: { word: '朵', pinyin: 'duǒ', category: 'Hình dáng & Tự nhiên', pattern: '一朵云彩', tip: 'Mây bồng bềnh tụ lại thành khối mềm giống bông hoa, nên dùng 朵 (hoặc 片 cho mảng mây rộng).' },
+            sentence: { zh: '傍晚时分，天边飘来几朵彩色的云彩，非常好看。', py: 'Bàngwǎn shífēn, tiānbiān piāolái jǐ duǒ cǎisè de yúncai, fēicháng hǎokàn.', vi: 'Lúc hoàng hôn, chân trời trôi tới vài đám mây ngũ sắc, trông vô cùng đẹp.' }
+          },
+          {
+            id: 'u73_6', hanzi: '允许', pinyin: 'yǔn xǔ', pos: 'V',
+            meaning: 'cho phép, đồng ý',
+            collocations: ['允许进入 (cho phép vào)', '不允许吸烟 (không cho phép hút thuốc)', '条件允许 (điều kiện cho phép)'],
+            mw: null,
+            sentence: { zh: '博物馆内不允许拍照，请大家配合遵守规定。', py: 'Bówùguǎn nèi bù yǔnxǔ pāizhào, qǐng dàjiā pèihé zūnshǒu guīdìng.', vi: 'Trong bảo tàng không cho phép chụp ảnh, xin mọi người phối hợp tuân thủ quy định.' }
+          },
+          {
+            id: 'u73_7', hanzi: '运气', pinyin: 'yùn qi', pos: 'N',
+            meaning: 'vận may, may mắn',
+            collocations: ['运气很好 (vận may rất tốt)', '碰运气 (thử vận may)', '坏运气 (vận xui)'],
+            mw: { word: '种', pinyin: 'zhǒng', category: 'Khái niệm trừu tượng & Tâm lý', pattern: '一种运气', tip: 'Vận may không đếm rời được; khi nhấn mạnh dạng hay kiểu may mắn, dùng 种 (loại).' },
+            sentence: { zh: '这次能顺利买到最后一张票，真是运气太好了。', py: 'Zhè cì néng shùnlì mǎidào zuìhòu yì zhāng piào, zhēn shì yùnqi tài hǎo le.', vi: 'Lần này mua được chiếc vé cuối cùng suôn sẻ như vậy, đúng là vận may quá tốt.' }
+          },
+          {
+            id: 'u73_8', hanzi: '运输', pinyin: 'yùn shū', pos: 'V',
+            meaning: 'vận chuyển, chuyên chở',
+            collocations: ['交通运输 (giao thông vận tải)', '货物运输 (vận chuyển hàng hóa)', '铁路运输 (vận tải đường sắt)'],
+            mw: null,
+            sentence: { zh: '冷链技术的发展让生鲜食品的远程运输变得更安全。', py: 'Lěngliàn jìshù de fāzhǎn ràng shēngxiān shípǐn de yuǎnchéng yùnshū biànde gèng ānquán.', vi: 'Sự phát triển của công nghệ chuỗi lạnh giúp việc vận chuyển thực phẩm tươi sống đường dài an toàn hơn.' }
+          },
+          {
+            id: 'u73_9', hanzi: '运用', pinyin: 'yùn yòng', pos: 'V',
+            meaning: 'vận dụng, áp dụng linh hoạt',
+            collocations: ['灵活运用 (vận dụng linh hoạt)', '运用知识 (vận dụng kiến thức)', '综合运用 (vận dụng tổng hợp)'],
+            mw: null,
+            sentence: { zh: '学语言最重要的是把生词运用到日常对话中。', py: 'Xué yǔyán zuì zhòngyào de shì bǎ shēngcí yùnyòng dào rìcháng duìhuà zhōng.', vi: 'Học ngôn ngữ quan trọng nhất là vận dụng từ mới vào hội thoại hằng ngày.' }
+          },
+          {
+            id: 'u73_10', hanzi: '灾害', pinyin: 'zāi hài', pos: 'N',
+            meaning: 'thiên tai, tai họa (thiên nhiên/dịch bệnh)',
+            collocations: ['自然灾害 (thiên tai tự nhiên)', '减少灾害 (giảm nhẹ thiên tai)', '气象灾害 (thiên tai khí tượng)'],
+            mw: { word: '场', pinyin: 'chǎng', category: 'Sự kiện & Biến cố', pattern: '一场灾害', tip: 'Thiên tai diễn ra theo một đợt/trận có mở đầu và kết thúc, nên dùng 场 (hoặc 次).' },
+            sentence: { zh: '植树造林能够有效减少水土流失等自然灾害。', py: 'Zhíshù zàolín nénggòu yǒuxiào jiǎnshǎo shuǐtǔ liúshī děng zìrán zāihài.', vi: 'Trồng cây gây rừng có thể giảm thiểu hiệu quả các thiên tai tự nhiên như xói mòn đất.' }
+          },
+          {
+            id: 'u73_11', hanzi: '灾难', pinyin: 'zāi nàn', pos: 'N',
+            meaning: 'tai nạn lớn, thảm họa',
+            collocations: ['巨大的灾难 (thảm họa to lớn)', '灾难电影 (phim thảm họa)', '遭遇灾难 (gặp phải tai họa)'],
+            mw: { word: '场', pinyin: 'chǎng', category: 'Sự kiện & Biến cố', pattern: '一场灾难', tip: 'Thảm họa là một biến cố lớn giáng xuống, thường đi cùng lượng từ 场 (trận/cơn).' },
+            sentence: { zh: '面对突如其来的灾难，全国人民团结一致渡过难关。', py: 'Miànduì tūrúqílái de zāinàn, quánguó rénmín tuánjié yízhì dùguò nánguān.', vi: 'Đối mặt với thảm họa bất ngờ ập đến, nhân dân cả nước đoàn kết vượt qua khó khăn.' }
+          },
+          {
+            id: 'u73_12', hanzi: '在乎', pinyin: 'zài hu', pos: 'V',
+            meaning: 'để tâm, coi trọng, bận lòng',
+            collocations: ['不在乎 (không bận tâm)', '很在乎别人的看法 (rất để ý cách nhìn của người khác)'],
+            mw: null,
+            sentence: { zh: '真正的朋友不会在乎你现在是否富有。', py: 'Zhēnzhèng de péngyou bú huì zàihu nǐ xiànzài shìfǒu fùyǒu.', vi: 'Người bạn thật sự sẽ không bận tâm hiện tại bạn có giàu có hay không.' }
+          }
+        ],
+        confusables: [
+          {
+            pair: '灾害 (N) vs 灾难 (N)',
+            posA: 'N', posB: 'N',
+            pinyin: 'zāihài vs zāinàn',
+            coreDiff: '<strong>灾害</strong> thiên về sự tàn phá mang tính khách quan của tự nhiên, thời tiết hoặc sâu bệnh (自然灾害). <strong>灾难</strong> nhấn mạnh hậu quả đau thương, tai họa nặng nề đối với con người (có thể do thiên nhiên hoặc chiến tranh/nhân tạo).',
+            correct: '✓ 气象部门提前发布了<strong>自然灾害</strong>预警。(Cơ quan khí tượng cảnh báo thiên tai)',
+            wrong: '✗ 这场战争给当地百姓带来了严重的<strong>灾害</strong>。(Phải dùng <strong>灾难</strong> vì do con người gây ra)'
+          },
+          {
+            pair: '运用 (V) vs 使用 (V)',
+            posA: 'V', posB: 'V',
+            pinyin: 'yùnyòng vs shǐyòng',
+            coreDiff: '<strong>使用</strong> dùng cho đồ vật, công cụ cụ thể (使用手机, 使用工具). <strong>运用</strong> dùng cho phương pháp, kiến thức, kỹ năng, lý luận trừu tượng đòi hỏi sự linh hoạt.',
+            correct: '✓ 他能熟练地<strong>运用</strong>多种写作技巧。(Vận dụng kỹ năng viết)',
+            wrong: '✗ 请大家不要在教室里<strong>运用</strong>手机。(Đồ vật cụ thể phải dùng <strong>使用</strong>)'
+          }
+        ],
+        quiz: [
+          {
+            q: '学习外语不能只背单词，更重要的是学会在实际交流中灵活______。',
+            py: 'Xuéxí wàiyǔ bù néng zhǐ bèi dāncí, gèng zhòngyào de shì xuéhuì zài shíjì jiāoliú zhōng línghuó ______.',
+            options: ['运用', '运输', '允许', '在乎'],
+            answer: 0,
+            explain: 'Cụm cố định "灵活运用" (vận dụng linh hoạt) đi với phương pháp, kiến thức hoặc từ vựng.'
+          },
+          {
+            q: '暴雨引发了严重的泥石流，给当地造成了巨大的自然______。',
+            py: 'Bàoyǔ yǐnfā le yánzhòng de níshíliú, gěi dāngdì zàochéng le jùdà de zìrán ______.',
+            options: ['云彩', '灾害', '愿望', '运气'],
+            answer: 1,
+            explain: 'Cụm "自然灾害" (thiên tai tự nhiên) kết hợp chuẩn với mưa bão, lũ quét, sạt lở.'
+          },
+          {
+            q: '他平时非常______别人的评价，因此做决定时总是犹豫不决。',
+            py: 'Tā píngshí fēicháng ______ biérén de píngjià, yīncǐ zuò juédìng shí zǒngshì yóuyù bù jué.',
+            options: ['晕', '阅读', '在乎', '允许'],
+            answer: 2,
+            explain: '"在乎" mang nghĩa để tâm, coi trọng đánh giá/thái độ của người khác.'
+          },
+          {
+            q: '图书馆规定，未经______，读者不能把参考书带出阅览室。',
+            py: 'Túshūguǎn guīdìng, wèijīng ______, dúzhě bù néng bǎ cānkǎoshū dài chū yuèlǎnshì.',
+            options: ['运输', '允许', '阅读', '运用'],
+            answer: 1,
+            explain: '"未经允许" (chưa được cho phép) là cụm trang trọng rất hay gặp trong đề thi HSK 5.'
+          },
+          {
+            q: '孩子们的想法______丰富，老师就______鼓励他们大胆表达。',
+            py: 'Háizimen de xiǎngfǎ ______ fēngfù, lǎoshī jiù ______ gǔlì tāmen dàdǎn biǎodá.',
+            options: ['越……越……', '再……再……', '更……更……', '也……也……'],
+            answer: 0,
+            explain: 'Cặp phó từ tăng tiến "越……越……" (càng... càng...) diễn tả hai vế biến đổi tỉ lệ thuận.'
+          }
+        ]
+      },
+      {
+        id: 'unit74',
+        code: 'Unit 74',
+        range: '再三 ~ 战争',
+        title: 'Unit 74 (再三 ~ 战争)',
+        summary: 'Lặp lại nhấn mạnh, đánh giá khen chê, trách nhiệm và xung đột',
+        words: [
+          {
+            id: 'u74_1', hanzi: '再三', pinyin: 'zài sān', pos: 'Adv',
+            meaning: 'năm lần bảy lượt, nhiều lần tha thiết',
+            collocations: ['再三强调 (nhấn mạnh nhiều lần)', '再三考虑 (cân nhắc kỹ đi kỹ lại)', '再三叮嘱 (dặn đi dặn lại)'],
+            mw: null,
+            sentence: { zh: '出发前，妈妈再三叮嘱我路上一定要注意安全。', py: 'Chūfā qián, māma zàisān dīngzhǔ wǒ lùshang yídìng yào zhùyì ānquán.', vi: 'Trước khi lên đường, mẹ dặn đi dặn lại tôi trên đường nhất định phải chú ý an toàn.' }
+          },
+          {
+            id: 'u74_2', hanzi: '在于', pinyin: 'zài yú', pos: 'V',
+            meaning: 'nằm ở chỗ, cốt ở, tùy thuộc vào',
+            collocations: ['关键在于…… (mấu chốt nằm ở...)', '原因在于…… (nguyên nhân là ở...)', '成功在于坚持 (thành công cốt ở sự kiên trì)'],
+            mw: null,
+            sentence: { zh: '解决这个问题的关键在于加强团队之间的沟通。', py: 'Jiějué zhège wèntí de guānjiàn zàiyú jiāqiáng tuánduì zhījiān de gōutōng.', vi: 'Mấu chốt giải quyết vấn đề này nằm ở việc tăng cường giao tiếp giữa các thành viên.' }
+          },
+          {
+            id: 'u74_3', hanzi: '赞成', pinyin: 'zàn chéng', pos: 'V',
+            meaning: 'tán thành, đồng ý, ủng hộ (ý kiến/đề xuất)',
+            collocations: ['赞成这个意见 (tán thành ý kiến này)', '表示赞成 (bày tỏ sự tán thành)', '投赞成票 (bỏ phiếu thuận)'],
+            mw: null,
+            sentence: { zh: '大部分同事都赞成把会议时间改到下周一上午。', py: 'Dàbùfen tóngshì dōu zànchéng bǎ huìyì shíjiān gǎidào xià zhōuyī shàngwǔ.', vi: 'Phần lớn đồng nghiệp đều tán thành đổi thời gian họp sang sáng thứ Hai tuần tới.' }
+          },
+          {
+            id: 'u74_4', hanzi: '赞美', pinyin: 'zàn měi', pos: 'V',
+            meaning: 'ca ngợi, khen ngợi (vẻ đẹp, phẩm chất)',
+            collocations: ['赞美风景 (ca ngợi phong cảnh)', '赞美诗 (thơ ca ngợi)', '真诚地赞美 (khen ngợi chân thành)'],
+            mw: null,
+            sentence: { zh: '这首诗歌热情地赞美了劳动人民的勤劳与智慧。', py: 'Zhè shǒu shīgē rèqíng de zànměi le láodòng rénmín de qínláo yǔ zhìhuì.', vi: 'Bài thơ này nhiệt tình ca ngợi sự cần cù và trí tuệ của người lao động.' }
+          },
+          {
+            id: 'u74_5', hanzi: '糟糕', pinyin: 'zāo gāo', pos: 'Adj',
+            meaning: 'tồi tệ, gay go, hỏng bét',
+            collocations: ['天气太糟糕 (thời tiết quá tệ)', '情况变得糟糕 (tình hình trở nên tồi tệ)', '真糟糕！(Gay go thật!)'],
+            mw: null,
+            sentence: { zh: '真糟糕，我出门太急，把电脑充电器忘在家里了。', py: 'Zhēn zāogāo, wǒ chūmén tài jí, bǎ diànnǎo chōngdiànqì wàng zài jiālǐ le.', vi: 'Gay go thật, lúc ra khỏi nhà vội quá nên tôi để quên sạc máy tính ở nhà rồi.' }
+          },
+          {
+            id: 'u74_6', hanzi: '造成', pinyin: 'zào chéng', pos: 'V',
+            meaning: 'gây ra, dẫn đến (thường là hậu quả xấu)',
+            collocations: ['造成损失 (gây ra tổn thất)', '造成影响 (gây ảnh hưởng)', '造成交通堵塞 (gây ùn tắc giao thông)'],
+            mw: null,
+            sentence: { zh: '大雾天气给高速公路的通行造成了很大困难。', py: 'Dàwù tiānqì gěi gāosù gōnglù de tōngxíng zàochéng le hěn dà kùnnan.', vi: 'Thời tiết sương mù dày đặc đã gây ra nhiều khó khăn cho việc lưu thông trên cao tốc.' }
+          },
+          {
+            id: 'u74_7', hanzi: '则', pinyin: 'zé', pos: 'Conj',
+            meaning: 'thì, còn... thì (liên từ đối chiếu trong văn viết)',
+            collocations: ['前者……后者则…… (cái trước..., cái sau thì...)', '否则 (nếu không thì)', '有则改之 (có thì sửa)'],
+            mw: { word: '则', pinyin: 'zé', category: 'Tài liệu & Tin tức', pattern: '一则新闻', tip: 'Ngoài chức năng Liên từ văn viết, 则 còn là lượng từ chuyên dùng cho mẩu tin ngắn, quy tắc (一则通知).' },
+            sentence: { zh: '北方冬天寒冷干燥，南方则比较湿润温暖。', py: 'Běifāng dōngtiān hánlěng gānzào, nánfāng zé bǐjiào shīrùn wēnnuǎn.', vi: 'Mùa đông miền Bắc lạnh và khô, còn miền Nam thì khá ẩm ướt và ấm áp.' }
+          },
+          {
+            id: 'u74_8', hanzi: '责备', pinyin: 'zé bèi', pos: 'V',
+            meaning: 'trách móc, khiển trách',
+            collocations: ['互相责备 (trách móc lẫn nhau)', '严厉责备 (khiển trách nghiêm khắc)', '自我责备 (tự trách mình)'],
+            mw: null,
+            sentence: { zh: '事情已经发生了，互相责备解决不了任何问题。', py: 'Shìqing yǐjīng fāshēng le, hùxiāng zébèi jiějué bù liǎo rènhé wèntí.', vi: 'Chuyện đã xảy ra rồi, trách móc lẫn nhau cũng không giải quyết được vấn đề gì.' }
+          },
+          {
+            id: 'u74_9', hanzi: '摘', pinyin: 'zhāi', pos: 'V',
+            meaning: 'hái (hoa quả), tháo/bỏ (kính, mũ)',
+            collocations: ['摘苹果 (hái táo)', '摘下眼镜 (tháo kính xuống)', '摘帽子 (bỏ mũ ra)'],
+            mw: null,
+            sentence: { zh: '秋天到了，果园里挂满了红彤彤的苹果，等着人们去摘。', py: 'Qiūtiān dào le, guǒyuán lǐ guàmǎn le hóngtōngtōng de píngguǒ, děngzhe rénmen qù zhāi.', vi: 'Mùa thu đến rồi, trong vườn cây trĩu quả táo đỏ rực chờ mọi người đến hái.' }
+          },
+          {
+            id: 'u74_10', hanzi: '展开', pinyin: 'zhǎn kāi', pos: 'V',
+            meaning: 'triển khai, mở ra, tiến hành quy mô',
+            collocations: ['展开讨论 (triển khai thảo luận)', '展开调查 (tiến hành điều tra)', '展开翅膀 (dang rộng đôi cánh)'],
+            mw: null,
+            sentence: { zh: '针对这个新方案，参会代表们展开了热烈的讨论。', py: 'Zhēnduì zhège xīn fāng’àn, cānhuì dàibiǎomen zhǎnkāi le rèliè de tǎolùn.', vi: 'Xoay quanh phương án mới này, các đại biểu tham dự đã triển khai cuộc thảo luận sôi nổi.' }
+          },
+          {
+            id: 'u74_11', hanzi: '占', pinyin: 'zhàn', pos: 'V',
+            meaning: 'chiếm (tỉ lệ, diện tích, chỗ ngồi)',
+            collocations: ['占百分之三十 (chiếm 30%)', '占座位 (chiếm chỗ ngồi)', '占优势 (chiếm ưu thế)'],
+            mw: null,
+            sentence: { zh: '在这个项目中，研发费用占了总预算的一半以上。', py: 'Zài zhège xiàngmù zhōng, yánfā fèiyòng zhàn le zǒng yùsuàn de yíbàn yǐshàng.', vi: 'Trong dự án này, chi phí nghiên cứu và phát triển chiếm hơn một nửa tổng ngân sách.' }
+          },
+          {
+            id: 'u74_12', hanzi: '战争', pinyin: 'zhàn zhēng', pos: 'N',
+            meaning: 'chiến tranh',
+            collocations: ['发动战争 (phát động chiến tranh)', '反抗战争 (kháng chiến)', '远离战争 (tránh xa chiến tranh)'],
+            mw: { word: '场', pinyin: 'chǎng', category: 'Sự kiện & Biến cố', pattern: '一场战争', tip: 'Chiến tranh là một cuộc xung đột quy mô kéo dài qua các giai đoạn, luôn dùng lượng từ 场.' },
+            sentence: { zh: '无数普通人在这场漫长的战争中失去了家园。', py: 'Wúshù pǔtōngrén zài zhè chǎng màncháng de zhànzhēng zhōng shīqù le jiāyuán.', vi: 'Vô số người dân thường đã mất đi nhà cửa trong cuộc chiến tranh kéo dài này.' }
+          }
+        ],
+        confusables: [
+          {
+            pair: '赞成 (V) vs 赞美 (V)',
+            posA: 'V', posB: 'V',
+            pinyin: 'zànchéng vs zànměi',
+            coreDiff: '<strong>赞成</strong> là đồng ý, ủng hộ một quan điểm, kế hoạch hoặc hành động (trái nghĩa với 反对). <strong>赞美</strong> là ca ngợi vẻ đẹp, đức tính cao đẹp bằng lời văn/cảm xúc (khẩu ngữ ít dùng cho việc vặt, trang trọng hơn 夸奖).',
+            correct: '✓ 我完全<strong>赞成</strong>你提出的节约方案。(Tán thành phương án)',
+            wrong: '✗ 大家都在<strong>赞成</strong>这座古建筑的精美。(Phải dùng <strong>赞美</strong> vẻ đẹp)'
+          },
+          {
+            pair: '造成 (V) vs 引起 (V)',
+            posA: 'V', posB: 'V',
+            pinyin: 'zàochéng vs yǐnqǐ',
+            coreDiff: '<strong>造成</strong> thường dẫn đến hậu quả, kết quả tiêu cực cụ thể (造成损失, 造成伤亡). <strong>引起</strong> mang nghĩa khơi dậy, dẫn tới phản ứng, sự chú ý hoặc tranh luận (có thể tốt hoặc xấu: 引起兴趣, 引起注意).',
+            correct: '✓ 司机疲劳驾驶<strong>造成</strong>了这起交通事故。(Gây ra hậu quả tai nạn)',
+            wrong: '✗ 这部纪录片<strong>造成</strong>了观众的强烈共鸣。(Phải dùng <strong>引起</strong> sự đồng cảm)'
+          },
+          {
+            pair: '再三 (Adv) vs 再次 (Adv)',
+            posA: 'Adv', posB: 'Adv',
+            pinyin: 'zàisān vs zàicì',
+            coreDiff: '<strong>再三</strong> nhấn mạnh hành động lặp lại NHIỀU LẦN một cách tha thiết, cẩn trọng (再三考虑, 再三挽留). <strong>再次</strong> chỉ việc lặp lại THÊM MỘT LẦN NỮA (lần thứ hai trở lên, trung tính).',
+            correct: '✓ 经过<strong>再三</strong>权衡，他决定留下来继续读研。(Cân nhắc kỹ nhiều lần)',
+            wrong: '✗ 非常感谢您<strong>再三</strong>光临本店！(Chào khách quay lại lần nữa dùng <strong>再次</strong>)'
+          }
+        ],
+        quiz: [
+          {
+            q: '出发之前，导游______提醒游客不要擅自离开队伍。',
+            py: 'Chūfā zhīqián, dǎoyóu ______ tíxǐng yóukè bú yào shànzì líkāi duìwu.',
+            options: ['再三', '则', '糟糕', '展开'],
+            answer: 0,
+            explain: '"再三提醒" (nhắc nhở năm lần bảy lượt) diễn tả sự cẩn trọng, dặn đi dặn lại.'
+          },
+          {
+            q: '这场突发的大火给工厂______了严重的经济损失。',
+            py: 'Zhè chǎng tūfā de dàhuǒ gěi gōngchǎng ______ le yánzhòng de jīngjì sǔnshī.',
+            options: ['赞成', '造成', '占', '在于'],
+            answer: 1,
+            explain: 'Cụm cố định "造成损失" (gây ra tổn thất).'
+          },
+          {
+            q: '面对复杂的市场变化，公司团队立刻______了深入调研。',
+            py: 'Miànduì fùzá de shìchǎng biànhuà, gōngsī tuánduì lìkè ______ le shēnrù diàoyán.',
+            options: ['摘', '责备', '展开', '赞美'],
+            answer: 2,
+            explain: '"展开调研 / 展开讨论" là cụm động-tân chuẩn mang nghĩa triển khai điều tra/thảo luận.'
+          },
+          {
+            q: '城市里的年轻人在工作上投入精力多，老年人______更注重养生。',
+            py: 'Chéngshì lǐ de niánqīngrén zài gōngzuò shàng tóurù jīnglì duō, lǎoniánrén ______ gèng zhùzhòng yǎngshēng.',
+            options: ['则', '占', '再三', '在于'],
+            answer: 0,
+            explain: 'Liên từ "则" đứng đầu vế sau để đối chiếu hai nhóm đối tượng trong văn viết.'
+          },
+          {
+            q: '据统计，目前新能源车在该地区的销量已经______总销量的四成。',
+            py: 'Jù tǒngjì, mùqián xīn néngyuánchē zài gāi dìqū de xiāoliàng yǐjīng ______ zǒng xiāoliàng de sì chéng.',
+            options: ['摘', '赞成', '占', '造成'],
+            answer: 2,
+            explain: 'Động từ "占" dùng để biểu thị tỉ trọng, phần trăm chiếm giữ trong tổng thể.'
+          }
+        ]
+      },
+      {
+        id: 'unit75',
+        code: 'Unit 75',
+        range: '涨 ~ 照常',
+        title: 'Unit 75 (涨 ~ 照常)',
+        summary: 'Biến động giá cả, nắm vững kỹ năng, tài khoản, sự cố và sinh hoạt thường nhật',
+        words: [
+          {
+            id: 'u75_1', hanzi: '涨', pinyin: 'zhǎng', pos: 'V',
+            meaning: 'tăng lên, dâng lên (giá cả, lương, nước)',
+            collocations: ['涨价 (tăng giá)', '涨工资 (tăng lương)', '河水上涨 (nước sông dâng cao)'],
+            mw: null,
+            sentence: { zh: '最近原材料价格一直往上涨，产品成本也跟着提高了。', py: 'Zuìjìn yuáncáiliào jiàgé yìzhí wǎng shàng zhǎng, chǎnpǐn chéngběn yě gēnzhe tígāo le.', vi: 'Gần đây giá nguyên vật liệu cứ tăng lên mãi, chi phí sản phẩm cũng tăng theo.' }
+          },
+          {
+            id: 'u75_2', hanzi: '掌握', pinyin: 'zhǎng wò', pos: 'V',
+            meaning: 'nắm vững, làm chủ (kiến thức, kỹ năng, tình hình)',
+            collocations: ['掌握技术 (nắm vững kỹ thuật)', '掌握主动权 (nắm thế chủ động)', '熟练掌握 (nắm vững thành thạo)'],
+            mw: null,
+            sentence: { zh: '只要掌握了正确的记忆规律，背诵词汇就会轻松很多。', py: 'Zhǐyào zhǎngwò le zhèngquè de jìyì guīlǜ, bèisòng cíhuì jiù huì qīngsōng hěn duō.', vi: 'Chỉ cần nắm vững quy luật ghi nhớ đúng đắn thì việc học thuộc từ vựng sẽ nhẹ nhàng hơn nhiều.' }
+          },
+          {
+            id: 'u75_3', hanzi: '账户', pinyin: 'zhàng hù', pos: 'N',
+            meaning: 'tài khoản (ngân hàng, trực tuyến)',
+            collocations: ['银行账户 (tài khoản ngân hàng)', '开通账户 (mở tài khoản)', '账户余额 (số dư tài khoản)'],
+            mw: { word: '个', pinyin: 'gè', category: 'Tài liệu & Đồ vật', pattern: '一个账户', tip: 'Tài khoản là một đơn vị đăng ký độc lập, dùng lượng từ 个 (hoặc 笔 cho số tiền trong tài khoản).' },
+            sentence: { zh: '为了保障资金安全，请不要向陌生人透露你的银行账户密码。', py: 'Wèile bǎozhàng zījīn ānquán, qǐng bú yào xiàng mòshēngrén tòulù nǐ de yínháng zhànghù mìmǎ.', vi: 'Để bảo đảm an toàn tiền bạc, xin đừng tiết lộ mật khẩu tài khoản ngân hàng cho người lạ.' }
+          },
+          {
+            id: 'u75_4', hanzi: '障碍', pinyin: 'zhàng ài', pos: 'N',
+            meaning: 'chướng ngại, trở ngại, rào cản',
+            collocations: ['语言障碍 (rào cản ngôn ngữ)', '克服障碍 (vượt qua trở ngại)', '扫除障碍 (dọn sạch chướng ngại)'],
+            mw: { word: '道', pinyin: 'dào', category: 'Khái niệm trừu tượng & Tâm lý', pattern: '一道障碍', tip: 'Chướng ngại giống như một bức tường hoặc cửa ải chắn ngang phía trước, nên rất hay dùng 道 (hoặc 个).' },
+            sentence: { zh: '随着翻译软件的普及，跨国旅行中的语言障碍正在逐步缩小。', py: 'Suízhe fānyì ruǎnjiàn de pǔjí, kuàguó lǚxíng zhōng de yǔyán zhàng’ài zhèngzài zhúbù suōxiǎo.', vi: 'Cùng với sự phổ biến của phần mềm dịch thuật, rào cản ngôn ngữ khi du lịch nước ngoài đang dần thu hẹp.' }
+          },
+          {
+            id: 'u75_5', hanzi: '招待', pinyin: 'zhāo dài', pos: 'V',
+            meaning: 'chiêu đãi, tiếp đãi (khách khứa)',
+            collocations: ['热情招待 (tiếp đãi nhiệt tình)', '招待客人 (tiếp đãi khách)', '招待会 (tiệc chiêu đãi)'],
+            mw: null,
+            sentence: { zh: '每次我去阿姨家做客，她总是拿出最拿手的菜来招待我。', py: 'Měi cì wǒ qù āyí jiā zuòkè, tā zǒngshì náchū zuì náshǒu de cài lái zhāodài wǒ.', vi: 'Mỗi lần tôi sang nhà dì chơi, dì luôn trổ tài những món tủ nhất để tiếp đãi tôi.' }
+          },
+          {
+            id: 'u75_6', hanzi: '招手', pinyin: 'zhāo shǒu', pos: 'V',
+            meaning: 'vẫy tay (ra hiệu gọi hoặc chào)',
+            collocations: ['挥手/招手致意 (vẫy tay chào)', '向他招手 (vẫy tay gọi anh ấy)', '招手拦车 (vẫy tay đón xe)'],
+            mw: null,
+            sentence: { zh: '我刚走出地铁站，就看见朋友站在路边朝我招手。', py: 'Wǒ gāng zǒuchū dìtiězhàn, jiù kànjiàn péngyou zhàn zài lùbiān cháo wǒ zhāoshǒu.', vi: 'Tôi vừa bước ra khỏi ga tàu điện ngầm đã thấy bạn đứng bên đường vẫy tay gọi mình.' }
+          },
+          {
+            id: 'u75_7', hanzi: '着火', pinyin: 'zháo huǒ', pos: 'V',
+            meaning: 'bốc cháy, phát hỏa',
+            collocations: ['突然着火 (bỗng nhiên bốc cháy)', '着火点 (điểm cháy)', '厨房着火 (nhà bếp bị cháy)'],
+            mw: null,
+            sentence: { zh: '发现楼道着火时，千万不要乘坐电梯逃生。', py: 'Fāxiàn lóudào zháo huǒ shí, qiānwàn bú yào chéngzuò diàntī táoshēng.', vi: 'Khi phát hiện hành lang bốc cháy, tuyệt đối không được đi thang máy để thoát nạn.' }
+          },
+          {
+            id: 'u75_8', hanzi: '着凉', pinyin: 'zháo liáng', pos: 'V',
+            meaning: 'nhiễm lạnh, cảm lạnh',
+            collocations: ['小心着凉 (cẩn thận kẻo nhiễm lạnh)', '半夜着凉 (bị lạnh nửa đêm)', '着凉感冒 (cảm lạnh)'],
+            mw: null,
+            sentence: { zh: '夜里气温下降很快，睡觉记得盖好被子，别着凉了。', py: 'Yèlǐ qìwēn xiàjiàng hěn kuài, shuìjiào jìde gàihǎo bèizi, bié zháoliáng le.', vi: 'Ban đêm nhiệt độ giảm rất nhanh, đi ngủ nhớ đắp chăn kỹ kẻo bị nhiễm lạnh.' }
+          },
+          {
+            id: 'u75_9', hanzi: '召开', pinyin: 'zhào kāi', pos: 'V',
+            meaning: 'triệu tập, tổ chức (hội nghị, đại hội)',
+            collocations: ['召开会议 (tổ chức cuộc họp)', '召开新闻发布会 (tổ chức họp báo)', '如期召开 (tổ chức đúng kỳ hạn)'],
+            mw: null,
+            sentence: { zh: '学术研讨会将于下月十五日在北京正式召开。', py: 'Xuéshù yántǎohuì jiāngyú xià yuè shíwǔ rì zài Běijīng zhèngshì zhàokāi.', vi: 'Hội thảo học thuật sẽ chính thức được tổ chức tại Bắc Kinh vào ngày 15 tháng tới.' }
+          },
+          {
+            id: 'u75_10', hanzi: '照常', pinyin: 'zhào cháng', pos: 'Adv',
+            meaning: 'như thường lệ, vẫn như mọi khi',
+            collocations: ['照常营业 (mở cửa như thường lệ)', '照常上班 (đi làm như bình thường)', '一切照常 (mọi thứ vẫn như cũ)'],
+            mw: null,
+            sentence: { zh: '尽管今天下着小雨，早市依然照常营业。', py: 'Jǐnguǎn jīntiān xiàzhe xiǎoyǔ, zǎoshì yīrán zhàocháng yíngyè.', vi: 'Mặc dù hôm nay có mưa nhỏ, chợ sáng vẫn mở cửa buôn bán như thường lệ.' }
+          }
+        ],
+        confusables: [
+          {
+            pair: '召开 (V) vs 举行 (V)',
+            posA: 'V', posB: 'V',
+            pinyin: 'zhàokāi vs jǔxíng',
+            coreDiff: '<strong>召开</strong> chuyên dùng cho các cuộc họp, đại hội, hội thảo mang tính hội nghị bàn bạc (召开会议, 召开大会). <strong>举行</strong> phạm vi rộng hơn, dùng cho cả cuộc họp lẫn lễ cưới, thi đấu, triển lãm (举行婚礼, 举行比赛).',
+            correct: '✓ 学校决定明天下午<strong>召开</strong>全体教师会议。(Tổ chức họp giáo viên)',
+            wrong: '✗ 他们上个月在海边<strong>召开</strong>了一场浪漫的婚礼。(Lễ cưới phải dùng <strong>举行</strong>)'
+          },
+          {
+            pair: '掌握 (V) vs 了解 (V)',
+            posA: 'V', posB: 'V',
+            pinyin: 'zhǎngwò vs liǎojiě',
+            coreDiff: '<strong>了解</strong> là biết rõ, nắm bắt thông tin ở mức độ nhận thức. <strong>掌握</strong> sâu hơn: đã thấu hiểu và sử dụng/kiểm soát thành thạo kỹ năng, quy luật hoặc nắm giữ quyền chủ động.',
+            correct: '✓ 经过半年练习，她已经<strong>掌握</strong>了这门软件的操作。(Làm chủ thao tác)',
+            wrong: '✗ 我不太<strong>掌握</strong>他老家的风俗习惯。(Tìm hiểu biết về phong tục dùng <strong>了解</strong>)'
+          }
+        ],
+        quiz: [
+          {
+            q: '哪怕遇到再大的语言______，也不能阻挡她出国留学的决心。',
+            py: 'Nǎpà yùdào zài dà de yǔyán ______, yě bù néng zǔdǎng tā chūguó liúxué de juéxīn.',
+            options: ['账户', '障碍', '招手', '照常'],
+            answer: 1,
+            explain: 'Cụm cố định "语言障碍" (rào cản ngôn ngữ).'
+          },
+          {
+            q: '请确认您的个人银行______信息无误后，再点击确认转账。',
+            py: 'Qǐng quèrèn nín de gèrén yínháng ______ xìnxī wúwù hòu, zài diǎnjī quèrèn zhuǎnzhàng.',
+            options: ['账户', '障碍', '召开', '掌握'],
+            answer: 0,
+            explain: '"银行账户" (tài khoản ngân hàng) đi với thao tác chuyển khoản.'
+          },
+          {
+            q: '因为台风已经过去，明天所有的地铁线路都将______运营。',
+            py: 'Yīnwèi táifēng yǐjīng guòqù, míngtiān suǒyǒu de dìtiě xiànlù dōu jiāng ______ yùnyíng.',
+            options: ['着火', '着凉', '照常', '涨'],
+            answer: 2,
+            explain: 'Phó từ "照常" đứng trước động từ "运营" mang nghĩa vận hành bình thường trở lại.'
+          },
+          {
+            q: '刚进门，热情的主人就端上热茶和点心______我们。',
+            py: 'Gāng jìnmén, rèqíng de zhǔrén jiù duānshàng rèchá hé diǎnxin ______ wǒmen.',
+            options: ['招手', '招待', '召开', '掌握'],
+            answer: 1,
+            explain: '"招待" nghĩa là tiếp đãi, mời mọc khách đến nhà.'
+          },
+          {
+            q: '空调温度调得太低了，老人和孩子待久了很容易______。',
+            py: 'Kōngtiáo wēndù tiáo de tài dī le, lǎorén hé háizi dāi jiǔ le hěn róngyì ______.',
+            options: ['着火', '涨', '着凉', '招手'],
+            answer: 2,
+            explain: '"着凉" là bị nhiễm lạnh khi nhiệt độ thấp.'
+          }
+        ]
+      },
+      {
+        id: 'unit76',
+        code: 'Unit 76',
+        range: '哲学 ~ 整个',
+        title: 'Unit 76 (哲学 ~ 整个)',
+        summary: 'Tư duy triết học, nhắm mục tiêu, trân trọng, chẩn đoán và nỗ lực',
+        words: [
+          {
+            id: 'u76_1', hanzi: '哲学', pinyin: 'zhé xué', pos: 'N',
+            meaning: 'triết học, triết lý',
+            collocations: ['哲学家 (triết gia)', '人生哲学 (triết lý nhân sinh)', '学习哲学 (học triết học)'],
+            mw: { word: '门', pinyin: 'mén', category: 'Khái niệm trừu tượng & Lĩnh vực', pattern: '一门哲学', tip: 'Các môn học, ngành khoa học hay học thuật đều dùng lượng từ 门 (cánh cửa tri thức).' },
+            sentence: { zh: '哲学教会我们用更客观、冷静的眼光去看待生活。', py: 'Zhéxué jiāohuì wǒmen yòng gèng kèguān, lěngjìng de yǎnguāng qù kàndài shēnghuó.', vi: 'Triết học dạy chúng ta dùng ánh nhìn khách quan và điềm tĩnh hơn để nhìn nhận cuộc sống.' }
+          },
+          {
+            id: 'u76_2', hanzi: '针对', pinyin: 'zhēn duì', pos: 'Prep',
+            meaning: 'nhằm vào, đối với (vấn đề/đối tượng cụ thể)',
+            collocations: ['针对这个问题 (nhằm vào vấn đề này)', '具有针对性 (có tính trọng tâm)', '针对不同人群 (nhắm tới các nhóm đối tượng khác nhau)'],
+            mw: null,
+            sentence: { zh: '针对大家反映的噪音问题，物业公司已经制定了整改措施。', py: 'Zhēnduì dàjiā fǎnyìng de zàoyīn wèntí, wùyè gōngsī yǐjīng zhìdìng le zhěnggǎi cuòshī.', vi: 'Nhằm vào vấn đề tiếng ồn mà mọi người phản ánh, ban quản lý đã đưa ra biện pháp khắc phục.' }
+          },
+          {
+            id: 'u76_3', hanzi: '珍惜', pinyin: 'zhēn xī', pos: 'V',
+            meaning: 'trân trọng, giữ gìn quý trọng (thời gian, tình cảm)',
+            collocations: ['珍惜时间 (trân trọng thời gian)', '珍惜机会 (trân trọng cơ hội)', '珍惜彼此 (trân trọng nhau)'],
+            mw: null,
+            sentence: { zh: '青春非常短暂，我们应该好好珍惜眼前的每一天。', py: 'Qīngchūn fēicháng duǎnzàn, wǒmen yīnggāi hǎohāo zhēnxī yǎnqián de měi yì tiān.', vi: 'Tuổi trẻ rất ngắn ngủi, chúng ta nên trân trọng thật tốt từng ngày trước mắt.' }
+          },
+          {
+            id: 'u76_4', hanzi: '真实', pinyin: 'zhēn shí', pos: 'Adj',
+            meaning: 'chân thật, xác thực, có thật',
+            collocations: ['真实情况 (tình hình thực tế)', '真实感受 (cảm nhận thật)', '内容真实 (nội dung chân thực)'],
+            mw: null,
+            sentence: { zh: '这部纪录片以真实的镜头记录了普通牧民的日常生活。', py: 'Zhè bù jìlùpiàn yǐ zhēnshí de jìngtóu jìlù le pǔtōng mùmín de rìcháng shēnghuó.', vi: 'Bộ phim tài liệu này ghi lại đời sống thường nhật của người dân du mục bằng những thước phim chân thực.' }
+          },
+          {
+            id: 'u76_5', hanzi: '诊断', pinyin: 'zhěn duàn', pos: 'V',
+            meaning: 'chẩn đoán (bệnh tật hoặc sự cố)',
+            collocations: ['诊断病情 (chẩn đoán bệnh tình)', '医生诊断 (bác sĩ chẩn đoán)', '诊断结果 (kết quả chẩn đoán)'],
+            mw: null,
+            sentence: { zh: '经过仔细检查，医生初步诊断他只是普通感冒。', py: 'Jīngguò zǐxì jiǎnchá, yīshēng chūbù zhěnduàn tā zhǐshì pǔtōng gǎnmào.', vi: 'Sau khi kiểm tra kỹ lưỡng, bác sĩ chẩn đoán sơ bộ anh ấy chỉ bị cảm lạnh thông thường.' }
+          },
+          {
+            id: 'u76_6', hanzi: '枕头', pinyin: 'zhěn tou', pos: 'N',
+            meaning: 'cái gối',
+            collocations: ['软枕头 (gối mềm)', '换枕头 (đổi gối)', '枕头套 (vỏ gối)'],
+            mw: { word: '个', pinyin: 'gè', category: 'Tài liệu & Đồ vật', pattern: '一个枕头', tip: 'Đồ dùng cá nhân hình khối quen thuộc trong gia đình, dùng lượng từ phổ thông 个 (hoặc 只 khi đi theo cặp).' },
+            sentence: { zh: '选一个高度合适的枕头，有助于改善睡眠质量。', py: 'Xuǎn yí gè gāodù héshì de zhěntou, yǒuzhùyú gǎishàn shuìmián zhìliàng.', vi: 'Chọn một chiếc gối có độ cao phù hợp sẽ giúp cải thiện chất lượng giấc ngủ.' }
+          },
+          {
+            id: 'u76_7', hanzi: '振奋', pinyin: 'zhèn fèn', pos: 'V',
+            meaning: 'phấn chấn, cổ vũ tinh thần, làm hưng phấn',
+            collocations: ['振奋人心 (làm nức lòng người)', '振奋精神 (xốc lại tinh thần)', '令人振奋 (khiến người ta phấn chấn)'],
+            mw: null,
+            sentence: { zh: '听到中国女排夺冠的好消息，全场观众都感到十分振奋。', py: 'Tīngdào Zhōngguó nǚpái duóguàn de hǎo xiāoxi, quánchǎng guānzhòng dōu gǎndào shífēn zhènfèn.', vi: 'Nghe tin vui đội bóng chuyền nữ vô địch, khán giả cả sân đều cảm thấy vô cùng phấn chấn.' }
+          },
+          {
+            id: 'u76_8', hanzi: '睁', pinyin: 'zhēng', pos: 'V',
+            meaning: 'mở (mắt)',
+            collocations: ['睁开眼睛 (mở mắt ra)', '睁大眼睛 (trợn to mắt)', '睁一只眼闭一只眼 (nhắm mắt làm ngơ)'],
+            mw: null,
+            sentence: { zh: '清晨的阳光照进房间，他慢慢睁开眼睛，新的一天开始了。', py: 'Qīngchén de yángguāng zhàojìn fángjiān, tā mànmàn zhēngkāi yǎnjing, xīn de yì tiān kāishǐ le.', vi: 'Ánh nắng ban mai chiếu vào phòng, anh ấy từ từ mở mắt, một ngày mới bắt đầu.' }
+          },
+          {
+            id: 'u76_9', hanzi: '争取', pinyin: 'zhēng qǔ', pos: 'V',
+            meaning: 'tranh thủ, phấn đấu giành lấy (thời gian, cơ hội)',
+            collocations: ['争取时间 (tranh thủ thời gian)', '争取机会 (giành lấy cơ hội)', '争取胜利 (giành thắng lợi)'],
+            mw: null,
+            sentence: { zh: '我们要加紧准备，争取在下月底前完成全部测试。', py: 'Wǒmen yào jiājǐn zhǔnbèi, zhēngqǔ zài xià yuèdǐ qián wánchéng quánbù cèshì.', vi: 'Chúng ta cần khẩn trương chuẩn bị, phấn đấu hoàn thành toàn bộ bài kiểm tra trước cuối tháng sau.' }
+          },
+          {
+            id: 'u76_10', hanzi: '征求', pinyin: 'zhēng qiú', pos: 'V',
+            meaning: 'trưng cầu, xin (ý kiến, sự đồng ý)',
+            collocations: ['征求意见 (xin ý kiến)', '征求同意 (xin sự đồng ý)', '广泛征求 (trưng cầu rộng rãi)'],
+            mw: null,
+            sentence: { zh: '制定这项新制度前，管理层先向员工广泛征求了意见。', py: 'Zhìdìng zhè xiàng xīn zhìdù qián, guǎnlǐcéng xiān xiàng yuángōng guǎngfàn zhēngqiú le yìjian.', vi: 'Trước khi ban hành quy chế mới này, ban quản lý đã lấy ý kiến rộng rãi từ nhân viên.' }
+          },
+          {
+            id: 'u76_11', hanzi: '整个', pinyin: 'zhěng gè', pos: 'Adj',
+            meaning: 'toàn bộ, cả (kết hợp trực tiếp với danh từ)',
+            collocations: ['整个城市 (cả thành phố)', '整个过程 (toàn bộ quá trình)', '整个下午 (cả buổi chiều)'],
+            mw: null,
+            sentence: { zh: '整个下午他都在图书馆查资料，连水都顾不上喝。', py: 'Zhěnggè xiàwǔ tā dōu zài túshūguǎn chá zīliào, lián shuǐ dōu gùbushàng hē.', vi: 'Cả buổi chiều anh ấy đều tra tài liệu trong thư viện, đến nước cũng không kịp uống.' }
+          },
+          {
+            id: 'u76_12', hanzi: '证', pinyin: 'zhèng', pos: 'N',
+            meaning: 'chứng nhận, giấy phép, thẻ (thường ghép: 证件, 身份证)',
+            collocations: ['学生证 (thẻ sinh viên)', '驾驶证 (bằng lái xe)', '工作证 (thẻ nhân viên)'],
+            mw: { word: '张', pinyin: 'zhāng', category: 'Tài liệu & Đồ vật', pattern: '一张工作证', tip: 'Thẻ và giấy chứng nhận có bề mặt phẳng mỏng, nên đi cùng lượng từ 张 (tờ/tấm/chiếc thẻ).' },
+            sentence: { zh: '进入园区办公大楼时，请主动出示您的工作证。', py: 'Jìnrù yuánqū bàngōng dàlóu shí, qǐng zhǔdòng chūshì nín de gōngzuòzhèng.', vi: 'Khi bước vào tòa nhà văn phòng khu công nghệ, vui lòng chủ động xuất trình thẻ nhân viên.' }
+          }
+        ],
+        confusables: [
+          {
+            pair: '争取 (V) vs 征求 (V)',
+            posA: 'V', posB: 'V',
+            pinyin: 'zhēngqǔ vs zhēngqiú',
+            coreDiff: '<strong>争取</strong> là nỗ lực hành động để đạt được kết quả mong muốn (tân ngữ: 机会, 时间, 进步, 支持). <strong>征求</strong> là hỏi xin thái độ/đề xuất từ người khác (tân ngữ cố định: 意见, 建议, 同意).',
+            correct: '✓ 我们想先<strong>征求</strong>一下各位家长的意见。(Xin ý kiến phụ huynh)',
+            wrong: '✗ 他非常努力，终于<strong>征求</strong>到了出国培训的名额。(Giành lấy suất đào tạo dùng <strong>争取</strong>)'
+          },
+          {
+            pair: '珍惜 (V) vs 爱惜 (V)',
+            posA: 'V', posB: 'V',
+            pinyin: 'zhēnxī vs àixī',
+            coreDiff: '<strong>珍惜</strong> thường dùng cho những thứ vô hình, quý giá dễ trôi qua (珍惜时间, 珍惜友谊, 珍惜生命). <strong>爱惜</strong> có thể dùng cho cả đồ vật cụ thể với ý giữ gìn khỏi hư hỏng (爱惜粮食, 爱惜书本).',
+            correct: '✓ 大家应当<strong>珍惜</strong>来之不易的和平生活。(Trân trọng cuộc sống hòa bình)',
+            wrong: '✗ 图书馆的公物需要大家共同<strong>珍惜</strong>。(Giữ gìn đồ đạc công cộng dùng <strong>爱惜</strong>)'
+          }
+        ],
+        quiz: [
+          {
+            q: '______目前出现的库存积压问题，销售部提出了三项促销建议。',
+            py: '______ mùqián chūxiàn de kùcún jīyā wèntí, xiāoshòubù tíchū le sān xiàng cùxiāo jiànyì.',
+            options: ['针对', '珍惜', '征求', '振奋'],
+            answer: 0,
+            explain: 'Giới từ "针对" mở đầu cụm "针对……问题" (nhằm vào vấn đề...).'
+          },
+          {
+            q: '在正式公布方案前，委员会先向基层代表______了修改意见。',
+            py: 'Zài zhèngshì gōngbù fāng’àn qián, wěiyuánhuì xiān xiàng jīcéng dàibiǎo ______ le xiūgǎi yìjian.',
+            options: ['争取', '征求', '诊断', '珍惜'],
+            answer: 1,
+            explain: 'Cụm cố định "征求意见" (lấy/xin ý kiến đóng góp).'
+          },
+          {
+            q: '只要我们不放弃，就一定能为自己______到宝贵的面试机会。',
+            py: 'Zhǐyào wǒmen bú fàngqì, jiù yídìng néng wéi zìjǐ ______ dào bǎoguì de miànshì jīhuì.',
+            options: ['征求', '争取', '睁', '诊断'],
+            answer: 1,
+            explain: '"争取到……机会" mang nghĩa phấn đấu giành được cơ hội.'
+          },
+          {
+            q: '这个感人的______故事让在场的许多听众都流下了眼泪。',
+            py: 'Zhège gǎnrén de ______ gùshi ràng zàichǎng de xǔduō tīngzhòng dōu liúxià le yǎnlèi.',
+            options: ['整个', '真实', '哲学', '振奋'],
+            answer: 1,
+            explain: 'Tính từ "真实" đứng trước danh từ "故事" nghĩa là câu chuyện có thật.'
+          },
+          {
+            q: '这个消息太令人______了，大家多年的辛苦付出终于有了回报！',
+            py: 'Zhège xiāoxi tài lìng rén ______ le, dàjiā duōnián de xīnkǔ fùchū zhōngyú yǒu le huíbào!',
+            options: ['诊断', '睁', '振奋', '针对'],
+            answer: 2,
+            explain: 'Cụm "令人振奋" (khiến người ta phấn chấn).'
+          }
+        ]
+      }
+    ])];
+const DEFAULT_BOOKS = [
+  { id: 'hsk5', name: 'HSK 5 (Mới)', units: DEFAULT_UNITS }
+];
+
+/* ===== STATE & STORAGE ===== */
+const $ = id => document.getElementById(id);
+const HAN = /[\u4e00-\u9fff]/;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch { return null; } };
+const debounce = (f, ms = 180) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => f(...a), ms); }; };
+
+const BOOKS_KEY = 'ChineseMasterBooks_v1';
+const UNITS_KEY = 'HSK5MasterUnits_v1';
+let BOOKS_DATA = LS(BOOKS_KEY);
+if (!Array.isArray(BOOKS_DATA) || !BOOKS_DATA.length) {
+  const legacyUnits = LS(UNITS_KEY);
+  BOOKS_DATA = (Array.isArray(legacyUnits) && legacyUnits.length)
+    ? [{ id: 'hsk5', name: 'HSK 5 (Mới)', units: legacyUnits }]
+    : JSON.parse(JSON.stringify(DEFAULT_BOOKS));
+}
+
+const appState = Object.assign({
+  activeBookId: BOOKS_DATA[0].id,
+  activeUnitId: (BOOKS_DATA[0].units[0] && BOOKS_DATA[0].units[0].id) || '',
+  searchQuery: '', searchAllUnits: false, posFilter: 'ALL',
+  hidePinyin: false, hideMeaning: false, clozeMode: false,
+  revealedClozeIds: {}, masteredIds: {}, quizAnswers: {}, quizChecked: {}, handbookTab: 'pos'
+}, LS('HSK5MasterState_v1') || {});
+
+function getActiveBook() {
+  return BOOKS_DATA.find(b => b.id === appState.activeBookId) || BOOKS_DATA[0];
+}
+let UNITS_DATA = getActiveBook().units || [];
+
+const saveBooks = () => LS(BOOKS_KEY, BOOKS_DATA);
+const saveAppState = () => LS('HSK5MasterState_v1', {
+  activeBookId: appState.activeBookId,
+  activeUnitId: appState.activeUnitId, masteredIds: appState.masteredIds,
+  quizAnswers: appState.quizAnswers, quizChecked: appState.quizChecked,
+  hidePinyin: appState.hidePinyin, hideMeaning: appState.hideMeaning, clozeMode: appState.clozeMode
+});
+
+function switchView(view) {
+  $('study-view').classList.toggle('active', view === 'study');
+  $('practice-view').classList.toggle('active', view === 'practice');
+  $('nav-study-btn').classList.toggle('active', view === 'study');
+  $('nav-practice-btn').classList.toggle('active', view === 'practice');
+  if (view === 'practice') renderPractice();
+}
+
+function getActiveUnit() {
+  return UNITS_DATA.find(u => u.id === appState.activeUnitId) || UNITS_DATA[0];
+}
+function getAllWords() {
+  const list = [];
+  UNITS_DATA.forEach(u => (u.words || []).forEach(w => list.push({ unitId: u.id, unitCode: u.code, word: w })));
+  return list;
+}
+function stripToneMarks(str) { return (str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+
+/* ===== RENDER STUDY VIEW ===== */
+function renderUnitSelectors() {
+  const bdd = $('book-dropdown');
+  if (bdd) {
+    bdd.innerHTML = BOOKS_DATA.map(b => `<option value="${esc(b.id)}">${esc(b.name)} (${(b.units||[]).length} Unit)</option>`).join('');
+    if (!BOOKS_DATA.some(b => b.id === appState.activeBookId)) appState.activeBookId = BOOKS_DATA[0].id;
+    bdd.value = appState.activeBookId;
+  }
+  UNITS_DATA = getActiveBook().units || [];
+  const dd = $('unit-dropdown');
+  if (!UNITS_DATA.length) {
+    dd.innerHTML = '<option value="">(Sách trống — nạp JSON)</option>';
+    $('unit-tabs-container').innerHTML = '';
+    return;
+  }
+  dd.innerHTML = UNITS_DATA.map(u => `<option value="${esc(u.id)}">${esc(u.title || u.code)} (${(u.words||[]).length} từ)</option>`).join('');
+  if (!UNITS_DATA.some(u => u.id === appState.activeUnitId)) appState.activeUnitId = UNITS_DATA[0].id;
+  dd.value = appState.activeUnitId;
+
+  const tabs = $('unit-tabs-container');
+  const showTabs = UNITS_DATA.slice(0, 8);
+  tabs.innerHTML = showTabs.map(u => `<button type="button" class="unit-tab ${u.id === appState.activeUnitId ? 'active' : ''}" onclick="selectUnit('${esc(u.id)}')">${esc(u.code)}</button>`).join('') +
+    (UNITS_DATA.length > 8 ? `<span class="section-meta" style="align-self:center;">+${UNITS_DATA.length - 8} Unit trong menu</span>` : '');
+}
+
+function formatAnchorSentence(w) {
+  const s = (w.sentence && w.sentence.zh) || '';
+  if (!s) return '';
+  const kw = w.hanzi, idx = s.indexOf(kw);
+  if (idx === -1) return esc(s);
+  const before = esc(s.slice(0, idx)), after = esc(s.slice(idx + kw.length));
+  if (!appState.clozeMode) return `${before}<strong class="kw-highlight">${esc(kw)}</strong>${after}`;
+  const rev = !!appState.revealedClozeIds[w.id];
+  return `${before}<button type="button" class="cloze-blank ${rev ? 'revealed' : ''}" onclick="toggleClozeReveal('${esc(w.id)}')">${rev ? esc(kw) : '______'}</button>${after}`;
+}
+
+function renderVocabCards() {
+  const u = getActiveUnit();
+  const q = appState.searchQuery.trim(), qNorm = stripToneMarks(q);
+  const pool = appState.searchAllUnits ? getAllWords() : (u.words || []).map(w => ({ unitId: u.id, unitCode: u.code, word: w }));
+  const filtered = pool.filter(({ word: w }) => {
+    if (appState.posFilter !== 'ALL' && w.pos !== appState.posFilter) return false;
+    if (!qNorm) return true;
+    return w.hanzi.includes(q) || stripToneMarks(w.pinyin).includes(qNorm) || stripToneMarks(w.meaning).includes(qNorm);
+  });
+  $('vocab-section-heading').textContent = appState.searchAllUnits ? `Thẻ từ vựng — Tìm toàn bộ ${UNITS_DATA.length} Unit` : `Thẻ từ vựng — ${u.title || u.code}`;
+  $('vocab-count-meta').textContent = `Hiển thị ${filtered.length} / ${pool.length} từ`;
+
+  if (!filtered.length) {
+    $('vocab-grid').innerHTML = `<div style="grid-column:1/-1;background:var(--surface-container-low);padding:1.5rem;border-left:var(--rule-sumi-left);">Không tìm thấy từ vựng phù hợp.</div>`;
+    return;
+  }
+  $('vocab-grid').innerHTML = filtered.map(({ unitCode, word: w }) => {
+    const p = POS_META[w.pos] || POS_META.N;
+    const mastered = !!appState.masteredIds[w.id];
+    const colloc = (w.collocations || []).map(raw => {
+      const i = raw.indexOf('(');
+      return i !== -1 ? `<span class="colloc-tag">${esc(raw.slice(0,i).trim())} <span>${esc(raw.slice(i))}</span></span>` : `<span class="colloc-tag">${esc(raw)}</span>`;
+    }).join('');
+    const mwHtml = w.mw ? `<div class="mw-tip"><span class="mw-pattern">[${esc(w.mw.pattern)}]</span>Lượng từ <strong>${esc(w.mw.word)}</strong> (${esc(w.mw.pinyin)}): ${esc(w.mw.tip)}</div>` : '';
+    return `
+      <article class="vocab-card ${mastered ? 'is-mastered' : ''}">
+        <div class="vocab-card-head">
+          <div>
+            <div class="hanzi-row">
+              <span class="hanzi-char" lang="zh-CN">${esc(w.hanzi)}</span>
+              <span class="pinyin-text ${appState.hidePinyin ? 'is-hidden-field' : ''}">${esc(w.pinyin)}</span>
+            </div>
+            <div class="meaning-text ${appState.hideMeaning ? 'is-hidden-field' : ''}">${esc(w.meaning)}</div>
+          </div>
+          <div class="card-right-meta">
+            <span class="pos-badge ${p.cls}">${esc(p.name)}</span>
+            <button type="button" class="master-btn" aria-pressed="${mastered}" onclick="toggleMastered('${esc(w.id)}')">${mastered ? '✓ Đã thuộc' : 'Đánh dấu thuộc'}</button>
+            <button type="button" class="write-one-btn" onclick="pushSingleWordToPractice('${esc(w.id)}')">Luyện viết</button>
+          </div>
+        </div>
+        <div class="chunk-box">
+          <span class="chunk-label">Cụm cửa miệng (${esc(unitCode)})</span>
+          <div class="collocation-list">${colloc}</div>
+          ${mwHtml}
+        </div>
+        ${w.sentence && w.sentence.zh ? `
+        <div class="sentence-box">
+          <span class="chunk-label">Câu neo trí nhớ</span>
+          <div class="sentence-zh" lang="zh-CN">${formatAnchorSentence(w)}</div>
+          <div class="sentence-py ${appState.hidePinyin ? 'is-hidden-field' : ''}">${esc(w.sentence.py || '')}</div>
+          <div class="sentence-vi ${appState.hideMeaning ? 'is-hidden-field' : ''}">${esc(w.sentence.vi || '')}</div>
+        </div>` : ''}
+      </article>`;
+  }).join('');
+}
+
+function renderConfusables() {
+  const u = getActiveUnit(), rows = u.confusables || [];
+  $('diff-section-heading').textContent = `Gỡ rối Từ cận nghĩa — ${u.title || u.code}`;
+  if (!rows.length) {
+    $('diff-table-body').innerHTML = `<tr><td colspan="3" style="color:var(--on-surface-variant);">Chưa có dữ liệu bảng đối chiếu cho Unit này.</td></tr>`;
+    return;
+  }
+  $('diff-table-body').innerHTML = rows.map(r => {
+    const pA = POS_META[r.posA] || POS_META.V, pB = POS_META[r.posB] || POS_META.V;
+    return `<tr>
+      <td><span class="pair-word">${esc(r.pair)}</span><span class="pair-pinyin">${esc(r.pinyin || '')}</span>
+      <div style="display:flex;gap:0.3rem;flex-wrap:wrap;"><span class="pos-badge ${pA.cls}">${pA.name}</span><span class="pos-badge ${pB.cls}">${pB.name}</span></div></td>
+      <td>${r.coreDiff || ''}</td>
+      <td><div class="example-ok">${r.correct || ''}</div><div class="example-bad">${r.wrong || ''}</div></td>
+    </tr>`;
+  }).join('');
+}
+
+function renderUnitQuiz() {
+  const u = getActiveUnit(), quiz = u.quiz || [];
+  $('quiz-section-heading').textContent = `Mini Quiz Chốt ${u.code}`;
+  if (!quiz.length) {
+    $('quiz-questions-container').innerHTML = `<div style="color:var(--on-surface-variant);">Chưa có câu hỏi Quiz cho Unit này.</div>`;
+    $('quiz-result-banner').textContent = '';
+    return;
+  }
+  const ans = appState.quizAnswers[u.id] || {}, checked = !!appState.quizChecked[u.id];
+  let correct = 0;
+  $('quiz-questions-container').innerHTML = quiz.map((q, i) => {
+    const chosen = ans[i], ok = chosen === q.answer;
+    if (checked && ok) correct++;
+    const opts = (q.options || []).map((o, oi) => {
+      let cls = 'quiz-opt-btn';
+      if (chosen === oi && !checked) cls += ' selected';
+      if (checked) { if (oi === q.answer) cls += ' correct'; else if (chosen === oi) cls += ' wrong'; }
+      return `<button type="button" class="${cls}" onclick="selectQuizOption('${esc(u.id)}',${i},${oi})">${String.fromCharCode(65+oi)}. ${esc(o)}</button>`;
+    }).join('');
+    return `<div class="quiz-item">
+      <div class="quiz-q-title">Câu ${i+1}. ${esc(q.q)}</div>
+      <div class="quiz-q-py ${appState.hidePinyin ? 'is-hidden-field' : ''}">${esc(q.py || '')}</div>
+      <div class="quiz-options">${opts}</div>
+      <div class="quiz-feedback ${checked ? 'show ' + (ok ? 'is-ok' : 'is-err') : ''}">${checked ? (ok ? '✓ Chính xác! ' : `✗ Đáp án đúng: ${esc(q.options[q.answer])}. `) + esc(q.explain || '') : ''}</div>
+    </div>`;
+  }).join('');
+  $('quiz-result-banner').textContent = checked ? `Kết quả ${u.code}: ${correct} / ${quiz.length} câu đúng.` : `Đã chọn ${Object.keys(ans).length} / ${quiz.length} câu.`;
+}
+
+function scanMeasureWords() {
+  const groups = {}, seen = {};
+  getAllWords().forEach(({ unitCode, word: w }) => {
+    if (!w.mw || !w.mw.word) return;
+    seen[w.mw.word] = true;
+    const cat = w.mw.category || 'Nhóm khác';
+    if (!groups[cat]) groups[cat] = [];
+    groups[cat].push({ mw: w.mw.word, py: w.mw.pinyin || '', pattern: w.mw.pattern || '', tip: w.mw.tip || '', meaning: w.meaning, unitCode });
+  });
+  return { groups, uniqueCount: Object.keys(seen).length };
+}
+
+function updateKPIs() {
+  const all = getAllWords(), mastered = all.filter(x => appState.masteredIds[x.word.id]).length;
+  $('kpi-unit-count').textContent = `${UNITS_DATA.length} Unit`;
+  $('kpi-mw-count').textContent = `${scanMeasureWords().uniqueCount} lượng từ`;
+  $('kpi-mastered-count').textContent = `${mastered} / ${all.length}`;
+  $('global-progress-chip').innerHTML = `Đã thuộc: <strong>${mastered}</strong>/${all.length}`;
+  const u = getActiveUnit(), qLen = (u.quiz || []).length;
+  if (appState.quizChecked[u.id] && qLen) {
+    const ans = appState.quizAnswers[u.id] || {};
+    const score = u.quiz.filter((q, i) => ans[i] === q.answer).length;
+    $('kpi-quiz-score').textContent = `${score} / ${qLen}`;
+    $('kpi-quiz-note').textContent = `${u.code} đã chấm điểm`;
+  } else {
+    $('kpi-quiz-score').textContent = `— / ${qLen}`;
+    $('kpi-quiz-note').textContent = qLen ? `Làm bài chốt cuối ${u.code}` : 'Chưa có Quiz';
+  }
+}
+
+function syncToolbar() {
+  $('toggle-pinyin-btn').setAttribute('aria-pressed', appState.hidePinyin);
+  $('toggle-meaning-btn').setAttribute('aria-pressed', appState.hideMeaning);
+  $('toggle-cloze-btn').setAttribute('aria-pressed', appState.clozeMode);
+  $('scope-toggle-btn').textContent = appState.searchAllUnits ? `Phạm vi: Tất cả ${UNITS_DATA.length} Unit` : 'Phạm vi: Unit đang chọn';
+  ['ALL','N','V','Adj','Adv','Prep','Conj'].forEach(k => $('pos-btn-'+k).setAttribute('aria-pressed', appState.posFilter === k));
+}
+
+function renderStudyAll() {
+  renderUnitSelectors(); syncToolbar(); renderVocabCards(); renderConfusables(); renderUnitQuiz(); updateKPIs();
+}
+
+/* Study handlers */
+function selectUnit(id) { appState.activeUnitId = id; appState.searchAllUnits = false; renderStudyAll(); saveAppState(); }
+function handleSearchInput(v) { appState.searchQuery = v || ''; renderVocabCards(); }
+function toggleSearchScope() { appState.searchAllUnits = !appState.searchAllUnits; syncToolbar(); renderVocabCards(); }
+function setPosFilter(p) { appState.posFilter = p; syncToolbar(); renderVocabCards(); }
+function toggleActiveMode(k) { appState[k] = !appState[k]; if (k === 'clozeMode') appState.revealedClozeIds = {}; syncToolbar(); renderVocabCards(); renderUnitQuiz(); saveAppState(); }
+function toggleClozeReveal(id) { appState.revealedClozeIds[id] = !appState.revealedClozeIds[id]; renderVocabCards(); }
+function toggleMastered(id) { appState.masteredIds[id] = !appState.masteredIds[id]; renderVocabCards(); updateKPIs(); saveAppState(); }
+function selectQuizOption(uid, qi, oi) { if (appState.quizChecked[uid]) return; if (!appState.quizAnswers[uid]) appState.quizAnswers[uid] = {}; appState.quizAnswers[uid][qi] = oi; renderUnitQuiz(); saveAppState(); }
+function checkUnitQuiz() { appState.quizChecked[getActiveUnit().id] = true; renderUnitQuiz(); updateKPIs(); saveAppState(); }
+function resetUnitQuiz() { const id = getActiveUnit().id; appState.quizAnswers[id] = {}; appState.quizChecked[id] = false; renderUnitQuiz(); updateKPIs(); saveAppState(); }
+
+/* Handbook Modal */
+function openHandbookModal(tab) { appState.handbookTab = tab || 'pos'; $('handbook-modal').classList.add('open'); renderHandbook(); }
+function closeHandbookModal() { $('handbook-modal').classList.remove('open'); }
+function switchHandbookTab(tab) { appState.handbookTab = tab; renderHandbook(); }
+function renderHandbook() {
+  $('modal-tab-pos').setAttribute('aria-selected', appState.handbookTab === 'pos');
+  $('modal-tab-mw').setAttribute('aria-selected', appState.handbookTab === 'mw');
+  if (appState.handbookTab === 'pos') {
+    $('handbook-modal-body').innerHTML = `<div class="pos-guide-grid">` + ['N','V','Adj','Adv','Prep','Conj'].map(k => {
+      const p = POS_META[k];
+      return `<div class="pos-guide-card"><span class="pos-badge ${p.cls}" style="align-self:flex-start;">${p.name} (${p.zh})</span>
+        <div style="font-size:0.86rem;">${p.position}</div>
+        <div style="font-family:var(--font-label);font-size:0.74rem;color:var(--secondary);background:var(--surface-container-low);padding:0.35rem 0.5rem;">${p.pattern}</div></div>`;
+    }).join('') + `</div>`;
+  } else {
+    const { groups } = scanMeasureWords(), cats = Object.keys(groups);
+    if (!cats.length) { $('handbook-modal-body').innerHTML = `<p>Chưa có lượng từ nào trong dữ liệu hiện tại.</p>`; return; }
+    $('handbook-modal-body').innerHTML = cats.map(cat => `<div><h3 style="margin:0 0 0.5rem;color:var(--secondary);border-bottom:var(--rule-linen);padding-bottom:0.25rem;">${esc(cat)} (${groups[cat].length})</h3>
+      <div class="mw-grid">${groups[cat].map(it => `<div class="mw-card"><div style="display:flex;justify-content:space-between;">
+      <div><span class="mw-char">${esc(it.mw)}</span> <small>(${esc(it.py)})</small></div><small>${esc(it.unitCode)}</small></div>
+      <div style="font-weight:700;font-size:0.88rem;">${esc(it.pattern)} — <span style="font-weight:400;">${esc(it.meaning)}</span></div>
+      <div style="font-size:0.8rem;color:var(--on-surface-variant);">${esc(it.tip)}</div></div>`).join('')}</div></div>`).join('');
+  }
+}
+
+/* JSON Import / Merge Modal */
+function openJsonModal() { $('json-status-msg').textContent = ''; $('json-modal').classList.add('open'); }
+function closeJsonModal() { $('json-modal').classList.remove('open'); }
+function mergeUnitsArray(newUnits) {
+  if (!Array.isArray(newUnits)) throw new Error('JSON phải là một mảng [ { "id": "unit1", ... } ]');
+  let added = 0, updated = 0;
+  newUnits.forEach(nu => {
+    if (!nu || !nu.id || !Array.isArray(nu.words)) return;
+    const idx = UNITS_DATA.findIndex(u => u.id === nu.id);
+    if (idx !== -1) { UNITS_DATA[idx] = nu; updated++; }
+    else { UNITS_DATA.push(nu); added++; }
+  });
+  UNITS_DATA.sort((a, b) => (parseInt(String(a.id).replace(/\D/g,'')) || 999) - (parseInt(String(b.id).replace(/\D/g,'')) || 999));
+  getActiveBook().units = UNITS_DATA; saveBooks();
+  if (newUnits[0] && newUnits[0].id) appState.activeUnitId = newUnits[0].id;
+  renderStudyAll(); saveAppState();
+  return { added, updated };
+}
+function importJsonFromTextarea() {
+  try {
+    const data = JSON.parse($('json-paste-area').value.trim());
+    const { added, updated } = mergeUnitsArray(data);
+    $('json-status-msg').textContent = `Đã thêm mới ${added} Unit, cập nhật ${updated} Unit. Tổng: ${UNITS_DATA.length} Unit.`;
+    $('json-paste-area').value = '';
+  } catch (e) { $('json-status-msg').textContent = 'Lỗi JSON: ' + e.message; }
+}
+async function handleJsonFile(input) {
+  const f = input.files[0]; if (!f) return;
+  try {
+    const text = await f.text();
+    const { added, updated } = mergeUnitsArray(JSON.parse(text));
+    $('json-status-msg').textContent = `Đã nạp file ${f.name}: +${added} mới, ${updated} cập nhật.`;
+  } catch (e) { $('json-status-msg').textContent = 'Lỗi đọc file JSON: ' + e.message; }
+  input.value = '';
+}
+function exportAllUnitsJson() {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(UNITS_DATA, null, 2)], { type: 'application/json' }));
+  a.download = `hsk5_data_${UNITS_DATA.length}units.json`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function resetToDefaultUnits() {
+  if (!confirm('Xóa toàn bộ Unit đã nạp và quay về dữ liệu mặc định?')) return;
+  UNITS_DATA = DEFAULT_UNITS; getActiveBook().units = UNITS_DATA; saveBooks();
+  appState.activeUnitId = UNITS_DATA[0].id; renderStudyAll(); saveAppState();
+  $('json-status-msg').textContent = 'Đã khôi phục mặc định.';
+}
+
+/* ===== INTEGRATION: PUSH FROM STUDY TO WRITING PRACTICE ===== */
+function formatWordForPractice(w) {
+  const posName = (POS_META[w.pos] && POS_META[w.pos].name) || w.pos || '';
+  const colloc = (w.collocations || []).slice(0, 2).join(' · ');
+  return [w.hanzi, w.pinyin, posName, w.meaning, colloc].join('|');
+}
+function pushCurrentUnitToPractice() {
+  const u = getActiveUnit();
+  const lines = [`# ${u.title || u.code}`];
+  if (u.summary) lines.push(`> ${u.summary}`);
+  (u.words || []).forEach(w => lines.push(formatWordForPractice(w)));
+  addSet(`${u.code} (${(u.words||[]).length} từ)`, lines.join('\n'), true);
+  refreshVocab();
+  switchView('practice');
+}
+function pushSingleWordToPractice(wordId) {
+  const found = getAllWords().find(x => x.word.id === wordId);
+  if (!found) return;
+  const { unitCode, word: w } = found;
+  const text = `# ${unitCode} — ${w.hanzi}\n${formatWordForPractice(w)}`;
+  addSet(`Luyện nhanh: ${w.hanzi}`, text, true);
+  refreshVocab();
+  switchView('practice');
+}
+
+/* ===== WRITING PRACTICE ENGINE (preserved from luyen_viet_han_tu.html) ===== */
+const BUILTIN = `# Nhóm 1: Ổn định – Vững chắc – Cố định (稳固 / 稳定 / 固定 / 坚固)
+> 稳固 (vững chắc: địa vị, nền tảng) · 稳定 (ổn định: tình hình, tâm trạng) · 固定 (cố định: giờ giấc, vị trí) · 坚固 (kiên cố về vật lý).
+稳固|wěngù|động/tính|vững chắc, bền vững|基础稳固 · 稳固地位
+稳定|wěndìng|tính/động|ổn định|情绪稳定 · 收入稳定
+固定|gùdìng|động/tính|cố định|固定时间 · 固定资产
+坚固|jiāngù|tính|kiên cố, bền chắc|坚固的房子 · 结实坚固`;
+
+let S = Object.assign({ cols:14, rows:1, rep:3, mode:'alternate', grid:'tian', opa:.34, strokes:true, font:'', vocab:'builtin' }, LS('hz_settings') || {});
+const saveS = () => LS('hz_settings', S);
+let hyd = [];
+
+function parseVocab(text) {
+  const groups = []; let g = null;
+  const start = t => { g = { title:t, nuance:'', words:[] }; groups.push(g); };
+  text.replace(/^\uFEFF/, '').split(/\r?\n/).forEach(raw => {
+    const line = raw.trim(); if (!line) return;
+    if (line[0] === '#') { start(line.slice(1).trim()); return; }
+    if (line[0] === '>') { if (!g) start(''); g.nuance += (g.nuance ? ' ' : '') + line.slice(1).trim(); return; }
+    const sep = line.includes('\t') ? '\t' : line.includes('|') ? '|' : line.includes(',') ? ',' : null;
+    if (!g) start('');
+    if (sep) {
+      const c = line.split(sep).map(s => s.trim());
+      if (HAN.test(c[0])) g.words.push({ hz:c[0], py:c[1]||'', pos:c[2]||'', vi:c[3]||'', colloc:c.slice(4).join(' · ') });
+    } else line.split(/\s+/).forEach(p => { if (HAN.test(p)) g.words.push({ hz:p, py:'', pos:'', vi:'', colloc:'' }); });
+  });
+  return groups.filter(x => x.words.length);
+}
+async function readText(f) { const b = await f.arrayBuffer(); try { return new TextDecoder('utf-8', { fatal:true }).decode(b); } catch { return new TextDecoder('gbk').decode(b); } }
+
+const VKEY = 'HanziPracticeCustomVocabSets_v1';
+const getSets = () => LS(VKEY) || [];
+const textOf = s => s.text ?? ('# ' + s.name + '\n' + (s.words || []).map(w => [w.hz,w.py,'',w.vi,w.colloc].join('|')).join('\n'));
+const countOf = t => { const g = parseVocab(t); return [g.reduce((n, x) => n + x.words.length, 0), g.length]; };
+const curText = () => S.vocab === 'builtin' ? BUILTIN : (() => { const s = getSets().find(x => x.id === S.vocab); return s ? textOf(s) : BUILTIN; })();
+
+function refreshVocab() {
+  const vs = $('vs'); vs.innerHTML = '';
+  const add = (v, l) => { const o = document.createElement('option'); o.value = v; o.textContent = l; vs.appendChild(o); };
+  const [b, bg] = countOf(BUILTIN); add('builtin', `Bộ mẫu (${b} từ / ${bg} nhóm)`);
+  getSets().forEach(s => { const [n, gn] = countOf(textOf(s)); add(s.id, `${s.name} (${n} từ / ${gn} nhóm)`); });
+  if (![...vs.options].some(o => o.value === S.vocab)) S.vocab = 'builtin';
+  vs.value = S.vocab; $('vdel').style.display = S.vocab === 'builtin' ? 'none' : 'inline-block';
+  saveS(); renderPractice();
+}
+function addSet(name, text, overwriteByName) {
+  if (!parseVocab(text).length) { alert('Không tìm thấy chữ Hán nào trong: ' + name); return false; }
+  let sets = getSets();
+  if (overwriteByName) sets = sets.filter(s => s.name !== name);
+  const id = 'vocab_' + Date.now() + Math.floor(Math.random() * 1000);
+  sets.push({ id, name, text }); LS(VKEY, sets); S.vocab = id; return true;
+}
+
+$('vs').onchange = () => { S.vocab = $('vs').value; refreshVocab(); };
+$('vdel').onclick = () => { if (S.vocab === 'builtin' || !confirm('Xóa bộ từ này?')) return; LS(VKEY, getSets().filter(s => s.id !== S.vocab)); S.vocab = 'builtin'; refreshVocab(); };
+$('vfile').onchange = async e => { for (const f of e.target.files) addSet(f.name.replace(/\.(txt|csv)$/i, ''), await readText(f)); e.target.value = ''; refreshVocab(); };
+$('vpaste').onclick = () => $('pd').showModal();
+$('pcancel').onclick = () => $('pd').close();
+$('psave').onclick = () => { if (addSet($('pname').value.trim() || 'Bộ dán ' + new Date().toLocaleDateString(), $('ptext').value)) { $('pd').close(); $('pname').value = $('ptext').value = ''; refreshVocab(); } };
+$('vtpl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + BUILTIN], { type:'text/plain;charset=utf-8' })); a.download = 'mau_tu_vung.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+
+const sc = new Map();
+function strokes(ch) {
+  if (sc.has(ch)) return sc.get(ch);
+  let p; const c = LS('hzs:' + ch); if (c) p = Promise.resolve(c);
+  if (!p) p = fetch('https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/' + encodeURIComponent(ch) + '.json')
+    .then(r => r.ok ? r.json() : null).then(d => { if (d && d.strokes) { LS('hzs:' + ch, d.strokes); return d.strokes; } return null; }).catch(() => null);
+  p = p.then(s => { if (!s) sc.delete(ch); return s; }); sc.set(ch, p); return p;
+}
+function steps(st) {
+  return st.map((_, k) => {
+    let p = ''; for (let i = 0; i <= k; i++) p += `<path d="${st[i]}" fill="${i === k ? '#dc2626' : '#334155'}"></path>`;
+    return `<div class="sx" title="Nét ${k+1}/${st.length}"><svg viewBox="0 0 1024 1024" width="20" height="20"><g transform="scale(1,-1) translate(0,-900)">${p}</g></svg></div>`;
+  }).join('');
+}
+async function hydrate(el, ch) {
+  const st = await strokes(ch);
+  if (!st) { el.innerHTML = '<span class="ld">(cần mạng để tải nét)</span>'; return; }
+  el.previousElementSibling.innerHTML = `<span lang="zh-Hans">${esc(ch)}</span>${st.length} nét`;
+  el.innerHTML = steps(st);
+}
+function wordRow(w, cells) {
+  const row = document.createElement('div'); row.className = 'wr';
+  const meta = [w.py && `<b>${esc(w.py)}</b>`, w.pos && `<i>(${esc(w.pos)})</i>`, esc(w.vi)].filter(Boolean).join(' ');
+  row.innerHTML = `<div class="wm"><div><span class="hz" lang="zh-Hans">${esc(w.hz)}</span>${meta}</div>${w.colloc ? `<div class="co" lang="zh-Hans">${esc(w.colloc)}</div>` : ''}</div>`;
+  const chars = Array.from(w.hz).filter(c => HAN.test(c));
+  if (S.strokes) {
+    const sw = document.createElement('div'); sw.className = 'sw';
+    chars.forEach(ch => {
+      const r = document.createElement('div'); r.className = 'sr';
+      r.innerHTML = `<div class="sb"><span lang="zh-Hans">${esc(ch)}</span>…</div><div class="ss"><span class="ld">đang tải nét…</span></div>`;
+      sw.appendChild(r); hyd.push(hydrate(r.lastElementChild, ch));
+    });
+    row.appendChild(sw);
+  }
+  const seq = chars.map(ch => ({ ch, c:'sample' }));
+  for (let r = 0; r < S.rep; r++) { chars.forEach(ch => seq.push({ ch, c:'trace' })); if (S.mode === 'alternate') chars.forEach(() => seq.push(null)); }
+  const g = document.createElement('div'); g.className = 'p-grid'; g.style.setProperty('--cols', S.cols);
+  for (let i = 0; i < cells; i++) {
+    const it = seq[i], d = document.createElement('div'); d.className = 'cell' + (it ? ' ' + it.c : ''); d.lang = 'zh-Hans';
+    if (it) { const s = document.createElement('span'); s.textContent = it.ch; d.appendChild(s); }
+    g.appendChild(d);
+  }
+  row.appendChild(g);
+  if (seq.slice(cells).some(Boolean)) { const m = document.createElement('div'); m.className = 'warn'; m.textContent = '⚠ Không đủ ô: tăng Ô/dòng hoặc Dòng'; row.appendChild(m); }
+  return row;
+}
+function renderPractice() {
+  const groups = parseVocab(curText()), box = $('vocab'), cells = S.cols * S.rows; let total = 0; hyd = [];
+  box.innerHTML = ''; box.className = S.grid === 'mi' ? 'mi' : '';
+  groups.forEach(g => {
+    const sec = document.createElement('section'); sec.className = 'grp';
+    sec.innerHTML = (g.title ? `<div class="gt" lang="zh-Hans">${esc(g.title)}</div>` : '') + (g.nuance ? `<div class="nu" lang="zh-Hans"><b>Phân biệt lõi nghĩa:</b> ${esc(g.nuance)}</div>` : '');
+    g.words.forEach(w => { total++; sec.appendChild(wordRow(w, cells)); });
+    box.appendChild(sec);
+  });
+  $('sub').textContent = `${total} từ · ${groups.length} nhóm · ${S.grid === 'mi' ? '米字格' : '田字格'}`;
+}
+const rerenderPractice = debounce(renderPractice);
+const applyOpa = () => { document.documentElement.style.setProperty('--op', S.opa); $('ov').textContent = S.opa; };
+document.querySelectorAll('[data-s]').forEach(el => {
+  const k = el.dataset.s; if (el.type === 'checkbox') el.checked = !!S[k]; else el.value = S[k];
+  el.addEventListener('input', () => {
+    if (el.type === 'checkbox') S[k] = el.checked;
+    else if (el.type === 'number' || el.type === 'range') { const v = parseFloat(el.value); S[k] = Math.min(+el.max, Math.max(+el.min, isNaN(v) ? +el.min : v)); }
+    else S[k] = el.value;
+    saveS(); if (k === 'opa') applyOpa(); else rerenderPractice();
+  });
+});
+
+/* IndexedDB Fonts */
+const DB = 'HanziPracticeFontsDB', ST = 'fonts', faces = {};
+const idb = (mode, fn) => new Promise((res, rej) => {
+  const q = indexedDB.open(DB, 1);
+  q.onupgradeneeded = () => { if (!q.result.objectStoreNames.contains(ST)) q.result.createObjectStore(ST, { keyPath:'id' }); };
+  q.onerror = () => rej(q.error);
+  q.onsuccess = () => { const tx = q.result.transaction(ST, mode), r = fn(tx.objectStore(ST)); tx.oncomplete = () => res(r && r.result); tx.onerror = () => rej(tx.error); };
+});
+const fs = $('fs');
+function applyFont() {
+  document.documentElement.style.setProperty('--pf', fs.value); S.font = fs.value; saveS();
+  const o = fs.options[fs.selectedIndex]; $('fdel').style.display = o && o.dataset.cid ? 'inline-block' : 'none';
+}
+async function addFont(f, select) {
+  const face = new FontFace(f.id, f.buffer); await face.load(); document.fonts.add(face); faces[f.id] = face;
+  const val = `"${f.id}","KaiTi",serif`; let o = [...fs.options].find(x => x.dataset.cid === f.id);
+  if (!o) { o = document.createElement('option'); o.value = val; o.textContent = f.label; o.dataset.cid = f.id; fs.appendChild(o); }
+  if (select) { fs.value = val; applyFont(); }
+}
+fs.onchange = applyFont;
+$('ffile').onchange = async e => {
+  for (const file of e.target.files) {
+    try { const f = { id:'SavedFont_' + Date.now() + '_' + Math.floor(Math.random()*1e4), label:file.name.replace(/\.(ttf|otf|woff2?)$/i, ''), buffer:await file.arrayBuffer() }; await idb('readwrite', s => s.put(f)); await addFont(f, true); }
+    catch { alert('Không nạp được font: ' + file.name); }
+  }
+  e.target.value = '';
+};
+$('fdel').onclick = async () => {
+  const o = fs.options[fs.selectedIndex], id = o && o.dataset.cid; if (!id || !confirm('Xóa font này?')) return;
+  await idb('readwrite', s => s.delete(id)); if (faces[id]) document.fonts.delete(faces[id]); o.remove(); fs.selectedIndex = 0; applyFont();
+};
+$('print').onclick = async () => { await document.fonts.ready; await Promise.allSettled(hyd); window.print(); };
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeHandbookModal(); closeJsonModal(); } });
+['handbook-modal','json-modal'].forEach(id => $(id).addEventListener('click', e => { if (e.target === $(id)) $(id).classList.remove('open'); }));
+
+(async () => {
+  applyOpa();
+  try { for (const f of await idb('readonly', s => s.getAll()) || []) { try { await addFont(f, false); } catch {} } } catch {}
+  if (S.font && [...fs.options].some(o => o.value === S.font)) fs.value = S.font;
+  applyFont(); refreshVocab(); renderStudyAll();
+})();
+</script>
+</body>
+</html>
