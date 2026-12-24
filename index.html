@@ -691,6 +691,21 @@
         <button type="button" class="btn btn-secondary btn-sm" onclick="closeJsonModal()">Đóng</button>
       </div>
       <div class="modal-body">
+        <div style="background:var(--surface-container-low);padding:0.75rem 0.9rem;border-left:2px solid var(--tertiary);display:grid;gap:0.5rem;">
+          <div class="field-label">0. Kết nối GitHub (Tự động đồng bộ tiến độ giữa máy tính &amp; iPad)</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.45rem;">
+            <input type="text" id="gh-repo-pub" class="search-input" style="min-height:34px;padding:0.25rem 0.6rem;" placeholder="Repo web (vd: lhphng34/feunhsk)">
+            <input type="text" id="gh-repo-priv" class="search-input" style="min-height:34px;padding:0.25rem 0.6rem;" placeholder="Repo dữ liệu (vd: lhphng34/feunhsk-data)">
+            <input type="password" id="gh-token" class="search-input" style="min-height:34px;padding:0.25rem 0.6rem;" placeholder="Dán Token github_pat_...">
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveGhConfig()">Lưu kết nối</button>
+            <button type="button" class="btn btn-accent btn-sm" onclick="pushProgressToGithub()">Đẩy tiến độ lên GitHub</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="pullProgressFromGithub()">Tải tiến độ từ GitHub</button>
+            <span id="gh-status-msg" style="font-size:0.8rem;color:var(--secondary);font-weight:600;"></span>
+          </div>
+        </div>
+
         <div style="background:var(--surface-container-low);padding:0.75rem 0.9rem;border-left:var(--rule-sumi-left);display:grid;gap:0.5rem;">
           <div class="field-label">1. Tạo hoặc chọn bộ sách để nạp Unit</div>
           <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
@@ -2649,8 +2664,93 @@ function renderHandbook() {
   }
 }
 
+/* GitHub Sync (Mục 0) */
+const GH_CFG_KEY = 'ChineseMasterGH_v1';
+const getGhCfg = () => LS(GH_CFG_KEY) || { pub: 'lhphng34/feunhsk', priv: 'lhphng34/feunhsk-data', token: '' };
+
+function loadGhInputs() {
+  const c = getGhCfg();
+  if ($('gh-repo-pub')) $('gh-repo-pub').value = c.pub || '';
+  if ($('gh-repo-priv')) $('gh-repo-priv').value = c.priv || '';
+  if ($('gh-token')) $('gh-token').value = c.token || '';
+}
+
+function saveGhConfig() {
+  const cfg = {
+    pub: $('gh-repo-pub').value.trim(),
+    priv: $('gh-repo-priv').value.trim(),
+    token: $('gh-token').value.trim()
+  };
+  LS(GH_CFG_KEY, cfg);
+  $('gh-status-msg').textContent = 'Đã lưu kết nối GitHub trên trình duyệt này.';
+}
+
+async function ghApi(repo, path, method = 'GET', body = null) {
+  const { token } = getGhCfg();
+  if (!repo || !token) throw new Error('Thiếu tên repo hoặc Token.');
+  const res = await fetch(`https://api.github.com/repos/${repo}/contents/${path}`, {
+    method,
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: 'application/vnd.github+json',
+      ...(body ? { 'Content-Type': 'application/json' } : {})
+    },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  if (!res.ok) throw new Error(`GitHub báo lỗi ${res.status}`);
+  return res.json();
+}
+
+async function pushProgressToGithub() {
+  const { priv } = getGhCfg();
+  const msg = $('gh-status-msg');
+  try {
+    msg.textContent = 'Đang đẩy dữ liệu...';
+    let sha;
+    try { const cur = await ghApi(priv, 'progress.json'); sha = cur.sha; } catch {}
+    const payload = {
+      updatedAt: new Date().toISOString(),
+      books: BOOKS_DATA,
+      state: {
+        activeBookId: appState.activeBookId,
+        activeUnitId: appState.activeUnitId,
+        masteredIds: appState.masteredIds,
+        quizAnswers: appState.quizAnswers,
+        quizChecked: appState.quizChecked
+      }
+    };
+    const content = btoa(unescape(encodeURIComponent(JSON.stringify(payload, null, 2))));
+    await ghApi(priv, 'progress.json', 'PUT', {
+      message: 'Sync progress from Chinese Master',
+      content,
+      ...(sha ? { sha } : {})
+    });
+    msg.textContent = '✓ Đã lưu lên GitHub Private (progress.json).';
+  } catch (e) { msg.textContent = '✗ ' + e.message; }
+}
+
+async function pullProgressFromGithub() {
+  const { priv } = getGhCfg();
+  const msg = $('gh-status-msg');
+  try {
+    msg.textContent = 'Đang tải dữ liệu...';
+    const data = await ghApi(priv, 'progress.json');
+    const parsed = JSON.parse(decodeURIComponent(escape(atob(data.content.replace(/\n/g, '')))));
+    if (Array.isArray(parsed.books) && parsed.books.length) {
+      BOOKS_DATA = parsed.books;
+      saveBooks();
+    }
+    if (parsed.state) {
+      Object.assign(appState, parsed.state);
+      saveAppState();
+    }
+    renderStudyAll();
+    msg.textContent = '✓ Đã đồng bộ xong từ GitHub.';
+  } catch (e) { msg.textContent = '✗ ' + e.message; }
+}
+
 /* JSON Import / Merge Modal */
-function openJsonModal() { $('json-status-msg').textContent = ''; $('json-modal').classList.add('open'); }
+function openJsonModal() { $('json-status-msg').textContent = ''; loadGhInputs(); $('json-modal').classList.add('open'); }
 function closeJsonModal() { $('json-modal').classList.remove('open'); }
 function mergeUnitsArray(newUnits) {
   if (!Array.isArray(newUnits)) throw new Error('JSON phải là một mảng [ { "id": "unit1", ... } ]');
