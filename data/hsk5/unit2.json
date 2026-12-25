@@ -1,653 +1,445 @@
 {
   "id": "unit2",
   "code": "Unit 2",
-  "range": "悲观 ~ 博物馆",
-  "title": "Unit 2 (悲观 ~ 博物馆)",
-  "summary": "Mở rộng vốn từ vần B về tâm lý, tư duy logic, lập luận, truyền thông và đời sống văn hóa.",
+  "title": "留串钥匙给父母 (Để lại chùm chìa khóa cho bố mẹ)",
   "words": [
     {
-      "id": "u2_1",
-      "hanzi": "悲观",
-      "pinyin": "bēiguān",
+      "id": "u2_w1",
+      "hanzi": "钥匙",
+      "pinyin": "yàoshi",
+      "pos": "N",
+      "meaning": "chìa khóa",
+      "sentence": {
+        "zh": "他把家里备用的一串钥匙留给了父母。",
+        "pinyin": "Tā bǎ jiālǐ bèiyòng de yí chuàn yàoshi liúgěi le fùmǔ.",
+        "vi": "Anh ấy để lại chùm chìa khóa dự phòng của nhà mình cho bố mẹ."
+      }
+    },
+    {
+      "id": "u2_w2",
+      "hanzi": "留",
+      "pinyin": "liú",
+      "pos": "V",
+      "meaning": "để lại, giữ lại, lưu lại",
+      "sentence": {
+        "zh": "妈妈特意留了一部分菜等我下班回来吃。",
+        "pinyin": "Māma tèyì liú le yí bùfen cài děng wǒ xiàbān huílái chī.",
+        "vi": "Mẹ cố ý để lại một phần thức ăn đợi tôi tan làm về ăn."
+      }
+    },
+    {
+      "id": "u2_w3",
+      "hanzi": "卧室",
+      "pinyin": "wòshì",
+      "pos": "N",
+      "meaning": "phòng ngủ",
+      "sentence": {
+        "zh": "这间卧室朝南，早上阳光非常充足。",
+        "pinyin": "Zhè jiān wòshì cháonán, zǎoshang yángguāng fēicháng chōngzú.",
+        "vi": "Phòng ngủ này hướng nam, buổi sáng ánh nắng vô cùng chan hòa."
+      }
+    },
+    {
+      "id": "u2_w4",
+      "hanzi": "客厅",
+      "pinyin": "kètīng",
+      "pos": "N",
+      "meaning": "phòng khách",
+      "sentence": {
+        "zh": "晚饭后，全家人经常坐在客厅里聊天看电视。",
+        "pinyin": "Wǎnfàn hòu, quán jiā rén jīngcháng zuò zài kètīng lǐ liáotiān kàn diànshì.",
+        "vi": "Sau bữa tối, cả nhà thường ngồi trong phòng khách trò chuyện và xem tivi."
+      }
+    },
+    {
+      "id": "u2_w5",
+      "hanzi": "阳台",
+      "pinyin": "yángtái",
+      "pos": "N",
+      "meaning": "ban công",
+      "sentence": {
+        "zh": "爷爷在阳台上种了很多漂亮的绿色植物。",
+        "pinyin": "Yéye zài yángtái shàng zhòng le hěn duō piàoliang de lǜsè zhíwù.",
+        "vi": "Ông nội trồng rất nhiều cây xanh đẹp mắt ở ngoài ban công."
+      }
+    },
+    {
+      "id": "u2_w6",
+      "hanzi": "窗户",
+      "pinyin": "chuānghu",
+      "pos": "N",
+      "meaning": "cửa sổ",
+      "sentence": {
+        "zh": "出门前请记得把窗户关好，以免下雨淋湿房间。",
+        "pinyin": "Chūmén qián qǐng jìde bǎ chuānghu guānhǎo, yǐmiǎn xiàyǔ línshī fángjiān.",
+        "vi": "Trước khi ra ngoài nhớ đóng kỹ cửa sổ để tránh mưa làm ướt phòng."
+      }
+    },
+    {
+      "id": "u2_w7",
+      "hanzi": "家具",
+      "pinyin": "jiājù",
+      "pos": "N",
+      "meaning": "đồ nội thất, đồ đạc trong nhà",
+      "sentence": {
+        "zh": "新房子装修好了，我们准备周末去买家具。",
+        "pinyin": "Xīn fángzi zhuāngxiū hǎo le, wǒmen zhǔnbèi zhōumò qù mǎi jiājù.",
+        "vi": "Nhà mới đã sửa sang xong, chúng tôi định cuối tuần đi mua đồ nội thất."
+      }
+    },
+    {
+      "id": "u2_w8",
+      "hanzi": "邻居",
+      "pinyin": "línjū",
+      "pos": "N",
+      "meaning": "hàng xóm, láng giềng",
+      "sentence": {
+        "zh": "远亲不如近邻，和邻居保持好关系很重要。",
+        "pinyin": "Yuǎnqīn bùrú jìnlín, hé línjū bǎochí hǎo guānxi hěn zhòngyào.",
+        "vi": "Bà con xa không bằng láng giềng gần, giữ quan hệ tốt với hàng xóm rất quan trọng."
+      }
+    },
+    {
+      "id": "u2_w9",
+      "hanzi": "寂寞",
+      "pinyin": "jìmò",
       "pos": "Adj",
-      "meaning": "bi quan",
-      "collocations": [
-        "态度悲观 (thái độ bi quan)",
-        "悲观情绪 (tâm lý bi quan)"
-      ],
-      "mw": null,
+      "meaning": "cô đơn, hiu quạnh, trống vắng",
       "sentence": {
-        "zh": "面对暂时的挫折，我们不能太过悲观，而应该积极寻找出路。",
-        "py": "Miànduì zànshí de cuòzhé, wǒmen bù néng tàiguò bēiguān, ér yīnggāi jījí xúnzhǎo chūlù.",
-        "vi": "Đối mặt với trắc trở tạm thời, chúng ta không thể quá bi quan mà nên tích cực tìm lối thoát."
+        "zh": "孩子去外地工作后，两位老人常常觉得很寂寞。",
+        "pinyin": "Háizi qù wàidì gōngzuò hòu, liǎng wèi lǎorén chángcháng juéde hěn jìmò.",
+        "vi": "Sau khi con đi làm ăn xa, hai cụ già thường cảm thấy rất cô đơn."
       }
     },
     {
-      "id": "u2_2",
-      "hanzi": "背景",
-      "pinyin": "bèijǐng",
-      "pos": "N",
-      "meaning": "bối cảnh, nền tảng, phông nền",
-      "collocations": [
-        "历史背景 (bối cảnh lịch sử)",
-        "教育背景 (nền tảng học vấn)",
-        "背景音乐 (nhạc nền)"
-      ],
-      "mw": {
-        "word": "个",
-        "pinyin": "gè",
-        "category": "Khái niệm trừu tượng & Tâm lý",
-        "pattern": "一个背景",
-        "tip": "Dùng 个 (hoặc 种) khi chỉ một bối cảnh lịch sử, văn hóa hay xuất thân cụ thể."
-      },
+      "id": "u2_w10",
+      "hanzi": "孝顺",
+      "pinyin": "xiàoshùn",
+      "pos": "V",
+      "meaning": "hiếu thảo, phụng dưỡng cha mẹ",
       "sentence": {
-        "zh": "读懂这部小说，必须先了解它所处的那个时代背景。",
-        "py": "Dúdǒng zhè bù xiǎoshuō, bìxū xiān liǎojiě tā suǒchǔ de nàge shídài bèijǐng.",
-        "vi": "Muốn hiểu thấu cuốn tiểu thuyết này, trước tiên phải nắm được bối cảnh thời đại của nó."
+        "zh": "孝顺父母不仅要给他们钱，更重要的是多陪伴。",
+        "pinyin": "Xiàoshùn fùmǔ bùjǐn yào gěi tāmen qián, gèng zhòngyào de shì duō péibàn.",
+        "vi": "Hiếu thảo với cha mẹ không chỉ là cho tiền mà quan trọng hơn là ở bên cạnh họ nhiều hơn."
       }
     },
     {
-      "id": "u2_3",
-      "hanzi": "被子",
-      "pinyin": "bèizi",
-      "pos": "N",
-      "meaning": "cái chăn, mền",
-      "collocations": [
-        "盖被子 (đắp chăn)",
-        "叠被子 (gấp chăn)",
-        "晒被子 (phơi chăn)"
-      ],
-      "mw": {
-        "word": "床",
-        "pinyin": "chuáng",
-        "category": "Tài liệu & Đồ vật",
-        "pattern": "一床被子",
-        "tip": "Đồ trải giường, chăn màn dùng lượng từ đặc trưng 床 (vốn là chiếc giường, mở rộng sang vật phủ trên giường)."
-      },
+      "id": "u2_w11",
+      "hanzi": "独立",
+      "pinyin": "dúlì",
+      "pos": "V",
+      "meaning": "độc lập, tự lập",
       "sentence": {
-        "zh": "今天阳光真好，我把衣柜里的那床厚被子拿出去晒一晒。",
-        "py": "Jīntiān yángguāng zhēn hǎo, wǒ bǎ yīguì lǐ de nà chuáng hòu bèizi ná chūqù shài yí shài.",
-        "vi": "Hôm nay nắng đẹp quá, tôi mang chiếc chăn dày trong tủ ra phơi một chút."
+        "zh": "大学毕业后，很多年轻人希望能够独立生活。",
+        "pinyin": "Dàxué bìyè hòu, hěn duō niánqīngrén xīwàng nénggòu dúlì shēnghuó.",
+        "vi": "Sau khi tốt nghiệp đại học, nhiều bạn trẻ mong muốn có thể sống tự lập."
       }
     },
     {
-      "id": "u2_4",
-      "hanzi": "本科",
-      "pinyin": "běnkē",
-      "pos": "N",
-      "meaning": "hệ đại học chính quy, bậc cử nhân",
-      "collocations": [
-        "本科学历 (bằng cử nhân)",
-        "本科毕业 (tốt nghiệp đại học)",
-        "本科生 (sinh viên đại học)"
-      ],
-      "mw": null,
-      "sentence": {
-        "zh": "这家研究所的招聘要求是至少具备本科以上学历。",
-        "py": "Zhè jiā yánjiūsuǒ de zhāopìn yāoqiú shì zhìshǎo jùbèi běnkē yǐshàng xuélì.",
-        "vi": "Yêu cầu tuyển dụng của viện nghiên cứu này là tối thiểu phải có trình độ đại học trở lên."
-      }
-    },
-    {
-      "id": "u2_5",
-      "hanzi": "本领",
-      "pinyin": "běnlǐng",
-      "pos": "N",
-      "meaning": "bản lĩnh, tài năng, kỹ năng",
-      "collocations": [
-        "真本领 (tài năng thực thụ)",
-        "练就本领 (rèn luyện bản lĩnh)"
-      ],
-      "mw": {
-        "word": "项",
-        "pinyin": "xiàng",
-        "category": "Khái niệm trừu tượng & Tâm lý",
-        "pattern": "一项本领",
-        "tip": "Kỹ năng, năng lực từng hạng mục dùng lượng từ 项 (mục, hạng)."
-      },
-      "sentence": {
-        "zh": "年轻人只有踏踏实实学好一项本领，才能在社会上立足。",
-        "py": "Niánqīngrén zhǐyǒu tātāshíshí xuéhǎo yí xiàng běnlǐng, cáinéng zài shèhuì shàng lìzú.",
-        "vi": "Người trẻ chỉ khi học hành chắc chắn một kỹ năng thực thụ mới có thể đứng vững ngoài xã hội."
-      }
-    },
-    {
-      "id": "u2_6",
-      "hanzi": "本质",
-      "pinyin": "běnzhì",
-      "pos": "N",
-      "meaning": "bản chất",
-      "collocations": [
-        "事物的本质 (bản chất sự vật)",
-        "本质区别 (khác biệt về bản chất)"
-      ],
-      "mw": null,
-      "sentence": {
-        "zh": "看问题不能只停留在表面，而要学会抓住事情的本质。",
-        "py": "Kàn wèntí bù néng zhǐ tíngliú zài biǎomiàn, ér yào xuéhuì zhuāzhù shìqing de běnzhì.",
-        "vi": "Nhìn nhận vấn đề không thể chỉ dừng ở bề ngoài, mà phải học cách nắm bắt bản chất sự việc."
-      }
-    },
-    {
-      "id": "u2_7",
-      "hanzi": "比例",
-      "pinyin": "bǐlì",
-      "pos": "N",
-      "meaning": "tỉ lệ",
-      "collocations": [
-        "男女比例 (tỉ lệ nam nữ)",
-        "按比例分配 (chia theo tỉ lệ)"
-      ],
-      "mw": {
-        "word": "个",
-        "pinyin": "gè",
-        "category": "Khái niệm trừu tượng & Tâm lý",
-        "pattern": "一个比例",
-        "tip": "Khi nhắc đến một con số tỉ lệ cụ thể hoặc một mức cân đối, dùng 个."
-      },
-      "sentence": {
-        "zh": "调配这种咖啡时，水和咖啡粉必须保持一个合适的比例。",
-        "py": "Tiáopèi zhè zhǒng kāfēi shí, shuǐ hé kāfēifěn bìxū bǎochí yí gè héshì de bǐlì.",
-        "vi": "Khi pha loại cà phê này, nước và bột cà phê phải giữ một tỉ lệ thích hợp."
-      }
-    },
-    {
-      "id": "u2_8",
-      "hanzi": "必然",
-      "pinyin": "bìrán",
+      "id": "u2_w12",
+      "hanzi": "自由",
+      "pinyin": "zìyóu",
       "pos": "Adj",
-      "meaning": "tất yếu, chắc chắn xảy ra",
-      "collocations": [
-        "必然结果 (kết quả tất yếu)",
-        "必然联系 (mối liên hệ tất yếu)"
-      ],
-      "mw": null,
+      "meaning": "tự do, thoải mái",
       "sentence": {
-        "zh": "长期不懈的努力，是通向成功的必然条件。",
-        "py": "Chángqī búxiè de nǔlì, shì tōngxiàng chénggōng de bìrán tiáojiàn.",
-        "vi": "Sự nỗ lực không ngừng nghỉ trong thời gian dài là điều kiện tất yếu dẫn tới thành công."
+        "zh": "年轻人喜欢自由的空间，但也离不开父母的爱。",
+        "pinyin": "Niánqīngrén xǐhuan zìyóu de kōngjiān, dàn yě lí bu kāi fùmǔ de ài.",
+        "vi": "Người trẻ thích không gian tự do, nhưng cũng không thể thiếu tình thương của cha mẹ."
       }
     },
     {
-      "id": "u2_9",
-      "hanzi": "必要",
-      "pinyin": "bìyào",
-      "pos": "Adj",
-      "meaning": "cần thiết",
-      "collocations": [
-        "非常有必要 (rất cần thiết)",
-        "必要措施 (biện pháp cần thiết)"
-      ],
-      "mw": null,
+      "id": "u2_w13",
+      "hanzi": "信任",
+      "pinyin": "xìnrèn",
+      "pos": "V",
+      "meaning": "tin tưởng, tín nhiệm",
       "sentence": {
-        "zh": "出发前再检查一遍行李和证件，这是完全必要的。",
-        "py": "Chūfā qián zài jiǎnchá yíbiàn xíngli hé zhèngjiàn, zhè shì wánquán bìyào de.",
-        "vi": "Trước khi xuất phát kiểm tra lại hành lý và giấy tờ một lượt, điều này hoàn toàn cần thiết."
+        "zh": "把钥匙交给对方，其实是一种深深的信任。",
+        "pinyin": "Bǎ yàoshi jiāogěi duìfāng, qíshí shì yì zhǒng shēnshēn de xìnrèn.",
+        "vi": "Giao chìa khóa cho đối phương thực chất là một sự tin tưởng sâu sắc."
       }
     },
     {
-      "id": "u2_10",
-      "hanzi": "毕竟",
-      "pinyin": "bìjìng",
+      "id": "u2_w14",
+      "hanzi": "随时",
+      "pinyin": "suíshí",
       "pos": "Adv",
-      "meaning": "rốt cuộc, xét cho cùng",
-      "collocations": [
-        "毕竟还年轻 (xét cho cùng vẫn còn trẻ)",
-        "毕竟是第一次 (dù sao cũng là lần đầu)"
-      ],
-      "mw": null,
+      "meaning": "bất cứ lúc nào, tùy lúc",
       "sentence": {
-        "zh": "别对他要求太严了，他毕竟才刚来公司不到一个月。",
-        "py": "Bié duì tā yāoqiú tài yán le, tā bìjìng cái gāng lái gōngsī bú dào yí gè yuè.",
-        "vi": "Đừng yêu cầu anh ấy quá khắt khe, xét cho cùng anh ấy mới vào công ty chưa đầy một tháng."
+        "zh": "父母可以随时来我家看看，不用提前通知。",
+        "pinyin": "Fùmǔ kěyǐ suíshí lái wǒ jiā kànkan, búyòng tíqián tōngzhī.",
+        "vi": "Bố mẹ có thể đến nhà con chơi bất cứ lúc nào, không cần báo trước đâu."
       }
     },
     {
-      "id": "u2_11",
-      "hanzi": "避免",
-      "pinyin": "bìmiǎn",
-      "pos": "V",
-      "meaning": "tránh khỏi, phòng tránh",
-      "collocations": [
-        "避免误会 (tránh hiểu lầm)",
-        "避免发生意外 (tránh xảy ra sự cố)"
-      ],
-      "mw": null,
-      "sentence": {
-        "zh": "为了避免上班高峰期堵车，我每天早上七点就出门了。",
-        "py": "Wèile bìmiǎn shàngbān gāofēngqī dǔchē, wǒ měitiān zǎoshang qī diǎn jiù chūmén le.",
-        "vi": "Để tránh tắc đường vào giờ cao điểm đi làm, mỗi sáng bảy giờ tôi đã ra khỏi nhà."
-      }
-    },
-    {
-      "id": "u2_12",
-      "hanzi": "编辑",
-      "pinyin": "biānjí",
-      "pos": "V",
-      "meaning": "biên tập, chỉnh sửa nội dung",
-      "collocations": [
-        "编辑文章 (biên tập bài viết)",
-        "编辑视频 (chỉnh sửa video)"
-      ],
-      "mw": null,
-      "sentence": {
-        "zh": "他花了一整晚来编辑这段记录校园生活的短片。",
-        "py": "Tā huā le yì zhěng wǎn lái biānjí zhè duàn jìlù xiàoyuán shēnghuó de duǎnpiàn.",
-        "vi": "Anh ấy đã dành cả một buổi tối để biên tập đoạn phim ngắn ghi lại đời sống học đường này."
-      }
-    },
-    {
-      "id": "u2_13",
-      "hanzi": "鞭炮",
-      "pinyin": "biānpào",
-      "pos": "N",
-      "meaning": "pháo nổ, tràng pháo",
-      "collocations": [
-        "放鞭炮 (đốt pháo)",
-        "鞭炮声 (tiếng pháo)"
-      ],
-      "mw": {
-        "word": "挂",
-        "pinyin": "guà",
-        "category": "Tài liệu & Đồ vật",
-        "pattern": "一挂鞭炮",
-        "tip": "Pháo Tết thường kết thành dây dài treo lên nên dùng lượng từ 挂 (dây, tràng)."
-      },
-      "sentence": {
-        "zh": "除夕夜零点一到，村子里就响起了一挂挂喜庆的鞭炮。",
-        "py": "Chúxīyè língdiǎn yí dào, cūnzi lǐ jiù xiǎngqǐ le yí guàguà xǐqìng de biānpào.",
-        "vi": "Đêm giao thừa vừa điểm 0 giờ, trong làng liền vang lên từng tràng pháo rộn ràng đón Tết."
-      }
-    },
-    {
-      "id": "u2_14",
-      "hanzi": "便",
-      "pinyin": "biàn",
+      "id": "u2_w15",
+      "hanzi": "尽量",
+      "pinyin": "jìnliàng",
       "pos": "Adv",
-      "meaning": "liền, bèn, thế là (văn viết)",
-      "collocations": [
-        "不久便…… (chẳng bao lâu liền…)",
-        "于是便…… (thế là liền…)"
-      ],
-      "mw": null,
+      "meaning": "cố gắng hết mức (trong khả năng)",
       "sentence": {
-        "zh": "太阳刚一落山，山谷里的气温便迅速降了下来。",
-        "py": "Tàiyáng gāng yí luòshān, shāngǔ lǐ de qìwēn biàn xùnsù jiàng le xiàlái.",
-        "vi": "Mặt trời vừa khuất núi, nhiệt độ trong thung lũng liền giảm xuống nhanh chóng."
+        "zh": "我周末尽量抽时间回去陪你们吃顿饭。",
+        "pinyin": "Wǒ zhōumò jìnliàng chōu shíjiān huíqù péi nǐmen chī dùn fàn.",
+        "vi": "Cuối tuần con sẽ cố gắng thu xếp thời gian về ăn cơm cùng bố mẹ."
       }
     },
     {
-      "id": "u2_15",
-      "hanzi": "辩论",
-      "pinyin": "biànlùn",
-      "pos": "V",
-      "meaning": "tranh luận, biện luận",
-      "collocations": [
-        "激烈辩论 (tranh luận gay gắt)",
-        "辩论比赛 (cuộc thi tranh biện)"
-      ],
-      "mw": null,
+      "id": "u2_w16",
+      "hanzi": "即使",
+      "pinyin": "jíshǐ",
+      "pos": "Conj",
+      "meaning": "cho dù, ngay cả khi",
       "sentence": {
-        "zh": "正反两方围绕“人工智能是否会取代教师”展开了激烈辩论。",
-        "py": "Zhèngfǎn liǎng fāng wéirào \"réngōng zhìnéng shìfǒu huì qǔdài jiàoshī\" zhǎnkāi le jīliè biànlùn.",
-        "vi": "Hai đội ủng hộ và phản đối đã triển khai màn tranh luận sôi nổi xoay quanh chủ đề trí tuệ nhân tạo có thay thế giáo viên hay không."
+        "zh": "即使父母很少用到那把钥匙，心里也会觉得很温暖。",
+        "pinyin": "Jíshǐ fùmǔ hěn shǎo yòngdào nà bǎ yàoshi, xīnli yě huì juéde hěn wēnnuǎn.",
+        "vi": "Cho dù bố mẹ rất ít khi dùng đến chiếc chìa khóa đó, trong lòng họ vẫn cảm thấy rất ấm áp."
       }
     },
     {
-      "id": "u2_16",
-      "hanzi": "标点",
-      "pinyin": "biāodiǎn",
-      "pos": "N",
-      "meaning": "dấu câu",
-      "collocations": [
-        "标点符号 (dấu câu)",
-        "加标点 (thêm dấu câu)"
-      ],
-      "mw": {
-        "word": "个",
-        "pinyin": "gè",
-        "category": "Ký hiệu & Ngôn ngữ",
-        "pattern": "一个标点",
-        "tip": "Mỗi ký hiệu dấu chấm, dấu phẩy tính riêng lẻ dùng lượng từ 个."
-      },
+      "id": "u2_w17",
+      "hanzi": "否则",
+      "pinyin": "fǒuzé",
+      "pos": "Conj",
+      "meaning": "nếu không thì, bằng không",
       "sentence": {
-        "zh": "写作文时千万不要忽视标点的使用，一个小逗号也能改变句意。",
-        "py": "Xiě zuòwén shí qiānwàn bú yào hūshì biāodiǎn de shǐyòng, yí gè xiǎo dòuhào yě néng gǎibiàn jùyì.",
-        "vi": "Khi viết văn tuyệt đối đừng xem nhẹ việc dùng dấu câu, một dấu phẩy nhỏ cũng có thể làm thay đổi nghĩa cả câu."
+        "zh": "你要记得带好钥匙，否则晚上就进不了门了。",
+        "pinyin": "Nǐ yào jìde dài hǎo yàoshi, fǒuzé wǎnshang jiù jìn bu liǎo mén le.",
+        "vi": "Bạn phải nhớ mang theo chìa khóa, nếu không tối nay sẽ không vào nhà được đâu."
       }
     },
     {
-      "id": "u2_17",
-      "hanzi": "标志",
-      "pinyin": "biāozhì",
-      "pos": "N",
-      "meaning": "biểu tượng, dấu hiệu, ký hiệu",
-      "collocations": [
-        "交通标志 (biển báo giao thông)",
-        "重要标志 (dấu mốc quan trọng)"
-      ],
-      "mw": {
-        "word": "个",
-        "pinyin": "gè",
-        "category": "Ký hiệu & Ngôn ngữ",
-        "pattern": "一个标志",
-        "tip": "Dùng 个 cho từng biểu trưng, logo hoặc biển báo cụ thể."
-      },
+      "id": "u2_w18",
+      "hanzi": "居然",
+      "pinyin": "jūrán",
+      "pos": "Adv",
+      "meaning": "vậy mà, không ngờ lại",
       "sentence": {
-        "zh": "这座古老的钟楼已经成为我们城市最著名的标志之一。",
-        "py": "Zhè zuò gǔlǎo de zhōnglóu yǐjīng chéngwéi wǒmen chéngshì zuì zhùmíng de biāozhì zhī yī.",
-        "vi": "Tháp chuông cổ kính này đã trở thành một trong những biểu tượng nổi tiếng nhất của thành phố chúng tôi."
+        "zh": "父亲虽然从来没用过钥匙，居然还一直随身带着。",
+        "pinyin": "Fùqin suīrán cónglái méi yòngguo yàoshi, jūrán hái yìzhí suíshēn dàizhe.",
+        "vi": "Bố tuy chưa từng dùng chiếc chìa khóa ấy bao giờ, vậy mà vẫn luôn mang theo bên mình."
       }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "留 + Tân ngữ + 给 + Đối tượng — Để lại vật gì cho ai",
+      "level": "HSK 5",
+      "formula": "Chủ ngữ + （把 + Tân ngữ）+ 留 + 给 + Đối tượng / 留给 + Đối tượng + Tân ngữ",
+      "explanation": "Diễn tả hành động giữ lại hoặc chuyển giao một vật, cơ hội, không gian hay kỷ niệm cho người khác sử dụng sau này.",
+      "examples": [
+        {
+          "zh": "搬进新家后，我特意留了一串钥匙给父母。",
+          "pinyin": "Bānjìn xīn jiā hòu, wǒ tèyì liú le yí chuàn yàoshi gěi fùmǔ.",
+          "vi": "Sau khi chuyển vào nhà mới, tôi cố ý để lại một chùm chìa khóa cho bố mẹ."
+        },
+        {
+          "zh": "她把最美好的青春记忆留给了这所大学。",
+          "pinyin": "Tā bǎ zuì měihǎo de qīngchūn jìyì liúgěi le zhè suǒ dàxué.",
+          "vi": "Cô ấy đã lưu giữ lại những ký ức thanh xuân đẹp nhất cho ngôi trường đại học này."
+        }
+      ],
+      "note": "Có thể viết liền thành \"留给 + Ai + Cái gì\" hoặc tách \"留 + Cái gì + 给 + Ai\"; khi dùng câu chữ 把 thì bắt buộc dạng \"把 + Vật + 留给 + Ai\"."
     },
     {
-      "id": "u2_18",
-      "hanzi": "表达",
-      "pinyin": "biǎodá",
-      "pos": "V",
-      "meaning": "diễn đạt, bày tỏ",
-      "collocations": [
-        "表达感谢 (bày tỏ lòng biết ơn)",
-        "语言表达 (diễn đạt ngôn ngữ)"
+      "title": "随时 (suíshí) — Bất cứ lúc nào khi có nhu cầu",
+      "level": "HSK 5",
+      "formula": "Chủ ngữ + 随时 + （可以 / 欢迎）+ Động từ",
+      "explanation": "Phó từ chỉ thời gian mang nghĩa bất kỳ lúc nào, không bị giới hạn bởi thời điểm cụ thể, thường đi với trợ động từ 能, 可以 hoặc các động từ như 联系, 欢迎, 准备.",
+      "examples": [
+        {
+          "zh": "如果你在生活中遇到麻烦，随时可以给我打电话。",
+          "pinyin": "Rúguǒ nǐ zài shēnghuó zhōng yùdào máfan, suíshí kěyǐ gěi wǒ dǎ diànhuà.",
+          "vi": "Nếu bạn gặp rắc rối trong cuộc sống, bất cứ lúc nào cũng có thể gọi điện cho tôi."
+        },
+        {
+          "zh": "我们家里随时都欢迎爸爸妈妈过来小住几天。",
+          "pinyin": "Wǒmen jiālǐ suíshí dōu huānyíng bàba māma guòlái xiǎozhù jǐ tiān.",
+          "vi": "Nhà chúng con lúc nào cũng hoan nghênh bố mẹ sang ở chơi vài ngày."
+        }
       ],
-      "mw": null,
-      "sentence": {
-        "zh": "他用流利的中文向所有帮助过他的朋友表达了真诚的谢意。",
-        "py": "Tā yòng liúlì de Zhōngwén xiàng suǒyǒu bāngzhù guò tā de péngyou biǎodá le zhēnchéng de xièyì.",
-        "vi": "Anh ấy đã dùng tiếng Trung lưu loát để bày tỏ lòng cảm ơn chân thành tới tất cả bạn bè đã giúp đỡ mình."
-      }
+      "note": "Không nhầm với 立刻 / 马上 (ngay lập tức tại thời điểm nói). 随时 chỉ tính sẵn sàng ở mọi thời điểm."
     },
     {
-      "id": "u2_19",
-      "hanzi": "表面",
-      "pinyin": "biǎomiàn",
-      "pos": "N",
-      "meaning": "bề mặt, vẻ bề ngoài",
-      "collocations": [
-        "地球表面 (bề mặt Trái Đất)",
-        "表面现象 (hiện tượng bề ngoài)"
+      "title": "尽量 (jìnliàng) — Cố gắng đạt mức tốt nhất có thể",
+      "level": "HSK 5",
+      "formula": "Chủ ngữ + 尽量 + Động từ / Tính từ",
+      "explanation": "Biểu thị nỗ lực đạt đến giới hạn tối đa trong khả năng hoặc hoàn cảnh cho phép của bản thân (có thanh 4: jìnliàng khi mang nghĩa \"cố hết sức\", phân biệt với thanh 3 jǐnliàng).",
+      "examples": [
+        {
+          "zh": "不管工作有多忙，过年时我都会尽量回家。",
+          "pinyin": "Bùguǎn gōngzuò yǒu duō máng, guònián shí wǒ dōu huì jìnliàng huí jiā.",
+          "vi": "Dù công việc bận đến đâu, dịp Tết tôi đều cố gắng hết sức về nhà."
+        },
+        {
+          "zh": "为了不让父母担心，我尽量每天给他们发一条消息。",
+          "pinyin": "Wèile bú ràng fùmǔ dānxīn, wǒ jìnliàng měitiān gěi tāmen fā yì tiáo xiāoxi.",
+          "vi": "Để không làm bố mẹ lo lắng, tôi cố gắng mỗi ngày nhắn cho họ một tin nhắn."
+        }
       ],
-      "mw": null,
-      "sentence": {
-        "zh": "水面的冰层表面看起来很厚，其实下面依然非常危险。",
-        "py": "Shuǐmiàn de bīngcéng biǎomiàn kàn qǐlái hěn hòu, qíshí xiàmiàn yīrán fēicháng wēixiǎn.",
-        "vi": "Bề mặt lớp băng trên mặt nước trông có vẻ dày, thực ra bên dưới vẫn rất nguy hiểm."
-      }
+      "note": "尽量 là phó từ, chỉ đứng trước động từ/tính từ (không nói \"我尽量了\"). Nếu muốn dùng như động từ độc lập hãy dùng 尽力 (jìnlì)."
     },
     {
-      "id": "u2_20",
-      "hanzi": "表明",
-      "pinyin": "biǎomíng",
-      "pos": "V",
-      "meaning": "biểu thị rõ, chứng tỏ",
-      "collocations": [
-        "表明态度 (nêu rõ thái độ)",
-        "研究表明 (nghiên cứu chỉ ra rằng)"
+      "title": "即使……也…… — Câu giả thiết nhượng bộ",
+      "level": "HSK 5",
+      "formula": "即使 + Tình huống giả định + Chủ ngữ + 也 + Kết luận không đổi",
+      "explanation": "Thừa nhận một tình huống giả thiết (có thể chưa xảy ra hoặc ở mức độ cực đoan), nhưng khẳng định kết quả ở vế sau vẫn không hề bị ảnh hưởng.",
+      "examples": [
+        {
+          "zh": "即使父母不住在这里，有把钥匙也能让他们感到安心。",
+          "pinyin": "Jíshǐ fùmǔ bú zhù zài zhèlǐ, yǒu bǎ yàoshi yě néng ràng tāmen gǎndào ānxīn.",
+          "vi": "Cho dù bố mẹ không sống ở đây, có một chiếc chìa khóa cũng giúp họ cảm thấy yên tâm."
+        },
+        {
+          "zh": "即使路途很远，他每年清明节也一定会回去祭祖。",
+          "pinyin": "Jíshǐ lùtú hěn yuǎn, tā měinián Qīngmíngjié yě yídìng huì huíqù jìzǔ.",
+          "vi": "Ngay cả khi đường sá xa xôi, hằng năm dịp Thanh Minh anh ấy vẫn nhất định về thăm viếng tổ tiên."
+        }
       ],
-      "mw": null,
-      "sentence": {
-        "zh": "最新的调查数据表明，越来越多年轻人喜欢线上阅读。",
-        "py": "Zuìxīn de diàochá shùjù biǎomíng, yuèláiyuè duō niánqīngrén xǐhuan xiànshàng yuèdú.",
-        "vi": "Số liệu khảo sát mới nhất cho thấy ngày càng có nhiều người trẻ thích đọc sách trực tuyến."
-      }
+      "note": "Phân biệt với 虽然……但是……: 虽然 nói về sự thật đã/đang diễn ra, còn 即使 thường đưa ra giả thiết (\"cho dù có...\"). Vế sau của 即使 luôn dùng 也, không dùng 但是."
     },
     {
-      "id": "u2_21",
-      "hanzi": "表情",
-      "pinyin": "biǎoqíng",
-      "pos": "N",
-      "meaning": "nét mặt, biểu cảm",
-      "collocations": [
-        "面部表情 (biểu cảm khuôn mặt)",
-        "表情包 (bộ nhãn dán biểu cảm)"
+      "title": "否则 (fǒuzé) — Liên từ chỉ hệ quả trái ngược",
+      "level": "HSK 5",
+      "formula": "Mệnh đề điều kiện / yêu cầu，否则 + Kết quả bất lợi",
+      "explanation": "Nghĩa là \"nếu không thì\", đứng đầu vế câu thứ hai để cảnh báo hoặc nêu ra kết quả xảy ra nếu hành động hay điều kiện ở vế trước không được thực hiện.",
+      "examples": [
+        {
+          "zh": "你一定要提前订好车票，否则春节期间很难买到。",
+          "pinyin": "Nǐ yídìng yào tíqián dìnghǎo chēpiào, fǒuzé Chūnjié qījiān hěn nán mǎidào.",
+          "vi": "Bạn nhất định phải đặt vé xe trước, nếu không dịp Tết Nguyên Đán rất khó mua được."
+        },
+        {
+          "zh": "平时要多注意休息，否则身体很快就会吃不消。",
+          "pinyin": "Píngshí yào duō zhùyì xiūxi, fǒuzé shēntǐ hěn kuài jiù huì chī bu xiāo.",
+          "vi": "Ngày thường phải chú ý nghỉ ngơi nhiều hơn, nếu không cơ thể sẽ sớm kiệt sức."
+        }
       ],
-      "mw": {
-        "word": "种",
-        "pinyin": "zhǒng",
-        "category": "Khái niệm trừu tượng & Tâm lý",
-        "pattern": "一种表情",
-        "tip": "Dùng 种 (loại, kiểu) hoặc 个 khi mô tả một sắc thái biểu cảm trên gương mặt."
-      },
-      "sentence": {
-        "zh": "从他脸上严肃的表情可以看出，今天会议的内容非常重要。",
-        "py": "Cóng tā liǎn shàng yánsù de biǎoqíng kěyǐ kànchū, jīntiān huìyì de nèiróng fēicháng zhòngyào.",
-        "vi": "Từ nét mặt nghiêm túc của anh ấy có thể thấy nội dung cuộc họp hôm nay vô cùng quan trọng."
-      }
+      "note": "否则 trang trọng hơn 不然 trong văn viết và bài đọc HSK 5; không dùng kết hợp thừa kiểu \"如果不这样，否则……\"."
     },
     {
-      "id": "u2_22",
-      "hanzi": "表现",
-      "pinyin": "biǎoxiàn",
-      "pos": "V",
-      "meaning": "thể hiện, biểu hiện",
-      "collocations": [
-        "表现出色 (thể hiện xuất sắc)",
-        "表现出兴趣 (tỏ ra hứng thú)"
+      "title": "居然 (jūrán) — Phó từ biểu thị sự ngạc nhiên",
+      "level": "HSK 5",
+      "formula": "Chủ ngữ + 居然 + Động từ / Tính từ",
+      "explanation": "Diễn tả kết quả xảy ra hoàn toàn nằm ngoài dự đoán hoặc trái với suy nghĩ thông thường của người nói (\"vậy mà lại\", \"không ngờ lại\").",
+      "examples": [
+        {
+          "zh": "没想到搬家五年了，父母居然一直把那串钥匙带在身上。",
+          "pinyin": "Méi xiǎngdào bānjiā wǔ nián le, fùmǔ jūrán yìzhí bǎ nà chuàn yàoshi dài zài shēnshàng.",
+          "vi": "Không ngờ đã chuyển nhà năm năm rồi, bố mẹ vậy mà vẫn luôn mang chùm chìa khóa đó bên người."
+        },
+        {
+          "zh": "这么难的汉语课文，他居然半个小时就背下来了。",
+          "pinyin": "Zhème nán de Hànyǔ kèwén, tā jūrán bàn ge xiǎoshí jiù bèi xiàlái le.",
+          "vi": "Bài khóa tiếng Trung khó như thế mà cậu ấy chỉ nửa tiếng đã học thuộc lòng rồi."
+        }
       ],
-      "mw": null,
-      "sentence": {
-        "zh": "他在这次实习期间表现得非常积极，得到了主管的表扬。",
-        "py": "Tā zài zhè cì shíxí qījiān biǎoxiàn de fēicháng jījí, dédào le zhǔguǎn de biǎoyáng.",
-        "vi": "Trong đợt thực tập này anh ấy thể hiện rất tích cực và nhận được lời khen của quản lý."
-      }
-    },
-    {
-      "id": "u2_23",
-      "hanzi": "冰激凌",
-      "pinyin": "bīngjīlíng",
-      "pos": "N",
-      "meaning": "kem",
-      "collocations": [
-        "吃冰激凌 (ăn kem)",
-        "巧克力冰激凌 (kem sô-cô-la)"
-      ],
-      "mw": {
-        "word": "个",
-        "pinyin": "gè",
-        "category": "Ẩm thực & Đồ uống",
-        "pattern": "一个冰激凌",
-        "tip": "Kem ốc quế hoặc kem que dùng lượng từ phổ thông 个 (hoặc 根 cho kem que, 盒 cho kem hộp)."
-      },
-      "sentence": {
-        "zh": "炎热的下午，来一个香草味的冰激凌真是太惬意了。",
-        "py": "Yánrè de xiàwǔ, lái yí gè xiāngcǎowèi de bīngjīlíng zhēnshì tài qièyì le.",
-        "vi": "Buổi chiều oi bức mà thưởng thức một cây kem vị vani thì thật sảng khoái."
-      }
-    },
-    {
-      "id": "u2_24",
-      "hanzi": "病毒",
-      "pinyin": "bìngdú",
-      "pos": "N",
-      "meaning": "vi-rút",
-      "collocations": [
-        "流感病毒 (vi-rút cúm)",
-        "电脑病毒 (vi-rút máy tính)"
-      ],
-      "mw": {
-        "word": "种",
-        "pinyin": "zhǒng",
-        "category": "Khoa học & Y tế",
-        "pattern": "一种病毒",
-        "tip": "Phân loại chủng loại sinh học hoặc mã độc dùng lượng từ 种 (chủng, loại)."
-      },
-      "sentence": {
-        "zh": "勤洗手和开窗通风能够有效减少这种呼吸道病毒的传播。",
-        "py": "Qín xǐshǒu hé kāichuāng tōngfēng nénggòu yǒuxiào jiǎnshǎo zhè zhǒng hūxīdào bìngdú de chuánbō.",
-        "vi": "Thường xuyên rửa tay và mở cửa thông gió giúp giảm hiệu quả sự lây lan của loại vi-rút đường hô hấp này."
-      }
-    },
-    {
-      "id": "u2_25",
-      "hanzi": "玻璃",
-      "pinyin": "bōli",
-      "pos": "N",
-      "meaning": "thủy tinh, kính",
-      "collocations": [
-        "窗户玻璃 (kính cửa sổ)",
-        "玻璃杯 (cốc thủy tinh)",
-        "擦玻璃 (lau kính)"
-      ],
-      "mw": {
-        "word": "块",
-        "pinyin": "kuài",
-        "category": "Tài liệu & Đồ vật",
-        "pattern": "一块玻璃",
-        "tip": "Vật liệu phẳng, dạng tấm hoặc mảnh như kính, đá, gỗ dùng lượng từ 块 (tấm, mảnh)."
-      },
-      "sentence": {
-        "zh": "大风吹开了窗户，不小心把阳台上的那块玻璃震碎了。",
-        "py": "Dàfēng chuīkāi le chuānghu, bù xiǎoxīn bǎ yángtái shàng de nà kuài bōli zhènsuì le.",
-        "vi": "Gió lớn thổi tung cửa sổ, vô tình làm rung vỡ tấm kính ngoài ban công."
-      }
-    },
-    {
-      "id": "u2_26",
-      "hanzi": "播放",
-      "pinyin": "bōfàng",
-      "pos": "V",
-      "meaning": "phát sóng, phát (nhạc, video)",
-      "collocations": [
-        "播放音乐 (phát nhạc)",
-        "循环播放 (phát lặp lại)",
-        "播放记录 (lịch sử phát)"
-      ],
-      "mw": null,
-      "sentence": {
-        "zh": "会议开始前，礼堂里一直循环播放着轻松的古典音乐。",
-        "py": "Huìyì kāishǐ qián, lǐtáng lǐ yìzhí xúnhuán bōfàng zhe qīngsōng de gǔdiǎn yīnyuè.",
-        "vi": "Trước khi hội nghị bắt đầu, hội trường liên tục phát những bản nhạc cổ điển nhẹ nhàng."
-      }
-    },
-    {
-      "id": "u2_27",
-      "hanzi": "脖子",
-      "pinyin": "bózi",
-      "pos": "N",
-      "meaning": "cái cổ",
-      "collocations": [
-        "脖子疼 (đau cổ)",
-        "围在脖子上 (quàng lên cổ)"
-      ],
-      "mw": null,
-      "sentence": {
-        "zh": "长时间低头看手机，很容易让脖子和肩膀感到酸痛。",
-        "py": "Cháng shíjiān dītóu kàn shǒujī, hěn róngyì ràng bózi hé jiānbǎng gǎndào suāntòng.",
-        "vi": "Cúi đầu nhìn điện thoại trong thời gian dài rất dễ khiến cổ và vai bị nhức mỏi."
-      }
-    },
-    {
-      "id": "u2_28",
-      "hanzi": "博物馆",
-      "pinyin": "bówùguǎn",
-      "pos": "N",
-      "meaning": "viện bảo tàng",
-      "collocations": [
-        "历史博物馆 (bảo tàng lịch sử)",
-        "参观博物馆 (tham quan bảo tàng)"
-      ],
-      "mw": {
-        "word": "座",
-        "pinyin": "zuò",
-        "category": "Tổ chức & Địa điểm",
-        "pattern": "一座博物馆",
-        "tip": "Công trình kiến trúc quy mô lớn, trang trọng (núi, cầu, bảo tàng) ưu tiên dùng 座 (ngôi, tòa)."
-      },
-      "sentence": {
-        "zh": "周末我打算去市中心那座新开放的艺术博物馆看看。",
-        "py": "Zhōumò wǒ dǎsuàn qù shìzhōngxīn nà zuò xīn kāifàng de yìshù bówùguǎn kànkan.",
-        "vi": "Cuối tuần tôi dự định đi tham quan bảo tàng nghệ thuật mới mở ở trung tâm thành phố."
-      }
+      "note": "居然 mang sắc thái bất ngờ mạnh hơn 竟然 một chút trong khẩu ngữ lẫn tự sự; trái nghĩa hoàn toàn với 果然 (quả nhiên đúng như dự đoán)."
     }
   ],
   "confusables": [
     {
-      "pair": "必然 (Adj) vs 必要 (Adj)",
-      "posA": "Adj",
-      "posB": "Adj",
-      "pinyin": "bìrán vs bìyào",
-      "coreDiff": "<strong>必然</strong> chỉ quy luật tất yếu, chắc chắn sẽ xảy ra (khách quan). <strong>必要</strong> chỉ mức độ cần thiết phải làm hoặc phải có (chủ quan hoặc yêu cầu thực tế).",
-      "correct": "✓ 熬夜工作<strong>必然</strong>会影响第二天的精神状态。 (Thức đêm làm việc tất yếu sẽ ảnh hưởng tinh thần ngày hôm sau.)",
-      "wrong": "✗ 我们有<strong>必然</strong>提前准备好所有材料。 (Diễn đạt sự cần thiết phải làm phải dùng <strong>必要</strong>: 有必要提前准备.)"
+      "pair": "寂寞 (jìmò) vs 孤独 (gūdú)",
+      "difference": "寂寞 thiên về cảm giác trống vắng, buồn tẻ do thiếu người trò chuyện hoặc bầu bạn xung quanh. 孤独 sâu hơn, chỉ trạng thái cô độc về tinh thần, thiếu sự đồng cảm dù có ở giữa đám đông.",
+      "examples": [
+        {
+          "zh": "老人一个人在家，难免感到寂寞。",
+          "vi": "Người già ở nhà một mình khó tránh khỏi cảm giác trống vắng."
+        },
+        {
+          "zh": "他觉得周围没有人理解自己，内心非常孤独。",
+          "vi": "Anh ấy thấy xung quanh không ai hiểu mình, trong lòng vô cùng cô độc."
+        }
+      ]
     },
     {
-      "pair": "表达 (V) vs 表明 (V)",
-      "posA": "V",
-      "posB": "V",
-      "pinyin": "biǎodá vs biǎomíng",
-      "coreDiff": "<strong>表达</strong> là diễn đạt suy nghĩ, tình cảm, ý kiến bằng ngôn ngữ hoặc hành động (tân ngữ là 感情, 谢意, 想法). <strong>表明</strong> là chỉ rõ, chứng tỏ một sự thật khách quan hoặc lập trường rõ ràng.",
-      "correct": "✓ 实验结果<strong>表明</strong>这种新材料非常耐用。 (Kết quả thí nghiệm chứng tỏ loại vật liệu mới này rất bền.)",
-      "wrong": "✗ 他在信中<strong>表明</strong>了对家乡的思念。 (Bày tỏ tình cảm, nỗi nhớ phải dùng <strong>表达</strong>.)"
+      "pair": "居然 (jūrán) vs 竟然 (jìngrán) vs 果然 (guǒrán)",
+      "difference": "居然 và 竟然 đều biểu thị sự việc ngoài dự đoán (bất ngờ). 果然 biểu thị kết quả đúng như dự liệu ban đầu (\"quả nhiên\").",
+      "examples": [
+        {
+          "zh": "他平时不怎么复习，居然考了第一名。",
+          "vi": "Cậu ấy ngày thường ít ôn bài mà không ngờ lại thi đứng nhất."
+        },
+        {
+          "zh": "天气预报说今天下雨，下午果然下起来了。",
+          "vi": "Dự báo thời tiết nói hôm nay mưa, buổi chiều quả nhiên mưa thật."
+        }
+      ]
     },
     {
-      "pair": "本质 (N) vs 表面 (N)",
-      "posA": "N",
-      "posB": "N",
-      "pinyin": "běnzhì vs biǎomiàn",
-      "coreDiff": "Cặp từ phản nghĩa cốt lõi: <strong>本质</strong> là thuộc tính sâu xa bên trong quyết định sự vật; <strong>表面</strong> là lớp ngoài cùng hoặc biểu hiện hời hợt bên ngoài.",
-      "correct": "✓ <strong>表面</strong>上他很平静，其实心里非常着急。 (Bề ngoài anh ấy rất bình tĩnh, thực ra trong lòng đang rất sốt ruột.)",
-      "wrong": "✗ 从<strong>本质</strong>上看，这件衣服只是颜色有点旧。 (Nhận xét lớp ngoài của đồ vật phải dùng <strong>表面</strong>.)"
+      "pair": "尽量 (jìnliàng) vs 尽力 (jìnlì)",
+      "difference": "尽量 là phó từ (\"cố gắng đạt mức tối đa trong khả năng\"), không đứng cuối câu làm vị ngữ độc lập. 尽力 là động từ ly hợp (\"dốc hết sức\"), có thể dùng \"我已经尽力了\".",
+      "examples": [
+        {
+          "zh": "我尽量每天早起半小时锻炼身体。",
+          "vi": "Tôi cố gắng mỗi ngày dậy sớm nửa tiếng tập thể dục."
+        },
+        {
+          "zh": "这件事我已经尽力了，结果怎么样都无所谓。",
+          "vi": "Việc này tôi đã dốc hết sức rồi, kết quả thế nào cũng không sao."
+        }
+      ]
     }
   ],
   "quiz": [
     {
-      "q": "遇到困难时不要轻易______，只要调整方法，事情还有转机。",
-      "py": "Yùdào kùnnan shí bú yào qīngyì ______, zhǐyào tiáozhěng fāngfǎ, shìqing hái yǒu zhuǎnjī.",
+      "id": "u2_q1",
+      "question": "Điền liên từ phù hợp: \"记住出门前检查煤气，____可能会发生危险。\"",
       "options": [
-        "悲观",
-        "必然",
-        "必要",
-        "本科"
+        "即使",
+        "否则",
+        "无论",
+        "居然"
       ],
-      "answer": 0,
-      "explain": "Ngữ cảnh khuyên không nên nản lòng khi gặp khó khăn, chọn tính từ 悲观 (bi quan)."
+      "answerIndex": 1,
+      "explanation": "Vế sau nêu hệ quả bất lợi nếu không thực hiện vế trước → dùng \"否则\" (nếu không thì)."
     },
     {
-      "q": "请大家按规定佩戴安全帽，以______施工现场发生意外事故。",
-      "py": "Qǐng dàjiā àn guīdìng pèidài ānquánmào, yǐ ______ shīgōng xiànchǎng fāshēng yìwài shìgù.",
+      "id": "u2_q2",
+      "question": "Từ nào biểu thị sự bất ngờ trước việc bố mẹ vẫn luôn mang chìa khóa bên mình dù chưa từng dùng?",
       "options": [
-        "辩论",
-        "避免",
-        "播放",
-        "表达"
+        "果然",
+        "随时",
+        "居然",
+        "尽量"
       ],
-      "answer": 1,
-      "explain": "避免 + sự cố ngoài ý muốn (phòng tránh xảy ra tai nạn), hợp nghĩa an toàn lao động."
+      "answerIndex": 2,
+      "explanation": "\"居然\" diễn tả kết quả ngoài dự đoán (\"vậy mà lại\")."
     },
     {
-      "q": "他______还是个孩子，说话难免有些不够周到，请你多包涵。",
-      "py": "Tā ______ hái shì gè háizi, shuōhuà nánmiǎn yǒuxiē bú gòu zhōudào, qǐng nǐ duō bāohán.",
+      "id": "u2_q3",
+      "question": "Câu nào sử dụng \"尽量\" ĐÚNG?",
       "options": [
-        "便",
-        "表面",
-        "毕竟",
-        "本质"
+        "你放心吧，我一定会尽量。",
+        "请大家尽量保持安静，不要影响邻居休息。",
+        "这个问题太难了，我尽量了。",
+        "他是一个非常尽量的人。"
       ],
-      "answer": 2,
-      "explain": "毕竟 (xét cho cùng, dù sao cũng) dùng để nhấn mạnh nguyên nhân khách quan nhằm thông cảm."
+      "answerIndex": 1,
+      "explanation": "尽量 là phó từ phải đứng trước động từ/tính từ (như 保持安静). Câu 1 và 3 phải dùng 尽力."
     },
     {
-      "q": "多项研究数据______，每天保持充足睡眠有助于提高记忆力。",
-      "py": "Duō xiàng yánjiū shùjù ______, měitiān bǎochí chōngzú shuìmián yǒuzhùyú tígāo jìyìlì.",
+      "id": "u2_q4",
+      "question": "\"即使……也……\" dùng để diễn đạt quan hệ câu nào?",
       "options": [
-        "表现",
-        "编辑",
-        "表明",
-        "表达"
+        "Nhân quả",
+        "Lựa chọn",
+        "Giả thiết nhượng bộ",
+        "Tăng tiến"
       ],
-      "answer": 2,
-      "explain": "研究数据表明 (số liệu nghiên cứu cho thấy / chứng tỏ rằng) là kết hợp cố định chuẩn HSK 5."
+      "answerIndex": 2,
+      "explanation": "\"即使……也……\" biểu thị giả thiết nhượng bộ (\"cho dù... cũng...\")."
     },
     {
-      "q": "这座城市新建了一______现代科技______，周末吸引了很多学生前去参观。",
-      "py": "Zhè zuò chéngshì xīnjiàn le yí ______ xiàndài kējì ______, zhōumò xīyǐn le hěn duō xuésheng qiánqù cānguān.",
+      "id": "u2_q5",
+      "question": "Từ nào KHÔNG phải danh từ chỉ không gian/đồ vật trong nhà?",
       "options": [
-        "床……被子",
-        "座……博物馆",
-        "块……玻璃",
-        "挂……鞭炮"
+        "卧室",
+        "阳台",
+        "家具",
+        "孝顺"
       ],
-      "answer": 1,
-      "explain": "Lượng từ 座 đi với danh từ công trình lớn 博物馆 (一座现代科技博物馆)."
+      "answerIndex": 3,
+      "explanation": "孝顺 (xiàoshùn) là động từ/tính từ mang nghĩa hiếu thảo."
     }
   ]
 }
