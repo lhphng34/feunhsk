@@ -2534,6 +2534,52 @@ if (!Array.isArray(BOOKS_DATA) || !BOOKS_DATA.length) {
     : JSON.parse(JSON.stringify(DEFAULT_BOOKS));
 }
 
+/* Dữ liệu trong file thay đổi -> cập nhật vào dữ liệu đã lưu trên trình duyệt */
+const DATA_HASH = String([...JSON.stringify(DEFAULT_UNITS)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 0));
+if (String(LS('DefaultDataHash')) !== DATA_HASH) {
+  const hsk = BOOKS_DATA.find(b => b.id === 'hsk5');
+  if (hsk) {
+    const map = new Map(hsk.units.map(u => [u.id, u]));
+    DEFAULT_UNITS.forEach(u => map.set(u.id, u));
+    const num = u => parseInt(String(u.id).replace(/\D/g, '')) || 999;
+    hsk.units = [...map.values()].sort((a, b) => num(a) - num(b));
+    if (LS(BOOKS_KEY, BOOKS_DATA) !== null) LS('DefaultDataHash', DATA_HASH);
+  }
+}
+
+/* Đọc JSON dễ tính hơn: bỏ ```, chữ thừa trước/sau, dấu phẩy cuối; nhận cả 1 unit lẻ */
+/* Đổi tên trường kiểu Gemini sang kiểu web đang đọc */
+function normalizeUnit(u) {
+  if (!u || typeof u !== 'object') return u;
+  const safe = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  (u.words || []).forEach(w => {
+    if (w.sentence) w.sentence.py = w.sentence.py || w.sentence.pinyin || '';
+  });
+  (u.quiz || []).forEach(q => {
+    q.q = q.q || q.question || '';
+    q.answer = q.answer ?? q.answerIndex;
+    q.explain = q.explain || q.explanation || '';
+  });
+  (u.confusables || []).forEach(c => {
+    if (!c.coreDiff) c.coreDiff = safe(c.difference);
+    if (!c.correct && Array.isArray(c.examples))
+      c.correct = c.examples.map(e => safe(e.zh) + (e.vi ? ` (${safe(e.vi)})` : '')).join('<br>');
+  });
+  return u;
+}
+
+function parseUnits(text) {
+  let t = text.replace(/```(json)?/gi, '').trim();
+  const start = t.search(/[\[{]/);
+  if (start >= 0) t = t.slice(start, Math.max(t.lastIndexOf(']'), t.lastIndexOf('}')) + 1);
+  let data;
+  try { data = JSON.parse(t); }
+  catch { data = JSON.parse(t.replace(/,\s*([\]}])/g, '$1')); }
+  const list = (Array.isArray(data) ? data : (data.units || [data])).map(normalizeUnit);
+  if (!list.some(u => u && u.id && Array.isArray(u.words))) throw new Error('Không có unit nào đủ "id" và "words".');
+  return list;
+}
+
 const appState = Object.assign({
   activeBookId: BOOKS_DATA[0].id,
   activeUnitId: (BOOKS_DATA[0].units[0] && BOOKS_DATA[0].units[0].id) || '',
@@ -2719,7 +2765,7 @@ function renderGrammar() {
       const zh = ex.zh || ex.hanzi || '';
       const py = ex.pinyin || ex.py || '';
       const vi = ex.vi || ex.meaning || '';
-      return `<div class="grammar-ex-item"><span class="grammar-ex-zh">${esc(zh)}</span>${zh ? speakBtn(zh, 'Đọc ví dụ ngữ pháp') : ''}${py && appState.showPinyin ? `<span class="grammar-ex-py">${esc(py)}</span>` : ''}${vi && appState.showMeaning ? `<span class="grammar-ex-vi">${esc(vi)}</span>` : ''}</div>`;
+      return `<div class="grammar-ex-item"><span class="grammar-ex-zh">${esc(zh)}</span>${zh ? speakBtn(zh, 'Đọc ví dụ ngữ pháp') : ''}${py && !appState.hidePinyin ? `<span class="grammar-ex-py">${esc(py)}</span>` : ''}${vi && !appState.hideMeaning ? `<span class="grammar-ex-vi">${esc(vi)}</span>` : ''}</div>`;
     }).join('')}</div>` : '';
     return `<article class="grammar-card">
       <div class="grammar-card-head">
@@ -2958,14 +3004,15 @@ function mergeUnitsArray(newUnits) {
     else { UNITS_DATA.push(nu); added++; }
   });
   UNITS_DATA.sort((a, b) => (parseInt(String(a.id).replace(/\D/g,'')) || 999) - (parseInt(String(b.id).replace(/\D/g,'')) || 999));
-  getActiveBook().units = UNITS_DATA; saveBooks();
+  getActiveBook().units = UNITS_DATA;
+  if (saveBooks() === null) throw new Error('Trình duyệt không lưu được (bộ nhớ đầy hoặc bị chặn).');
   if (newUnits[0] && newUnits[0].id) appState.activeUnitId = newUnits[0].id;
   renderStudyAll(); saveAppState();
   return { added, updated };
 }
 function importJsonFromTextarea() {
   try {
-    const data = JSON.parse($('json-paste-area').value.trim());
+    const data = parseUnits($('json-paste-area').value);
     const { added, updated } = mergeUnitsArray(data);
     $('json-status-msg').textContent = `Đã thêm mới ${added} Unit, cập nhật ${updated} Unit. Tổng: ${UNITS_DATA.length} Unit.`;
     $('json-paste-area').value = '';
@@ -2975,7 +3022,7 @@ async function handleJsonFile(input) {
   const f = input.files[0]; if (!f) return;
   try {
     const text = await f.text();
-    const { added, updated } = mergeUnitsArray(JSON.parse(text));
+    const { added, updated } = mergeUnitsArray(parseUnits(text));
     $('json-status-msg').textContent = `Đã nạp file ${f.name}: +${added} mới, ${updated} cập nhật.`;
   } catch (e) { $('json-status-msg').textContent = 'Lỗi đọc file JSON: ' + e.message; }
   input.value = '';
