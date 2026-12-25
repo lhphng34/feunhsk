@@ -2534,20 +2534,23 @@ if (!Array.isArray(BOOKS_DATA) || !BOOKS_DATA.length) {
     : JSON.parse(JSON.stringify(DEFAULT_BOOKS));
 }
 
-/* Dữ liệu trong file thay đổi -> cập nhật vào dữ liệu đã lưu trên trình duyệt */
-const DATA_HASH = String([...JSON.stringify(DEFAULT_UNITS)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 0));
-if (String(LS('DefaultDataHash')) !== DATA_HASH) {
+/* Chỉ unit nào trong file HTML vừa được sửa mới đè lên dữ liệu đã lưu (bản mới nhất thắng) */
+const hashOf = o => String([...JSON.stringify(o)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 0));
+{
+  const old = LS('DefaultUnitHashes');
+  const seenBefore = LS('DefaultDataHash') !== null; // đã đồng bộ bằng bản trước
+  const changed = DEFAULT_UNITS.filter(u => old ? old[u.id] !== hashOf(u) : !seenBefore);
   const hsk = BOOKS_DATA.find(b => b.id === 'hsk5');
-  if (hsk) {
+  if (hsk && changed.length) {
     const map = new Map(hsk.units.map(u => [u.id, u]));
-    DEFAULT_UNITS.forEach(u => map.set(u.id, u));
+    changed.forEach(u => map.set(u.id, u));
     const num = u => parseInt(String(u.id).replace(/\D/g, '')) || 999;
     hsk.units = [...map.values()].sort((a, b) => num(a) - num(b));
-    if (LS(BOOKS_KEY, BOOKS_DATA) !== null) LS('DefaultDataHash', DATA_HASH);
   }
+  if (!changed.length || LS(BOOKS_KEY, BOOKS_DATA) !== null)
+    LS('DefaultUnitHashes', Object.fromEntries(DEFAULT_UNITS.map(u => [u.id, hashOf(u)])));
 }
 
-/* Đọc JSON dễ tính hơn: bỏ ```, chữ thừa trước/sau, dấu phẩy cuối; nhận cả 1 unit lẻ */
 /* Đổi tên trường kiểu Gemini sang kiểu web đang đọc */
 function normalizeUnit(u) {
   if (!u || typeof u !== 'object') return u;
@@ -2610,7 +2613,7 @@ function switchView(view) {
 }
 
 function getActiveUnit() {
-  return UNITS_DATA.find(u => u.id === appState.activeUnitId) || UNITS_DATA[0];
+  return UNITS_DATA.find(u => u.id === appState.activeUnitId) || UNITS_DATA[0] || { id: '', code: '', title: 'Sách trống', words: [] };
 }
 function getAllWords() {
   const list = [];
@@ -2989,6 +2992,50 @@ async function pullProgressFromGithub() {
     renderStudyAll();
     msg.textContent = '✓ Đã đồng bộ xong từ GitHub.';
   } catch (e) { msg.textContent = '✗ ' + e.message; }
+}
+
+/* Quản lý sách & backup */
+function selectBook(id) {
+  appState.activeBookId = id;
+  UNITS_DATA = getActiveBook().units || [];
+  appState.activeUnitId = UNITS_DATA[0] ? UNITS_DATA[0].id : '';
+  appState.searchAllUnits = false;
+  renderStudyAll(); saveAppState();
+}
+function createNewBook() {
+  const name = (prompt('Tên sách mới:') || '').trim();
+  if (!name) return;
+  const book = { id: 'book_' + Date.now(), name, units: [] };
+  BOOKS_DATA.push(book); saveBooks(); selectBook(book.id);
+  $('json-status-msg').textContent = `Đã tạo và chuyển sang sách "${name}". Giờ nạp JSON vào.`;
+}
+function deleteCurrentBook() {
+  if (BOOKS_DATA.length < 2) { alert('Phải còn ít nhất 1 sách.'); return; }
+  const book = getActiveBook();
+  if (!confirm(`Xóa sách "${book.name}" và toàn bộ Unit trong đó?`)) return;
+  BOOKS_DATA = BOOKS_DATA.filter(b => b !== book); saveBooks(); selectBook(BOOKS_DATA[0].id);
+}
+function downloadJson(data, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+  a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function exportCurrentBookJson() { downloadJson(getActiveBook().units, `${getActiveBook().name}.json`); }
+function exportFullBackup() {
+  downloadJson({ books: BOOKS_DATA, state: LS('HSK5MasterState_v1') }, 'backup_tu_vung.json');
+}
+async function importFullBackup(input) {
+  const f = input.files[0]; if (!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    if (!Array.isArray(data.books) || !data.books.length) throw new Error('Đây không phải file Backup.');
+    if (!confirm('Thay toàn bộ sách và tiến độ hiện tại bằng file Backup?')) return;
+    BOOKS_DATA = data.books; Object.assign(appState, data.state || {});
+    saveBooks(); saveAppState(); renderStudyAll();
+    $('json-status-msg').textContent = 'Đã khôi phục từ Backup.';
+  } catch (e) { $('json-status-msg').textContent = 'Lỗi: ' + e.message; }
+  finally { input.value = ''; }
 }
 
 /* JSON Import / Merge Modal */
