@@ -565,6 +565,37 @@
       border-radius: var(--rounded);
       border-left: var(--rule-sumi-left);
     }
+
+    /* === Audio Speak Button (Web Speech API) === */
+    .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      margin-left: 0.3rem;
+      border: var(--rule-linen);
+      border-radius: 50%;
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      vertical-align: middle;
+      transition: background 120ms, color 120ms, border-color 120ms, transform 100ms;
+      flex-shrink: 0;
+    }
+    .speak-btn:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .speak-btn.is-speaking {
+      background: var(--tertiary);
+      color: #fff;
+      border-color: var(--tertiary);
+      transform: scale(1.06);
+    }
+    .speak-btn svg { width: 14px; height: 14px; display: block; }
 </style>
 </head>
 <body>
@@ -2578,6 +2609,37 @@ function formatAnchorSentence(w) {
   return `${before}<button type="button" class="cloze-blank ${rev ? 'revealed' : ''}" onclick="toggleClozeReveal('${esc(w.id)}')">${rev ? esc(kw) : '______'}</button>${after}`;
 }
 
+
+const SPEAK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
+function speakBtn(text, label) {
+  const safe = esc(text || '').replace(/'/g, '&#39;');
+  if (!safe) return '';
+  return `<button type="button" class="speak-btn" title="${esc(label || 'Nghe phát âm')}" aria-label="${esc(label || 'Nghe phát âm')}" onclick="event.stopPropagation();speakZh('${safe}', this)">${SPEAK_ICON}</button>`;
+}
+function speakZh(text, btn) {
+  if (!('speechSynthesis' in window)) {
+    alert('Trình duyệt hiện tại không hỗ trợ đọc giọng nói (SpeechSynthesis).');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  document.querySelectorAll('.speak-btn.is-speaking').forEach(el => el.classList.remove('is-speaking'));
+  const clean = String(text || '').replace(/_{2,}/g, ' ');
+  if (!clean.trim()) return;
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang = 'zh-CN';
+  u.rate = 0.88;
+  const voices = window.speechSynthesis.getVoices() || [];
+  const zhVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('zh-cn'))
+    || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('zh'));
+  if (zhVoice) u.voice = zhVoice;
+  if (btn) {
+    btn.classList.add('is-speaking');
+    u.onend = () => btn.classList.remove('is-speaking');
+    u.onerror = () => btn.classList.remove('is-speaking');
+  }
+  window.speechSynthesis.speak(u);
+}
+
 function renderVocabCards() {
   const u = getActiveUnit();
   const q = appState.searchQuery.trim(), qNorm = stripToneMarks(q);
@@ -2607,7 +2669,7 @@ function renderVocabCards() {
         <div class="vocab-card-head">
           <div>
             <div class="hanzi-row">
-              <span class="hanzi-char" lang="zh-CN">${esc(w.hanzi)}</span>
+              <span class="hanzi-char" lang="zh-CN">${esc(w.hanzi)}</span>${speakBtn(w.hanzi, 'Đọc từ ' + w.hanzi)}
               <span class="pinyin-text ${appState.hidePinyin ? 'is-hidden-field' : ''}">${esc(w.pinyin)}</span>
             </div>
             <div class="meaning-text ${appState.hideMeaning ? 'is-hidden-field' : ''}">${esc(w.meaning)}</div>
@@ -2626,7 +2688,7 @@ function renderVocabCards() {
         ${w.sentence && w.sentence.zh ? `
         <div class="sentence-box">
           <span class="chunk-label">Câu neo trí nhớ</span>
-          <div class="sentence-zh" lang="zh-CN">${formatAnchorSentence(w)}</div>
+          <div class="sentence-zh" lang="zh-CN">${formatAnchorSentence(w)}${speakBtn(w.sentence.zh, 'Đọc câu ví dụ')}</div>
           <div class="sentence-py ${appState.hidePinyin ? 'is-hidden-field' : ''}">${esc(w.sentence.py || '')}</div>
           <div class="sentence-vi ${appState.hideMeaning ? 'is-hidden-field' : ''}">${esc(w.sentence.vi || '')}</div>
         </div>` : ''}
@@ -2657,7 +2719,7 @@ function renderGrammar() {
       const zh = ex.zh || ex.hanzi || '';
       const py = ex.pinyin || ex.py || '';
       const vi = ex.vi || ex.meaning || '';
-      return `<div class="grammar-ex-item"><span class="grammar-ex-zh">${esc(zh)}</span>${py && appState.showPinyin ? `<span class="grammar-ex-py">${esc(py)}</span>` : ''}${vi && appState.showMeaning ? `<span class="grammar-ex-vi">${esc(vi)}</span>` : ''}</div>`;
+      return `<div class="grammar-ex-item"><span class="grammar-ex-zh">${esc(zh)}</span>${zh ? speakBtn(zh, 'Đọc ví dụ ngữ pháp') : ''}${py && appState.showPinyin ? `<span class="grammar-ex-py">${esc(py)}</span>` : ''}${vi && appState.showMeaning ? `<span class="grammar-ex-vi">${esc(vi)}</span>` : ''}</div>`;
     }).join('')}</div>` : '';
     return `<article class="grammar-card">
       <div class="grammar-card-head">
