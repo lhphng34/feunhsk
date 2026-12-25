@@ -702,7 +702,23 @@
           <h2 class="section-title" id="vocab-section-heading">Thẻ từ vựng ngữ cảnh</h2>
           <span class="section-meta" id="vocab-count-meta">Hiển thị 0 / 0 từ</span>
         </div>
-        <div id="vocab-grid" class="vocab-grid"></div>
+        <div id="story-box" style="display:none;margin:0 0 1rem;padding:0.8rem 1rem;border:var(--rule-linen);">
+  <h3>Câu chuyện</h3>
+  <div id="story-tip" style="font-weight:600;"></div>
+  <div id="story-body"></div>
+</div>
+<details style="margin:0 0 1rem;padding:0.6rem 0.9rem;border:var(--rule-linen);">
+  <summary style="cursor:pointer;font-weight:600;">Phát âm bất quy tắc (viết một đằng, đọc một nẻo)</summary>
+  <ul>
+    <li><b>Thanh 3 + thanh 3:</b> chữ đầu đọc thanh 2. 你好 nǐ hǎo → ní hǎo.</li>
+    <li><b>不</b> trước thanh 4 đọc bú: 不是 → bú shì.</li>
+    <li><b>一</b> trước thanh 4 đọc yí (一样 yíyàng), trước thanh 1, 2, 3 đọc yì (一起 yìqǐ). Đếm số, số thứ tự giữ yī.</li>
+    <li><b>Thanh nhẹ:</b> chữ sau đọc lướt. 妈妈 māma, 东西 dōngxi (đồ vật).</li>
+    <li><b>啊</b> đổi âm theo chữ đứng trước: 好啊 hǎo wa, 天啊 tiān na.</li>
+    <li><b>Đa âm:</b> 了 le / liǎo, 得 de / dé / děi, 还 hái / huán, 行 xíng / háng.</li>
+  </ul>
+</details>
+<div id="vocab-grid" class="vocab-grid"></div>
       </section>
 
       <!-- Grammar Points -->
@@ -2675,6 +2691,37 @@ function speakZh(text, btn) {
   window.speechSynthesis.speak(u);
 }
 
+/* Biến điệu của từ 2 chữ: 3+3, 不, 一 */
+function spokenPinyin(w) {
+  if (w.spoken) return w.spoken;
+  const h = w.hanzi || '', p = String(w.pinyin || '').normalize('NFC');
+  if (h.length !== 2) return '';
+  const t3 = 'ǎěǐǒǔǚ', t4 = /^[^āēīōūǖáéíóúǘǎěǐǒǔǚàèìòùǜ]*[àèìòùǜ]/;
+  if (h[0] === '不' && p.startsWith('bù') && t4.test(p.slice(2))) return 'bú' + p.slice(2);
+  if (h[0] === '一' && h !== '一月' && p.startsWith('yī')) return (t4.test(p.slice(2)) ? 'yí' : 'yì') + p.slice(2);
+  if ([...p].filter(c => t3.includes(c)).length === 2) return p.replace(/[ǎěǐǒǔǚ]/, c => 'áéíóúǘ'[t3.indexOf(c)]);
+  return '';
+}
+
+/* Câu chuyện của unit: chạm từ tô đậm để xem nghĩa */
+function renderStory() {
+  const u = getActiveUnit(), list = [].concat(u.story || []), words = u.words || [];
+  const keys = words.map(w => w.hanzi).filter(Boolean).sort((a, b) => b.length - a.length);
+  const re = keys.length ? new RegExp(keys.join('|'), 'g') : null;
+  $('story-box').style.display = list.length ? '' : 'none';
+  $('story-tip').textContent = 'Chạm vào từ tô đậm để xem nghĩa.';
+  $('story-body').innerHTML = list.map(p => {
+    const zh = esc(p.zh || '');
+    const html = re ? zh.replace(re, m => `<b style="cursor:pointer;text-decoration:underline dotted;" onclick="storyTip(${words.findIndex(w => w.hanzi === m)})">${m}</b>`) : zh;
+    return `<p lang="zh-CN" style="font-size:1.15rem;line-height:1.9;">${html} ${speakBtn(p.zh || '', 'Nghe đoạn')}</p>
+      <details><summary style="cursor:pointer;">Pinyin và bản dịch</summary><p>${esc(p.py || p.pinyin || '')}</p><p>${esc(p.vi || '')}</p></details>`;
+  }).join('');
+}
+function storyTip(i) {
+  const w = getActiveUnit().words[i];
+  if (w) $('story-tip').textContent = `${w.hanzi} (${w.pinyin}): ${w.meaning}`;
+}
+
 function renderVocabCards() {
   const u = getActiveUnit();
   const q = appState.searchQuery.trim(), qNorm = stripToneMarks(q);
@@ -2705,7 +2752,7 @@ function renderVocabCards() {
           <div>
             <div class="hanzi-row">
               <span class="hanzi-char" lang="zh-CN">${esc(w.hanzi)}</span>${speakBtn(w.hanzi, 'Đọc từ ' + w.hanzi)}
-              <span class="pinyin-text ${appState.hidePinyin ? 'is-hidden-field' : ''}">${esc(w.pinyin)}</span>
+              <span class="pinyin-text ${appState.hidePinyin ? 'is-hidden-field' : ''}">${esc(w.pinyin)}</span>${spokenPinyin(w) && !appState.hidePinyin ? `<span class="pinyin-text"> → đọc: ${esc(spokenPinyin(w))}</span>` : ''}
             </div>
             <div class="meaning-text ${appState.hideMeaning ? 'is-hidden-field' : ''}">${esc(w.meaning)}</div>
           </div>
@@ -2856,6 +2903,7 @@ function syncToolbar() {
 
 function renderStudyAll() {
   renderUnitSelectors(); syncToolbar(); renderVocabCards(); renderGrammar(); renderConfusables(); renderUnitQuiz(); updateKPIs();
+  renderStory();
 }
 
 /* Study handlers */
